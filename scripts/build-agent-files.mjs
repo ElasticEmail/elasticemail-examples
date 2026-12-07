@@ -161,7 +161,7 @@ const manifest = {
   name: "Elastic Email Examples",
   repository: REPO,
   api: { name: "Elastic Email REST API", version: "v4", baseUrl: "https://api.elasticemail.com/v4", auth: "X-ElasticEmail-ApiKey header",
-    reference: "https://elasticemail.com/developers/api-documentation/rest-api" },
+    reference: "https://docs.elasticemail.com/docs/api-reference/v4" },
   sdkVersion: SDK_VERSION,
   env: { required: ["ELASTICEMAIL_API_KEY", "EMAIL_FROM", "EMAIL_TO"], guide: "docs/environment-variables.md" },
   useCases: USE_CASES.map(({ id, title, doc }) => ({ id, title, doc })),

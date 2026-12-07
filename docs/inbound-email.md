@@ -3,6 +3,9 @@
 An inbound route tells Elastic Email what to do with mail arriving at your domain. The examples use
 `NotifyViaHttp`: the message is parsed and POSTed to your endpoint as form fields.
 
+> Inbound email is available on Email API plans. See
+> [products and plans](https://docs.elasticemail.com/docs/products-and-plans).
+
 ## Prerequisite: MX record
 
 The domain's MX record must point at Elastic Email:

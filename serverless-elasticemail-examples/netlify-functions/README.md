@@ -10,8 +10,8 @@ Netlify Functions 2.0 (`.mts`, Web `Request`/`Response`) that send transactional
 
 - Node.js 20+ and a Netlify account
 - `npm install -g netlify-cli` (also included as a devDependency)
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Setup
 
@@ -105,7 +105,7 @@ ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare. Log the status field.
 - [Netlify Functions docs](https://docs.netlify.com/functions/overview/)
 - [Netlify Edge Functions docs](https://docs.netlify.com/edge-functions/overview/)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

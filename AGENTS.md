@@ -42,7 +42,8 @@ Each stack is self-contained. There is no root package, workspace or shared buil
   [docs/environment-variables.md](docs/environment-variables.md).
 - **`EMAIL_FROM` must belong to a domain verified on the account.** Most "the send returned 200 but
   nothing arrived" and most 4xx failures on send come from an unverified sender.
-- **Webhook signing is opt-in, chosen when the webhook is created.** Create webhooks with
+- **Webhook signing is opt-in, chosen when the webhook is created, and needs a PRO plan.** On PRO,
+  create webhooks with
   `EnableSigning: true` and `DeliveryMethod: "PostJson"` (SDKs 4.3.0+): each request is then a `POST`
   with a JSON body and an `X-ElasticEmail-Signature: v1=<hex>` header, the HMAC-SHA256 of
   `{X-ElasticEmail-Timestamp}\n{METHOD}\n{raw path+query}\n{raw body}` keyed with the `SigningSecret`
@@ -51,7 +52,8 @@ Each stack is self-contained. There is no root package, workspace or shared buil
   Webhooks created without signing (the default, and all older ones) are unsigned **GET** requests
   with the data in the query string (`status`, `to`, `transaction`, `messageid`, `category`,
   `target`); protect those with a shared `?token=` secret and a constant-time compare. Either way,
-  answer 2xx quickly. Details: [docs/webhooks.md](docs/webhooks.md).
+  answer 2xx quickly. On non-PRO plans only the unsigned `?token=` route is available. Details:
+  [docs/webhooks.md](docs/webhooks.md).
 - **Saving a webhook fires a test event** (`to=test@test.com`, `messageid=abc1234`). Elastic Email only
   saves the webhook if that request gets a 2xx (a new signed webhook also accepts 401/403, since the
   endpoint doesn't have the secret yet), so the URL must be publicly reachable at save time.
@@ -133,10 +135,10 @@ To actually send, put real values in `.env` and follow the stack's README. Never
   queue sections: `Send Email from <Library> - Elastic Email API` (templates: `Send <Library> Email Templates - Elastic Email API`).
 - Write a lede that is specific to the stack (name the SDK and runtime). Do not copy it from another stack.
 - The first Resources bullet links to https://elasticemail.com/email-api.
-- SMTP pages link [SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings)
+- SMTP pages link [SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings)
   once, where the reader creates SMTP credentials.
-- Link [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain)
-  and [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings) once each per page,
+- Link [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain)
+  and [API settings](https://docs.elasticemail.com/docs/create-api-key) once each per page,
   at the step where the reader needs them.
 - Send readers who need Elastic Email support to the chat widget on
   [elasticemail.com](https://elasticemail.com), not to the help center.

@@ -13,12 +13,12 @@ old value exported, and remember that `.env` is read from the working directory 
 **400 with a message about the sender**
 `EMAIL_FROM` is not on a verified domain. Run the domains example to see the state, and read
 [Domains and deliverability](domains-and-deliverability.md). If the domain is not verified yet,
-[How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain)
+[How to verify your domain](https://docs.elasticemail.com/docs/verify-domain)
 has the dashboard steps. The `Name <address>` form is fine; the address inside it is what gets checked.
 
 **400 `Access Denied.`**
 The API key doesn't have the access level the call needs (the v4 API has no 403), or the account is
-disabled. Check the key's access levels in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+disabled. Check the key's access levels in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 **412 Precondition Failed**
 An account or plan limit, for example `Too many contacts for current billing plan.` or a list limit.
@@ -172,4 +172,4 @@ forms that set `From` to the visitor's address hit this. Put the visitor in `Rep
 
 Print the full error body - the `Error` field is usually specific. Every stack has a helper for this;
 see [Error handling](error-handling.md). Then check the
-[REST API reference](https://elasticemail.com/developers/api-documentation/rest-api).
+[REST API reference](https://docs.elasticemail.com/docs/api-reference/v4).

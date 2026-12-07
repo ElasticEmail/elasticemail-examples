@@ -10,8 +10,8 @@ through the [Elastic Email](https://elasticemail.com/email-api) SMTP relay. Set 
 ## Prerequisites
 
 - A Nextcloud server and an admin account (plus shell access for Options 2 and 3)
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings))
 
 ## Option 1: Administration settings
 

@@ -9,8 +9,8 @@ A LangChain.js tool that lets an agent send transactional email through the [Ela
 ## Prerequisites
 
 - Node.js 20+
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An Elastic Email API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An Elastic Email API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 - An Anthropic API key from [console.anthropic.com](https://console.anthropic.com)
 
 ## Setup
@@ -120,9 +120,9 @@ Pass config.toolCall.id (second tool function argument) as the second argument o
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [LangChain.js: tools](https://docs.langchain.com/oss/javascript/langchain/tools)
 - [LangChain.js: human-in-the-loop](https://docs.langchain.com/oss/javascript/langchain/human-in-the-loop)
-- [Elastic Email MCP server](https://elasticemail.com/mcp)
+- [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

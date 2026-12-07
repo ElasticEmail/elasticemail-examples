@@ -12,11 +12,11 @@ maintainers of this repository cannot.
 
 Before you ask, these usually resolve the common cases:
 
-- [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain)
+- [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain)
   (most "the send returned 200 but nothing arrived" reports)
-- [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings) for creating and
+- [API settings](https://docs.elasticemail.com/docs/create-api-key) for creating and
   scoping API keys
-- [API reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [API reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## Problems with the examples
 

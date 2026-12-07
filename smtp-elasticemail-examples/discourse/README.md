@@ -11,8 +11,8 @@ installers, but digests, mailing list mode and email replies need it.
 ## Prerequisites
 
 - A Discourse forum on the official Docker install (`/var/discourse`) and root access to the server
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings))
 
 ## Option 1: New install with discourse-setup
 

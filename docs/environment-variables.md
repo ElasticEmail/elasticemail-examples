@@ -5,12 +5,12 @@ Every stack reads the same set of variables from a `.env` file next to the proje
 
 | Variable | Required | Default | Used by |
 |---|---|---|---|
-| `ELASTICEMAIL_API_KEY` | yes | - | Every example. Without it the SDK is not configured and the scripts exit early with a message. Create one in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings). |
+| `ELASTICEMAIL_API_KEY` | yes | - | Every example. Without it the SDK is not configured and the scripts exit early with a message. Create one in [API settings](https://docs.elasticemail.com/docs/create-api-key). |
 | `EMAIL_FROM` | yes | `Acme <hello@yourdomain.com>` | The `From` header on every send. Must belong to a domain verified on the account. |
 | `EMAIL_TO` | yes | `you@yourdomain.com` | Test recipient for the standalone scripts. Elastic Email has no sandbox address, so use one of your own inboxes. |
 | `CONTACT_EMAIL` | no | falls back to `EMAIL_FROM` | Team inbox. The inbound handler forwards parsed mail here; the contact form example sends its notification here. |
 | `ELASTICEMAIL_WEBHOOK_SECRET` | no | empty | Signing secret (`whsec_...`) returned once when a webhook is created with `EnableSigning: true`. When set, webhook handlers require a valid `X-ElasticEmail-Signature`; when empty they fall back to `ELASTICEMAIL_WEBHOOK_TOKEN`. See [Webhooks](webhooks.md). |
-| `ELASTICEMAIL_WEBHOOK_TOKEN` | no | `change_me` | Shared secret appended to inbound URLs and unsigned webhook URLs as `?token=`, and the HMAC key for double opt-in confirm links. Change it before exposing anything publicly. |
+| `ELASTICEMAIL_WEBHOOK_TOKEN` | no | `change_me` | Shared secret appended to inbound URLs and unsigned webhook URLs as `?token=`, and the HMAC key for double opt-in confirm links. Change it before exposing anything publicly. The examples share one token for simplicity; in production use a separate token per endpoint, so a leak of one doesn't expose the others. |
 | `ELASTICEMAIL_LIST_NAME` | no | `Newsletter` | Contact list used by the contacts and double opt-in examples. Created on first run if missing. |
 | `ELASTICEMAIL_TEMPLATE_NAME` | no | `welcome-example` | Template used by the template example. Created on first run if missing. |
 | `PUBLIC_URL` | no | per stack (see below) | Base URL used to build confirm links and the webhook/inbound URLs that get registered with Elastic Email. Set it to your tunnel URL during local development. |
@@ -30,7 +30,7 @@ map them onto the framework's own names (`MAIL_*` in Laravel, `EMAIL_*` settings
 | `ELASTICEMAIL_SMTP_HOST` | no | `smtp.elasticemail.com` | SMTP server. |
 | `ELASTICEMAIL_SMTP_PORT` | no | `2525` | `2525`, `587` or `25` with STARTTLS; `465` with implicit TLS. |
 | `ELASTICEMAIL_SMTP_USERNAME` | yes, for SMTP | - | Username from Settings > SMTP in the dashboard. Defaults to your login email there. |
-| `ELASTICEMAIL_SMTP_PASSWORD` | yes, for SMTP | - | SMTP password generated with the credentials and shown once. Not the API key. See [SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings). |
+| `ELASTICEMAIL_SMTP_PASSWORD` | yes, for SMTP | - | SMTP password generated with the credentials and shown once. Not the API key. See [SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings). |
 
 `EMAIL_FROM` and `EMAIL_TO` mean the same over SMTP as over the API.
 
@@ -94,7 +94,7 @@ The default matches the dev server port, so local links work without editing any
 
 - A verified sender is not optional. Sending from an unverified domain returns a 4xx from the API,
   not a bounce later. See [Domains and deliverability](domains-and-deliverability.md), or
-  [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain) for the dashboard steps.
+  [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain) for the dashboard steps.
 - `ELASTICEMAIL_WEBHOOK_SECRET` comes from Elastic Email, not from you: copy it from the webhook create
   (or rotate) response. Rotating it has no grace period, so update the variable straight away.
 - `ELASTICEMAIL_WEBHOOK_TOKEN` does double duty: URL secret and HMAC key. If you rotate it, confirm

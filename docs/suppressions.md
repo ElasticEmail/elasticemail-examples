@@ -2,7 +2,8 @@
 
 A suppression stops mail to an address regardless of what your lists say. Elastic Email keeps three
 kinds: unsubscribes, bounces and complaints. Suppressions apply to the whole account and are
-available on both Email API and Email Marketing plans.
+available on Email API plans. On Email Marketing plans, bounces, complaints and unsubscribes show as
+contact statuses instead. See [products and plans](https://docs.elasticemail.com/docs/products-and-plans).
 
 ```typescript
 // Add

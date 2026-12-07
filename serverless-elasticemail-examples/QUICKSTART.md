@@ -19,14 +19,14 @@ here is a standalone project with the same three endpoints:
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. The code, on every platform
 

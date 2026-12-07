@@ -72,7 +72,7 @@ const examples = [
     <footer>
       <a href="https://github.com/ElasticEmail/elasticemail-examples" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
       &middot;
-      <a href="https://elasticemail.com/developers" target="_blank" rel="noopener noreferrer">Elastic Email Developers</a>
+      <a href="https://docs.elasticemail.com/docs" target="_blank" rel="noopener noreferrer">Elastic Email Docs</a>
     </footer>
   </main>
 </template>

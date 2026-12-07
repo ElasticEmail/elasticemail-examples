@@ -11,8 +11,8 @@ Three HTTP-triggered Azure Functions on the Node.js v4 programming model (`app.h
 - Node.js 20+ and an Azure subscription
 - [Azure Functions Core Tools v4](https://learn.microsoft.com/azure/azure-functions/functions-run-local): `npm install -g azure-functions-core-tools@4`
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) (`az`) to create the Function App
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Setup
 
@@ -121,7 +121,7 @@ process.env.ELASTICEMAIL_WEBHOOK_TOKEN with crypto.timingSafeEqual and reads for
 - [Azure Functions Node.js developer guide (v4 model)](https://learn.microsoft.com/azure/azure-functions/functions-reference-node)
 - [Use Key Vault references](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

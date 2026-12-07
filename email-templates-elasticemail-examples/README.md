@@ -24,8 +24,8 @@ preview server.
 ## Prerequisites
 
 - Node.js 20+
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Environment variables
 
@@ -112,7 +112,7 @@ as a dev dependency) and typecheck (tsc --noEmit).
 - [React Email](https://react.email/docs)
 - [MJML](https://documentation.mjml.io)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

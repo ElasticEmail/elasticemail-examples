@@ -93,6 +93,6 @@ The confirmation link points at `GET /double-optin/confirm?email=&token=` where 
 ## Resources
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
-- [Elastic Email API reference](https://elasticemail.com/developers/api-documentation/rest-api) - every endpoint and parameter
+- [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
 - [Ruby email API examples](../README.md) - the same features as standalone scripts
 - [Elastic Email guides](../../docs/README.md) - sending, templates, webhooks, inbound, deliverability

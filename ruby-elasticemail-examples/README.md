@@ -11,8 +11,8 @@ Send transactional and bulk email from Ruby with the [Elastic Email](https://ela
 
 - Ruby 3.1+
 - Bundler
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Installation
 
@@ -229,8 +229,8 @@ ruby-elasticemail-examples/
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email Ruby SDK](https://github.com/ElasticEmail/elasticemail-ruby)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
-- [Elastic Email Developers](https://elasticemail.com/developers)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
+- [Elastic Email Docs](https://docs.elasticemail.com/docs)
 
 ## License
 

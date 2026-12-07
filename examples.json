@@ -7,7 +7,7 @@
     "version": "v4",
     "baseUrl": "https://api.elasticemail.com/v4",
     "auth": "X-ElasticEmail-ApiKey header",
-    "reference": "https://elasticemail.com/developers/api-documentation/rest-api"
+    "reference": "https://docs.elasticemail.com/docs/api-reference/v4"
   },
   "sdkVersion": "4.4.0",
   "env": {

@@ -87,8 +87,8 @@ export default function Index() {
           Source on GitHub
         </a>{" "}
         &middot;{" "}
-        <a href="https://elasticemail.com/developers" target="_blank" rel="noopener noreferrer">
-          Elastic Email Developers
+        <a href="https://docs.elasticemail.com/docs" target="_blank" rel="noopener noreferrer">
+          Elastic Email Docs
         </a>
       </footer>
     </main>

@@ -11,8 +11,8 @@ One Lambda function behind an HTTP API (API Gateway v2) that sends transactional
 - Node.js 20+
 - [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html) and configured AWS credentials
 - Docker (only for `sam local start-api`)
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Setup
 
@@ -100,7 +100,7 @@ queryStringParameters.token against process.env.ELASTICEMAIL_WEBHOOK_TOKEN. Log 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [AWS SAM docs](https://docs.aws.amazon.com/serverless-application-model/)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

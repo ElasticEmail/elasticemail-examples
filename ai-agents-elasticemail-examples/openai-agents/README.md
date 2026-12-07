@@ -9,8 +9,8 @@ A function tool for the OpenAI Agents SDK for TypeScript (`@openai/agents`) that
 ## Prerequisites
 
 - Node.js 20+
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An Elastic Email API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An Elastic Email API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 - An OpenAI API key from [platform.openai.com](https://platform.openai.com/api-keys)
 
 ## Setup
@@ -113,9 +113,9 @@ Pass details.toolCall.callId (third execute argument) as the second argument of 
 - [OpenAI Agents SDK for TypeScript](https://openai.github.io/openai-agents-js/)
 - [Agents SDK: tools](https://openai.github.io/openai-agents-js/guides/tools/)
 - [Agents SDK: human in the loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/)
-- [Elastic Email MCP server](https://elasticemail.com/mcp)
+- [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

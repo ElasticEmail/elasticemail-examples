@@ -19,11 +19,11 @@
   ·
   <a href="#using-with-ai-agents">AI Agents</a>
   ·
-  <a href="https://elasticemail.com/developers/api-documentation/rest-api">API Docs</a>
+  <a href="https://docs.elasticemail.com/docs/api-reference/v4">API Docs</a>
   ·
   <a href="https://app.elasticemail.com/marketing/settings/new/manage-api">Get an API Key</a>
   ·
-  <a href="https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain">Verify Your Domain</a>
+  <a href="https://docs.elasticemail.com/docs/verify-domain">Verify Your Domain</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
   <a href="https://github.com/ElasticEmail/elasticemail-examples/stargazers"><img src="https://img.shields.io/github/stars/ElasticEmail/elasticemail-examples?style=flat" alt="GitHub stars" /></a>
   <a href="https://github.com/ElasticEmail/elasticemail-examples/issues"><img src="https://img.shields.io/github/issues/ElasticEmail/elasticemail-examples" alt="Open issues" /></a>
   <a href="#all-stacks"><img src="https://img.shields.io/badge/stacks-24-4FD1C5" alt="24 stacks" /></a>
-  <a href="https://elasticemail.com/developers/api-documentation/rest-api"><img src="https://img.shields.io/badge/API-v4-2D2F7A" alt="Elastic Email API v4" /></a>
+  <a href="https://docs.elasticemail.com/docs/api-reference/v4"><img src="https://img.shields.io/badge/API-v4-2D2F7A" alt="Elastic Email API v4" /></a>
   <a href="#using-with-ai-agents"><img src="https://img.shields.io/badge/AI_agent-ready-4FD1C5" alt="AI agent ready" /></a>
 </p>
 
@@ -100,7 +100,10 @@ all in [All stacks](#all-stacks).
 - [Claude Code and AI agent support](#using-with-ai-agents)
 - [MCP integration](#using-with-ai-agents)
 
-Every example runs on the free plan - see [plans and pricing](https://elasticemail.com/email-api-pricing).
+Most examples run on the free plan. A few need a particular plan: signed webhooks need a PRO plan,
+contacts, lists and double opt-in need an Email Marketing plan, and suppressions and inbound email
+need an Email API plan. See [products and plans](https://docs.elasticemail.com/docs/products-and-plans) and
+[pricing](https://elasticemail.com/email-api-pricing).
 
 ## Using with AI agents
 
@@ -130,7 +133,7 @@ into your project instead of guessing at the API.
 For other agents that support skills, copy `skills/elasticemail/` into the agent's skills folder
 (for example `.cursor/skills/` or `~/.codex/skills/`), or use the `npx skills add` command above.
 
-**Give the agent API access with the [Elastic Email MCP server](https://elasticemail.com/mcp).**
+**Give the agent API access with the [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server).**
 It sends email and manages contacts, lists, segments, templates, domains, suppressions and campaigns.
 It is hosted at `https://mcp.elasticemail.com`, nothing to install; it takes your API key in the
 `X-Auth-Token` header:
@@ -148,7 +151,7 @@ claude mcp add --transport http elasticemail https://mcp.elasticemail.com --head
 { "servers": { "elasticemail": { "type": "http", "url": "https://mcp.elasticemail.com", "headers": { "X-Auth-Token": "<api key>" } } } }
 ```
 
-The full tool list and setup docs are at [elasticemail.com/mcp](https://elasticemail.com/mcp).
+The full tool list and setup docs are at [docs.elasticemail.com/docs/mcp-server](https://docs.elasticemail.com/docs/mcp-server).
 
 ## All stacks
 
@@ -186,7 +189,7 @@ every example and route for that language.
 | **AI agents** | [Send your first email from an AI agent](ai-agents-elasticemail-examples/QUICKSTART.md) | [AI agent examples](ai-agents-elasticemail-examples/) | Vercel AI SDK, LangChain, OpenAI Agents SDK |
 | **Background jobs** | [Send your first email from a background job](queues-elasticemail-examples/QUICKSTART.md) | [Queue examples](queues-elasticemail-examples/) | BullMQ, Inngest, Trigger.dev |
 
-JavaScript and TypeScript stacks use [`@elasticemail/elasticemail-client-ts-axios`](https://github.com/ElasticEmail/elasticemail-ts-axios). Other languages use the matching [Elastic Email SDK](https://elasticemail.com/developers/api-libraries). Elixir calls the REST API directly with Req.
+JavaScript and TypeScript stacks use [`@elasticemail/elasticemail-client-ts-axios`](https://github.com/ElasticEmail/elasticemail-ts-axios). Other languages use the matching [Elastic Email SDK](https://docs.elasticemail.com/docs/sdks). Elixir calls the REST API directly with Req.
 All stacks are pinned to the 4.4 SDK line and target REST API v4.
 
 ## Send with SMTP
@@ -259,10 +262,10 @@ stack, come here when you need the detail.
 ## Getting Started
 
 1. **Get an API key** from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api).
-   Copy it straight away - it is shown once. [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings) covers creating and managing keys.
+   Copy it straight away - it is shown once. [API settings](https://docs.elasticemail.com/docs/create-api-key) covers creating and managing keys.
 
 2. **Verify a sender domain** in the Elastic Email dashboard. Examples send from `EMAIL_FROM`, which must belong to a verified domain.
-   Publishing the SPF and DKIM records takes a few minutes - [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain) walks through it.
+   Publishing the SPF and DKIM records takes a few minutes - [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain) walks through it.
 
 3. **Clone this repository**:
    ```bash
@@ -308,11 +311,11 @@ Full detail: [Webhooks](docs/webhooks.md) and [Inbound email](docs/inbound-email
 ## Resources
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
-- [Elastic Email Developers](https://elasticemail.com/developers)
-- [REST API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
-- [API Libraries](https://elasticemail.com/developers/api-libraries)
+- [Elastic Email Docs](https://docs.elasticemail.com/docs)
+- [REST API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
+- [API Libraries](https://docs.elasticemail.com/docs/sdks)
 - [Elastic Email CLI](https://github.com/ElasticEmail/elasticemail-cli)
-- [Elastic Email MCP server](https://elasticemail.com/mcp)
+- [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)
 - [Dashboard](https://app.elasticemail.com)
 
 ## Contributing

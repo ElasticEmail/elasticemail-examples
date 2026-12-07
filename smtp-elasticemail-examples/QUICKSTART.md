@@ -16,14 +16,14 @@ In the dashboard, open Settings > SMTP and click Create SMTP Credentials. The us
 the email address you log in with. Copy the password straight away. You can't read it again
 after you close the window.
 
-The fields and ports are described in [SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings).
+The fields and ports are described in [SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain, over SMTP just as over the API.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Send with curl
 

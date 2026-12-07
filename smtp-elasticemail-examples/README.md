@@ -15,8 +15,8 @@ framework's mailer and you want to swap the provider without touching the send c
 
 ## Prerequisites
 
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- SMTP credentials, created in the dashboard under Settings > SMTP > Create SMTP Credentials ([SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- SMTP credentials, created in the dashboard under Settings > SMTP > Create SMTP Credentials ([SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings))
 - The tool or framework you want to connect
 
 ## SMTP settings
@@ -132,7 +132,7 @@ More symptoms: [Troubleshooting](../docs/troubleshooting.md#smtp).
 ## Resources
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
-- [Elastic Email Developers](https://elasticemail.com/developers)
+- [Elastic Email Docs](https://docs.elasticemail.com/docs)
 - [Plans and pricing](https://elasticemail.com/email-api-pricing)
 - [Dashboard](https://app.elasticemail.com)
 

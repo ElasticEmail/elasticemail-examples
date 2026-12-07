@@ -60,14 +60,14 @@ A machine-readable map from use case to source file for every stack is in [examp
 
 - [AGENTS.md](https://github.com/ElasticEmail/elasticemail-examples/blob/main/AGENTS.md): repository layout, conventions and the rules that are easy to get wrong
 - [Agent skill](https://github.com/ElasticEmail/elasticemail-examples/blob/main/skills/elasticemail/SKILL.md): step-by-step instructions for adding Elastic Email to an existing project
-- [Elastic Email MCP server](https://elasticemail.com/mcp): lets an agent send email, manage contacts, campaigns and templates through MCP
+- [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server): lets an agent send email, manage contacts, campaigns and templates through MCP
 
 ## Optional
 
 - [Elastic Email email API](https://elasticemail.com/email-api): product overview
-- [REST API reference](https://elasticemail.com/developers/api-documentation/rest-api)
-- [API libraries](https://elasticemail.com/developers/api-libraries): every official SDK
+- [REST API reference](https://docs.elasticemail.com/docs/api-reference/v4)
+- [API libraries](https://docs.elasticemail.com/docs/sdks): every official SDK
 - [Plans and pricing](https://elasticemail.com/email-api-pricing)
-- [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain)
-- [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings): creating and scoping API keys
-- [SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings): SMTP host, ports and credentials
+- [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain)
+- [API settings](https://docs.elasticemail.com/docs/create-api-key): creating and scoping API keys
+- [SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings): SMTP host, ports and credentials

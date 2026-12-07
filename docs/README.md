@@ -55,7 +55,7 @@ credentials rather than the API key. See the [SMTP integrations](../smtp-elastic
 ## Resources
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
-- [Elastic Email API reference](https://elasticemail.com/developers/api-documentation/rest-api) - every endpoint and parameter
-- [Elastic Email SDKs](https://elasticemail.com/developers/api-libraries) - official client libraries
+- [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
+- [Elastic Email SDKs](https://docs.elasticemail.com/docs/sdks) - official client libraries
 - [All example stacks](../README.md) - 24 languages, frameworks and serverless platforms
 - [SMTP integrations](../smtp-elasticemail-examples/README.md) - Auth0, Supabase, WordPress, Django, Rails and more over SMTP

@@ -10,8 +10,8 @@ environment variables instead of a credential.
 ## Prerequisites
 
 - n8n Cloud or a self-hosted n8n instance (plus access to its environment for the second section)
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings))
 
 ## Workflow emails: SMTP credential
 

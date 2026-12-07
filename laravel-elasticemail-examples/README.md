@@ -16,8 +16,8 @@ as the HTML body. Laravel's Mail transport is not used, so you get the `Transact
 
 - PHP 8.3+ (8.3.36, 8.4.27, 8.5.12 or newer; earlier releases are open to CVE-2026-109618 and CVE-2026-109619)
 - Composer
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Installation
 
@@ -248,8 +248,8 @@ $result = $emailsApi->emailsTransactionalPost(new EmailTransactionalMessageData(
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email PHP SDK](https://github.com/ElasticEmail/elasticemail-php)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
-- [Elastic Email Developers](https://elasticemail.com/developers)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
+- [Elastic Email Docs](https://docs.elasticemail.com/docs)
 
 ## License
 

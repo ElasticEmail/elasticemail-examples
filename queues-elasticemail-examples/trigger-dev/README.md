@@ -10,8 +10,8 @@ A Trigger.dev task that sends transactional email through the [Elastic Email](ht
 
 - Node.js 20+
 - A [Trigger.dev](https://trigger.dev) account and project (Trigger.dev Cloud or self-hosted). `trigger dev` connects to it even for local runs.
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Setup
 

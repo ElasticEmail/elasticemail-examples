@@ -10,8 +10,8 @@ scripts and any codebase where PHP's `mail()` depends on the host's local mail s
 ## Prerequisites
 
 - PHP 8.2+ (8.2.35, 8.3.36, 8.4.27, 8.5.12 or newer; earlier releases are open to CVE-2026-109618 and CVE-2026-109619) with the `openssl` extension, and Composer
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings))
 
 ## Setup
 

@@ -11,8 +11,8 @@ Send transactional and bulk email from Kotlin with the [Elastic Email](https://e
 
 - Java 17+ (the Kotlin compiler comes from Maven, no separate install needed)
 - Maven 3.8+
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Installation
 
@@ -225,8 +225,8 @@ kotlin-elasticemail-examples/
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email Java SDK](https://github.com/ElasticEmail/elasticemail-java) - the SDK these Kotlin examples call
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
-- [Elastic Email Developers](https://elasticemail.com/developers)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
+- [Elastic Email Docs](https://docs.elasticemail.com/docs)
 - [Java examples](../java-elasticemail-examples/) - the same use cases in Java, with Javalin and Spring Boot
 
 ## License

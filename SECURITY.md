@@ -21,5 +21,5 @@ production code are in scope, for example:
 ## If you leaked an API key
 
 If you committed an Elastic Email API key to this or any other repository, revoke it right away in
-[API settings](https://help.elasticemail.com/en/articles/4799160-api-settings) and create a new one.
+[API settings](https://docs.elasticemail.com/docs/create-api-key) and create a new one.
 Removing the commit does not remove the key from forks, caches or clones.

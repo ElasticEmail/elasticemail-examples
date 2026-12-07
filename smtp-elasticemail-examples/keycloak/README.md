@@ -10,8 +10,8 @@ admin console or set them from a script with `kcadm.sh`.
 ## Prerequisites
 
 - A Keycloak server and an admin account with the `manage-realm` role on the realm you configure
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings))
 
 ## Option 1: Admin console
 

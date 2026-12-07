@@ -10,8 +10,8 @@ Appwrite Cloud, each project has its own custom SMTP form.
 ## Prerequisites
 
 - A self-hosted Appwrite server (Docker Compose), or an Appwrite Cloud project on a plan that includes custom SMTP
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- SMTP credentials from Settings > SMTP in the Elastic Email dashboard ([SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings))
 
 ## Option 1: Self-hosted (environment variables)
 

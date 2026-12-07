@@ -65,8 +65,8 @@ credentials rather than the API key. See the [SMTP integrations](../smtp-elastic
 ## Resources
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
-- [Elastic Email API reference](https://elasticemail.com/developers/api-documentation/rest-api) - every endpoint and parameter
-- [Elastic Email SDKs](https://elasticemail.com/developers/api-libraries) - official client libraries
+- [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
+- [Elastic Email SDKs](https://docs.elasticemail.com/docs/sdks) - official client libraries
 - [All example stacks](../README.md) - 24 languages, frameworks and serverless platforms
 - [SMTP integrations](../smtp-elasticemail-examples/README.md) - Auth0, Supabase, WordPress, Django, Rails and more over SMTP
 
@@ -547,7 +547,7 @@ The `From` address must belong to a domain verified on your account. An unverifi
 by the API at send time - you get a 4xx immediately, not a bounce an hour later.
 
 This guide covers what the records do and how to read verification state from the API. To add the
-domain and publish the records in the dashboard, follow [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+domain and publish the records in the dashboard, follow [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## Adding a domain and reading its state
 
@@ -745,12 +745,12 @@ Every stack reads the same set of variables from a `.env` file next to the proje
 
 | Variable | Required | Default | Used by |
 |---|---|---|---|
-| `ELASTICEMAIL_API_KEY` | yes | - | Every example. Without it the SDK is not configured and the scripts exit early with a message. Create one in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings). |
+| `ELASTICEMAIL_API_KEY` | yes | - | Every example. Without it the SDK is not configured and the scripts exit early with a message. Create one in [API settings](https://docs.elasticemail.com/docs/create-api-key). |
 | `EMAIL_FROM` | yes | `Acme <hello@yourdomain.com>` | The `From` header on every send. Must belong to a domain verified on the account. |
 | `EMAIL_TO` | yes | `you@yourdomain.com` | Test recipient for the standalone scripts. Elastic Email has no sandbox address, so use one of your own inboxes. |
 | `CONTACT_EMAIL` | no | falls back to `EMAIL_FROM` | Team inbox. The inbound handler forwards parsed mail here; the contact form example sends its notification here. |
 | `ELASTICEMAIL_WEBHOOK_SECRET` | no | empty | Signing secret (`whsec_...`) returned once when a webhook is created with `EnableSigning: true`. When set, webhook handlers require a valid `X-ElasticEmail-Signature`; when empty they fall back to `ELASTICEMAIL_WEBHOOK_TOKEN`. See [Webhooks](webhooks.md). |
-| `ELASTICEMAIL_WEBHOOK_TOKEN` | no | `change_me` | Shared secret appended to inbound URLs and unsigned webhook URLs as `?token=`, and the HMAC key for double opt-in confirm links. Change it before exposing anything publicly. |
+| `ELASTICEMAIL_WEBHOOK_TOKEN` | no | `change_me` | Shared secret appended to inbound URLs and unsigned webhook URLs as `?token=`, and the HMAC key for double opt-in confirm links. Change it before exposing anything publicly. The examples share one token for simplicity; in production use a separate token per endpoint, so a leak of one doesn't expose the others. |
 | `ELASTICEMAIL_LIST_NAME` | no | `Newsletter` | Contact list used by the contacts and double opt-in examples. Created on first run if missing. |
 | `ELASTICEMAIL_TEMPLATE_NAME` | no | `welcome-example` | Template used by the template example. Created on first run if missing. |
 | `PUBLIC_URL` | no | per stack (see below) | Base URL used to build confirm links and the webhook/inbound URLs that get registered with Elastic Email. Set it to your tunnel URL during local development. |
@@ -770,7 +770,7 @@ map them onto the framework's own names (`MAIL_*` in Laravel, `EMAIL_*` settings
 | `ELASTICEMAIL_SMTP_HOST` | no | `smtp.elasticemail.com` | SMTP server. |
 | `ELASTICEMAIL_SMTP_PORT` | no | `2525` | `2525`, `587` or `25` with STARTTLS; `465` with implicit TLS. |
 | `ELASTICEMAIL_SMTP_USERNAME` | yes, for SMTP | - | Username from Settings > SMTP in the dashboard. Defaults to your login email there. |
-| `ELASTICEMAIL_SMTP_PASSWORD` | yes, for SMTP | - | SMTP password generated with the credentials and shown once. Not the API key. See [SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings). |
+| `ELASTICEMAIL_SMTP_PASSWORD` | yes, for SMTP | - | SMTP password generated with the credentials and shown once. Not the API key. See [SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings). |
 
 `EMAIL_FROM` and `EMAIL_TO` mean the same over SMTP as over the API.
 
@@ -834,7 +834,7 @@ The default matches the dev server port, so local links work without editing any
 
 - A verified sender is not optional. Sending from an unverified domain returns a 4xx from the API,
   not a bounce later. See [Domains and deliverability](domains-and-deliverability.md), or
-  [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain) for the dashboard steps.
+  [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain) for the dashboard steps.
 - `ELASTICEMAIL_WEBHOOK_SECRET` comes from Elastic Email, not from you: copy it from the webhook create
   (or rotate) response. Rotating it has no grace period, so update the variable straight away.
 - `ELASTICEMAIL_WEBHOOK_TOKEN` does double duty: URL secret and HMAC key. If you rotate it, confirm
@@ -1030,6 +1030,9 @@ Without that, anyone who can trigger a webhook can forge lines in your logs.
 
 An inbound route tells Elastic Email what to do with mail arriving at your domain. The examples use
 `NotifyViaHttp`: the message is parsed and POSTed to your endpoint as form fields.
+
+> Inbound email is available on Email API plans. See
+> [products and plans](https://docs.elasticemail.com/docs/products-and-plans).
 
 ## Prerequisite: MX record
 
@@ -1362,7 +1365,8 @@ See the [API map](api-map.md) for the method name in your language.
 
 A suppression stops mail to an address regardless of what your lists say. Elastic Email keeps three
 kinds: unsubscribes, bounces and complaints. Suppressions apply to the whole account and are
-available on both Email API and Email Marketing plans.
+available on Email API plans. On Email Marketing plans, bounces, complaints and unsubscribes show as
+contact statuses instead. See [products and plans](https://docs.elasticemail.com/docs/products-and-plans).
 
 ```typescript
 // Add
@@ -1524,12 +1528,12 @@ old value exported, and remember that `.env` is read from the working directory 
 **400 with a message about the sender**
 `EMAIL_FROM` is not on a verified domain. Run the domains example to see the state, and read
 [Domains and deliverability](domains-and-deliverability.md). If the domain is not verified yet,
-[How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain)
+[How to verify your domain](https://docs.elasticemail.com/docs/verify-domain)
 has the dashboard steps. The `Name <address>` form is fine; the address inside it is what gets checked.
 
 **400 `Access Denied.`**
 The API key doesn't have the access level the call needs (the v4 API has no 403), or the account is
-disabled. Check the key's access levels in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+disabled. Check the key's access levels in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 **412 Precondition Failed**
 An account or plan limit, for example `Too many contacts for current billing plan.` or a list limit.
@@ -1683,7 +1687,7 @@ forms that set `From` to the visitor's address hit this. Put the visitor in `Rep
 
 Print the full error body - the `Error` field is usually specific. Every stack has a helper for this;
 see [Error handling](error-handling.md). Then check the
-[REST API reference](https://elasticemail.com/developers/api-documentation/rest-api).
+[REST API reference](https://docs.elasticemail.com/docs/api-reference/v4).
 
 ---
 
@@ -1737,10 +1741,14 @@ secret (and returns the new one, only in that response), `webhookByPublicidDelet
 The SDK method names in every language are in [api-map.md](api-map.md). Signing needs the SDKs at
 4.3.0 or later.
 
+> Request signing and POST + JSON delivery are available on PRO plans (Email API and Email
+> Marketing), whether you create the webhook through the API or in the dashboard. On other plans,
+> create an unsigned webhook and protect it with a `?token=`.
+
 For an unsigned webhook, leave out `EnableSigning` and `DeliveryMethod` and put the token in the URL:
 `${publicUrl}/webhook?token=${encodeURIComponent(token)}`.
 
-You can also create it in the dashboard (Email API and Email Marketing, PRO plans): **Settings > Manage
+You can also create it in the dashboard: **Settings > Manage
 webhooks > Create webhook**, choose **POST (JSON body)** under **Delivery and security**, tick **Sign
 requests**, and copy the secret from the **Webhook created.** window into `ELASTICEMAIL_WEBHOOK_SECRET`.
 It is shown only there. Signed webhooks get a **Signed** label in the list.
@@ -1964,14 +1972,14 @@ Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 In the dashboard, add your domain and publish the SPF and DKIM records it shows you. Every email you
 send has to come from an address on a verified domain - there is no shared sandbox sender.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -2100,14 +2108,14 @@ with Slim, or with Symfony.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -2265,14 +2273,14 @@ to a mailer.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -2404,14 +2412,14 @@ plain, with Flask, FastAPI or Django.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -2556,14 +2564,14 @@ with Sinatra or with Rails.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -2699,14 +2707,14 @@ with Chi or with Gin.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -2871,14 +2879,14 @@ with Javalin or with Spring Boot.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -3033,14 +3041,14 @@ console app, with ASP.NET Minimal APIs or with ASP.NET MVC.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -3185,14 +3193,14 @@ on the JVM. Works as a plain `main` function or behind a Ktor 3 server.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -3340,14 +3348,14 @@ The web example uses Axum.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -3509,14 +3517,14 @@ examples call the REST API directly through a small `ElasticEmail` module built 
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -3665,14 +3673,14 @@ TypeScript SDK. You won't need a framework.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. Every email has
 to come from an address on a verified domain - there is no shared sandbox sender.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -3828,14 +3836,14 @@ Email TypeScript SDK wrapped as an injectable service.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. Every email has
 to come from an address on a verified domain - there is no shared sandbox sender.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -3977,14 +3985,14 @@ Elastic Email TypeScript SDK (`@elasticemail/elasticemail-client-ts-axios`).
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. Every email has
 to come from an address on a verified domain - there is no shared sandbox sender.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -4128,14 +4136,14 @@ TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. Every email has
 to come from an address on a verified domain - there is no shared sandbox sender.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -4279,14 +4287,14 @@ SDK. The same code runs on Node, Bun, Deno, Cloudflare Workers and Vercel - see 
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -4416,14 +4424,14 @@ on its own.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -4539,14 +4547,14 @@ Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -4674,14 +4682,14 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -4794,14 +4802,14 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -4932,14 +4940,14 @@ TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -5085,14 +5093,14 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -5220,14 +5228,14 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -5357,14 +5365,14 @@ here is a standalone project with the same three endpoints:
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. The code, on every platform
 
@@ -5684,14 +5692,14 @@ In the dashboard, open Settings > SMTP and click Create SMTP Credentials. The us
 the email address you log in with. Copy the password straight away. You can't read it again
 after you close the window.
 
-The fields and ports are described in [SMTP settings](https://help.elasticemail.com/en/articles/4803409-smtp-settings).
+The fields and ports are described in [SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain, over SMTP just as over the API.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Send with curl
 
@@ -5772,14 +5780,14 @@ both parts with the Elastic Email TypeScript SDK on Node.js.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. Every email has
 to come from an address on a verified domain - there is no shared sandbox sender.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install
 
@@ -5917,14 +5925,14 @@ Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/sett
 and copy it. You will not be able to read it again. An agent only needs to send, so a key limited to
 sending is enough.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. The `From`
 address must be on a verified domain.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install and configure
 
@@ -6033,14 +6041,14 @@ Trigger.dev, follow the README in their folders once this works.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
 Add your domain in the dashboard and publish the SPF and DKIM records it shows you. `EMAIL_FROM`
 must be on a verified domain; if it is not, the worker fails the job at once instead of retrying it.
 
-Step by step, with the exact DNS records to publish: [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 
 ## 3. Install and configure
 

@@ -57,7 +57,7 @@ OPENAI_API_KEY          openai-agents
 OPENAI_MODEL            openai-agents (optional, default: the SDK's default model)
 ```
 
-`EMAIL_FROM` must be on a domain verified in your Elastic Email account ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain)). Create the API key in the dashboard ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings)). The full list for the repository is in [docs/environment-variables.md](../docs/environment-variables.md).
+`EMAIL_FROM` must be on a domain verified in your Elastic Email account ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain)). Create the API key in the dashboard ([API settings](https://docs.elasticemail.com/docs/create-api-key)). The full list for the repository is in [docs/environment-variables.md](../docs/environment-variables.md).
 
 ## How this relates to the MCP server and the agent skill
 
@@ -66,7 +66,7 @@ This repository offers three ways to combine Elastic Email with AI agents. They 
 | | What it is | Use it when |
 |---|---|---|
 | **These examples** | One narrow tool embedded in your own agent code | You are building an agent or AI feature and want it to send email, with limits you control in code |
-| [Elastic Email MCP server](https://elasticemail.com/mcp) | A hosted server at `https://mcp.elasticemail.com` that exposes many ready-made tools (send, contacts, lists, segments, templates, campaigns) to any MCP client over HTTP | You want Claude Code, Cursor, VS Code or another MCP client to work with your Elastic Email account directly |
+| [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server) | A hosted server at `https://mcp.elasticemail.com` that exposes many ready-made tools (send, contacts, lists, segments, templates, campaigns) to any MCP client over HTTP | You want Claude Code, Cursor, VS Code or another MCP client to work with your Elastic Email account directly |
 | [Agent skill](../skills/elasticemail/SKILL.md) | Instructions that help a coding agent write Elastic Email integration code | You want a coding agent to add Elastic Email to an existing project |
 
 The MCP server gives an agent broad access to the account. The tool here gives it exactly one action, with the recipient check and error format defined by you. Frameworks that support MCP clients (the AI SDK, LangChain and the OpenAI Agents SDK all do) can use the MCP server instead, but then the server's tool set, not your code, decides what the agent can do.
@@ -74,9 +74,9 @@ The MCP server gives an agent broad access to the account. The tool here gives i
 ## Resources
 
 - [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
-- [Elastic Email MCP server](https://elasticemail.com/mcp)
+- [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Error handling](../docs/error-handling.md)
 - Questions about your account: use the chat widget on [elasticemail.com](https://elasticemail.com)
 

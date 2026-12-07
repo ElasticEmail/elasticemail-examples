@@ -39,7 +39,8 @@ instead of writing API calls from memory. The examples target REST API v4 with t
   - `EMAIL_FROM` - must be on a domain verified in Elastic Email
   - `ELASTICEMAIL_WEBHOOK_SECRET` - the signing secret returned once when a webhook is created with
     `EnableSigning: true` (only if you add webhook handlers)
-  - `ELASTICEMAIL_WEBHOOK_TOKEN` - only if you add inbound handlers or unsigned webhooks
+  - `ELASTICEMAIL_WEBHOOK_TOKEN` - only if you add inbound handlers or unsigned webhooks; the examples
+    share one token for simplicity, in production use a separate token per endpoint
 - Keep the key server-side. In Next.js, Nuxt, SvelteKit, Remix, Astro and similar, call the SDK only
   from server code (route handlers, server actions, `+server` files, `.server.ts` modules).
 
@@ -56,8 +57,8 @@ instead of writing API calls from memory. The examples target REST API v4 with t
   timeouts, 409, 429, 5xx and 503 (after `Retry-After`) with the same key; 422 means the body changed
   or keys collide, so fix the code. If the app exposes its own send endpoint, forward the caller's
   `Idempotency-Key` header.
-- Webhook handlers: create webhooks with `EnableSigning: true` and `DeliveryMethod: "PostJson"`
-  (SDKs 4.3.0+). Verify `X-ElasticEmail-Signature: v1=<hex>` = HMAC-SHA256 of
+- Webhook handlers: on PRO plans, create webhooks with `EnableSigning: true` and `DeliveryMethod: "PostJson"`
+  (SDKs 4.3.0+; signing is PRO-only, other plans use the unsigned `?token=` route below). Verify `X-ElasticEmail-Signature: v1=<hex>` = HMAC-SHA256 of
   `{X-ElasticEmail-Timestamp}\n{METHOD}\n{raw path+query}\n{raw body}` with the signing secret, against
   the raw body, within 5 minutes, in constant time; 401 on mismatch. Webhooks created without
   signing send **unsigned GET** requests with the event in the query string: verify `?token=` with a
@@ -68,8 +69,8 @@ instead of writing API calls from memory. The examples target REST API v4 with t
 
 ## 4. Tell the user what they must do outside the code
 
-- Create an API key: https://help.elasticemail.com/en/articles/4799160-api-settings
-- Verify the sending domain (SPF, DKIM): https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain
+- Create an API key: https://docs.elasticemail.com/docs/create-api-key
+- Verify the sending domain (SPF, DKIM): https://docs.elasticemail.com/docs/verify-domain
 - For webhooks or inbound email, the URL must be publicly reachable when it is saved in Elastic Email
   (use a tunnel such as ngrok during development).
 

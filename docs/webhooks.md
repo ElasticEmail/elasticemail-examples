@@ -46,10 +46,14 @@ secret (and returns the new one, only in that response), `webhookByPublicidDelet
 The SDK method names in every language are in [api-map.md](api-map.md). Signing needs the SDKs at
 4.3.0 or later.
 
+> Request signing and POST + JSON delivery are available on PRO plans (Email API and Email
+> Marketing), whether you create the webhook through the API or in the dashboard. On other plans,
+> create an unsigned webhook and protect it with a `?token=`.
+
 For an unsigned webhook, leave out `EnableSigning` and `DeliveryMethod` and put the token in the URL:
 `${publicUrl}/webhook?token=${encodeURIComponent(token)}`.
 
-You can also create it in the dashboard (Email API and Email Marketing, PRO plans): **Settings > Manage
+You can also create it in the dashboard: **Settings > Manage
 webhooks > Create webhook**, choose **POST (JSON body)** under **Delivery and security**, tick **Sign
 requests**, and copy the secret from the **Webhook created.** window into `ELASTICEMAIL_WEBHOOK_SECRET`.
 It is shown only there. Signed webhooks get a **Signed** label in the list.

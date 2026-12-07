@@ -10,8 +10,8 @@ Three Deno functions built on the [Elastic Email](https://elasticemail.com/email
 
 - [Supabase CLI](https://supabase.com/docs/guides/cli) 1.200+ and Docker (for local serving)
 - A Supabase project
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Setup
 
@@ -118,7 +118,7 @@ the verification link built from email_data.token_hash and email_action_type.
 - [Supabase Edge Functions](https://supabase.com/docs/guides/functions)
 - [Supabase Auth Send Email hook](https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

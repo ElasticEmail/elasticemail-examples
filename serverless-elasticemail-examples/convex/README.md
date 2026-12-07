@@ -9,8 +9,8 @@ A Convex backend that sends transactional email through the [Elastic Email](http
 ## Prerequisites
 
 - Node.js 20+ and a Convex account (or a local deployment, see below)
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 The Convex CLI ships in the `convex` npm package, so there is nothing to install globally.
 
@@ -106,7 +106,7 @@ against process.env.ELASTICEMAIL_WEBHOOK_TOKEN. Log the status field.
 - [Convex actions and the Node.js runtime](https://docs.convex.dev/functions/actions)
 - [Convex environment variables](https://docs.convex.dev/production/environment-variables)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

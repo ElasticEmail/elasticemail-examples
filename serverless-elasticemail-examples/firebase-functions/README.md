@@ -10,8 +10,8 @@ Two 2nd gen Cloud Functions for Firebase, written in TypeScript on Node.js 20, t
 
 - Node.js 20+ and a Firebase project on the Blaze plan (Cloud Functions and Secret Manager require it)
 - `npm install -g firebase-tools`
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Setup
 
@@ -122,7 +122,7 @@ when email_verified is true, and throws HttpsError on failure.
 - [Configure secrets](https://firebase.google.com/docs/functions/config-env#secret-manager)
 - [Call functions from your app](https://firebase.google.com/docs/functions/callable) (Flutter, iOS, Android, web)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 
 ## License
 

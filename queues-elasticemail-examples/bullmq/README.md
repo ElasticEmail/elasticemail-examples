@@ -10,8 +10,8 @@ A BullMQ worker on Node.js that sends transactional email through the [Elastic E
 
 - Node.js 20+
 - Docker with Compose, or any Redis 5+ you can reach
-- An Elastic Email account with a verified sender domain ([How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain))
-- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://help.elasticemail.com/en/articles/4799160-api-settings))
+- An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
+- An API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 
 ## Setup
 
@@ -124,7 +124,7 @@ script using queue.addBulk with a stable jobId per recipient (no ":" in the id).
 - [BullMQ docs](https://docs.bullmq.io)
 - [BullMQ: retrying failing jobs](https://docs.bullmq.io/guide/retrying-failing-jobs)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
-- [Elastic Email API Reference](https://elasticemail.com/developers/api-documentation/rest-api)
+- [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Error handling](../../docs/error-handling.md)
 
 ## License
