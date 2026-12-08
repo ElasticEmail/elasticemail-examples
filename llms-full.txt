@@ -2,7 +2,7 @@
 
 > Every language-neutral guide and every stack quickstart from the Elastic Email examples repository, in one file.
 > Repository: https://github.com/ElasticEmail/elasticemail-examples. Index: https://github.com/ElasticEmail/elasticemail-examples/blob/main/llms.txt. Use-case to file map: https://github.com/ElasticEmail/elasticemail-examples/blob/main/examples.json.
-> Examples target the Elastic Email REST API v4 with the official SDKs at version 4.4.0.
+> Examples target the Elastic Email REST API v4 with the official SDKs at version 4.5.0.
 
 ---
 
@@ -2403,7 +2403,7 @@ plain, with Flask, FastAPI or Django.
 
 ## Prerequisites
 
-- Python 3.9+
+- Python 3.11+
 - An [Elastic Email account](https://app.elasticemail.com)
 - A verified sending domain
 
@@ -2587,7 +2587,7 @@ In a project of your own:
 
 ```ruby
 # Gemfile
-gem "ElasticEmail", "~> 4.4"
+gem "ElasticEmail", "~> 4.5"
 gem "dotenv", "~> 3.0"
 ```
 
@@ -2698,7 +2698,7 @@ with Chi or with Gin.
 
 ## Prerequisites
 
-- Go 1.22+
+- Go 1.23+
 - An [Elastic Email account](https://app.elasticemail.com)
 - A verified sending domain
 
@@ -2901,7 +2901,7 @@ The SDK is not on Maven Central. It comes from JitPack, which the `pom.xml` alre
 <dependency>
   <groupId>com.github.ElasticEmail</groupId>
   <artifactId>elasticemail-java</artifactId>
-  <version>4.4.0</version>
+  <version>4.5.0</version>
 </dependency>
 ```
 
@@ -3216,7 +3216,7 @@ already configures next to the `kotlin-maven-plugin`:
 <dependency>
   <groupId>com.github.ElasticEmail</groupId>
   <artifactId>elasticemail-java</artifactId>
-  <version>4.4.0</version>
+  <version>4.5.0</version>
 </dependency>
 ```
 
@@ -3363,7 +3363,7 @@ Add the [`ElasticEmail`](https://crates.io/crates/ElasticEmail) crate from crate
 
 ```toml
 [dependencies]
-ElasticEmail = "4.4"
+ElasticEmail = "4.5"
 tokio = { version = "1", features = ["full"] }
 dotenvy = "0.15"
 ```

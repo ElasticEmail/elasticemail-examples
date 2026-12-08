@@ -7,7 +7,7 @@ description: Add Elastic Email to an existing project - sending transactional or
 
 Copy a working example from https://github.com/ElasticEmail/elasticemail-examples and adapt it,
 instead of writing API calls from memory. The examples target REST API v4 with the official SDKs
-(4.4 line); older v2 code you may remember uses different endpoints and parameters.
+(4.5 line); older v2 code you may remember uses different endpoints and parameters.
 
 ## 1. Find the matching example
 

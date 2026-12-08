@@ -5,7 +5,7 @@ with Chi or with Gin.
 
 ## Prerequisites
 
-- Go 1.22+
+- Go 1.23+
 - An [Elastic Email account](https://app.elasticemail.com)
 - A verified sending domain
 

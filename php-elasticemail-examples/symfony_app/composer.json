@@ -5,7 +5,7 @@
     "license": "MIT",
     "require": {
         "php": "~8.2.35 || ~8.3.36 || ~8.4.27 || ^8.5.12",
-        "elasticemail/elasticemail-php": "^4.4",
+        "elasticemail/elasticemail-php": "^4.5",
         "symfony/framework-bundle": "^6.4 || ^7.0",
         "symfony/http-kernel": "^6.4 || ^7.0",
         "symfony/routing": "^6.4 || ^7.0",

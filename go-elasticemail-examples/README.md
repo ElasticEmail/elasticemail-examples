@@ -5,11 +5,11 @@ Send transactional and bulk email from Go with the [Elastic Email](https://elast
 > **First time here?** The [Go quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `github.com/elasticemail/elasticemail-go/v4@v4.4.0` · Go 1.22+ · Chi 5, Gin 1.10
+**Versions:** Elastic Email REST API v4 · SDK `github.com/elasticemail/elasticemail-go/v4@v4.5.0` · Go 1.23+ · Chi 5, Gin 1.10
 
 ## Prerequisites
 
-- Go 1.22+
+- Go 1.23+
 - An Elastic Email account with a verified sender domain ([How to verify your domain](https://docs.elasticemail.com/docs/verify-domain))
 - API key from [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api) ([API settings](https://docs.elasticemail.com/docs/create-api-key))
 

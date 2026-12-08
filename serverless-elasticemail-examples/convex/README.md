@@ -4,7 +4,7 @@ A Convex backend that sends transactional email through the [Elastic Email](http
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.4.0` · Convex (Node.js actions) · Convex
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Convex (Node.js actions) · Convex
 
 ## Prerequisites
 

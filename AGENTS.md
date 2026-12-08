@@ -93,7 +93,7 @@ Each stack is self-contained. There is no root package, workspace or shared buil
 - Sends set both an HTML and a plain-text body.
 - JS-family stacks ship `typescript/` and `javascript/`, except NestJS, which is TypeScript only
   (it depends on decorators).
-- SDK versions are pinned to the 4.4 line across all stacks. JS/TS stacks use
+- SDK versions are pinned to the 4.5 line across all stacks. JS/TS stacks use
   `@elasticemail/elasticemail-client-ts-axios`; Elixir has no SDK and calls the REST API with Req.
 - SDK method names follow the OpenAPI spec, spelled per language (`emailsTransactionalPost`,
   `emails_transactional_post`, `EmailsTransactionalPostAsync`, ...). Look them up in
