@@ -70,7 +70,7 @@ and look for the message in your Elastic Email reports.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Firebase: Customize account management emails](https://support.google.com/firebase/answer/7000714)
 - [Firebase: Generate email action links](https://firebase.google.com/docs/auth/admin/email-action-links)
 - [Identity Platform: Config (SMTP fields)](https://docs.cloud.google.com/identity-platform/docs/reference/rest/v2/Config)

@@ -1,6 +1,6 @@
 # Hono Email API Examples - Elastic Email
 
-Send transactional and bulk email from [Hono](https://hono.dev) on Node.js with the [Elastic Email](https://elasticemail.com/email-api) email API. The same handlers port to Cloudflare Workers, Bun and Deno with only the adapter changed. TypeScript and JavaScript variants are included.
+Send transactional and bulk email from [Hono](https://hono.dev) on Node.js with the Elastic Email [Email API](https://elasticemail.com/email-api). The same handlers port to Cloudflare Workers, Bun and Deno with only the adapter changed. TypeScript and JavaScript variants are included.
 
 > **First time here?** The [Hono quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -175,7 +175,7 @@ hono-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

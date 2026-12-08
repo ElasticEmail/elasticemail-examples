@@ -84,7 +84,7 @@ supports only Mailgun for that. This relay doesn't change how newsletters are se
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Ghost: Configuration (mail)](https://docs.ghost.org/config/#mail)
 - [Ghost: Bulk email and newsletters](https://docs.ghost.org/faq/mailgun-newsletters)
 - [All SMTP integrations](../README.md)

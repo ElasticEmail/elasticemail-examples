@@ -1,6 +1,6 @@
 # Send Email from Railway - Elastic Email API
 
-A small Hono server on Node.js that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API, with `/health`, `/send` and `/webhook`, deployed to Railway. Railway runs long-lived containers rather than functions, so this is the same code you would run on any VPS.
+A small Hono server on Node.js that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api), with `/health`, `/send` and `/webhook`, deployed to Railway. Railway runs long-lived containers rather than functions, so this is the same code you would run on any VPS.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -97,7 +97,7 @@ healthcheckPath "/health".
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Railway docs](https://docs.railway.com)
 - [Hono](https://hono.dev)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

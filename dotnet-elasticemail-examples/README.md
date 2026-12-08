@@ -1,6 +1,6 @@
 # .NET Email API Examples (C#) - Elastic Email
 
-Send transactional and bulk email from .NET and C# with the [Elastic Email](https://elasticemail.com/email-api) email API. Console examples plus two web applications - ASP.NET Minimal APIs and ASP.NET MVC - built on the official Elastic Email C# SDK.
+Send transactional and bulk email from .NET and C# with the Elastic Email [Email API](https://elasticemail.com/email-api). Console examples plus two web applications - ASP.NET Minimal APIs and ASP.NET MVC - built on the official Elastic Email C# SDK.
 
 > **First time here?** The [.NET quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -227,7 +227,7 @@ dotnet-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email C# SDK](https://github.com/ElasticEmail/elasticemail-csharp)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

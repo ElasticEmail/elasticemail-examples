@@ -1,6 +1,6 @@
 # Send Email from Azure Functions - Elastic Email API
 
-Three HTTP-triggered Azure Functions on the Node.js v4 programming model (`app.http(...)` from `@azure/functions`) that send transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API and receive its webhooks: `GET /health`, `POST /send` and `GET|POST /webhook`. Written in TypeScript, run locally with Azure Functions Core Tools, and configured through app settings or Key Vault references in Azure.
+Three HTTP-triggered Azure Functions on the Node.js v4 programming model (`app.http(...)` from `@azure/functions`) that send transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) and receive its webhooks: `GET /health`, `POST /send` and `GET|POST /webhook`. Written in TypeScript, run locally with Azure Functions Core Tools, and configured through app settings or Key Vault references in Azure.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -117,7 +117,7 @@ process.env.ELASTICEMAIL_WEBHOOK_TOKEN with crypto.timingSafeEqual and reads for
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Azure Functions Node.js developer guide (v4 model)](https://learn.microsoft.com/azure/azure-functions/functions-reference-node)
 - [Use Key Vault references](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

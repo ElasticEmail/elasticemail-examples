@@ -1,6 +1,6 @@
 # PHP Email API Examples - Elastic Email
 
-Send transactional and bulk email from PHP with the [Elastic Email](https://elasticemail.com/email-api) email API. Standalone scripts plus two web applications - Slim and Symfony - built on the official Elastic Email PHP SDK.
+Send transactional and bulk email from PHP with the Elastic Email [Email API](https://elasticemail.com/email-api). Standalone scripts plus two web applications - Slim and Symfony - built on the official Elastic Email PHP SDK.
 
 > **First time here?** The [PHP quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -250,7 +250,7 @@ php-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email PHP SDK](https://github.com/ElasticEmail/elasticemail-php)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

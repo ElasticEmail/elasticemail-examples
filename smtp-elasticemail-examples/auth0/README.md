@@ -59,7 +59,7 @@ contains the SMTP error returned by Elastic Email.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Auth0: Configure an SMTP email provider](https://auth0.com/docs/customize/email/smtp-email-providers/smtp-server)
 - [Auth0: Customize email templates](https://auth0.com/docs/customize/email/email-templates)
 - [All SMTP integrations](../README.md)

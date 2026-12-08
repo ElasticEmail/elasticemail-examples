@@ -1,6 +1,6 @@
 # Send Email from the Vercel AI SDK - Elastic Email API
 
-A `send_email` tool for the Vercel AI SDK that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API. The tool is defined with `tool()` and a zod schema, calls `emailsTransactionalPost` from `@elasticemail/elasticemail-client-ts-axios`, and runs inside `generateText` with a Claude model from `@ai-sdk/anthropic`. Multi-step tool calling is on, so Claude sends the email, reads the result and then answers.
+A `send_email` tool for the Vercel AI SDK that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api). The tool is defined with `tool()` and a zod schema, calls `emailsTransactionalPost` from `@elasticemail/elasticemail-client-ts-axios`, and runs inside `generateText` with a Claude model from `@ai-sdk/anthropic`. Multi-step tool calling is on, so Claude sends the email, reads the result and then answers.
 
 > Part of the [Elastic Email AI agent examples](../README.md). New here? The [AI agent quickstart](../QUICKSTART.md) walks through this project step by step.
 
@@ -108,7 +108,7 @@ Pass the execute options' toolCallId as the second argument of emailsTransaction
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [AI SDK: tool calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling)
 - [AI SDK: Anthropic provider](https://ai-sdk.dev/providers/ai-sdk-providers/anthropic)
 - [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)

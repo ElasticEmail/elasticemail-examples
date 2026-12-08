@@ -48,7 +48,7 @@ through the Customer.io API.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Customer.io documentation](https://docs.customer.io)
 - [All SMTP integrations](../README.md)
 

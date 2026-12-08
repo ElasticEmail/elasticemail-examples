@@ -1,6 +1,6 @@
 # RedwoodJS Email API Examples - Elastic Email
 
-Send transactional and bulk email from RedwoodJS 8 with the [Elastic Email](https://elasticemail.com/email-api) email API. The API side is a set of serverless functions, the web side is React pages that call them with `fetch` - no GraphQL or Prisma involved. TypeScript and JavaScript variants are included.
+Send transactional and bulk email from RedwoodJS 8 with the Elastic Email [Email API](https://elasticemail.com/email-api). The API side is a set of serverless functions, the web side is React pages that call them with `fetch` - no GraphQL or Prisma involved. TypeScript and JavaScript variants are included.
 
 > **First time here?** The [RedwoodJS quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -140,7 +140,7 @@ typescript/                       (javascript/ has the same layout with .js/.jsx
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

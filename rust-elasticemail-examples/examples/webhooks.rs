@@ -63,7 +63,7 @@ async fn main() {
         }
     }
 
-    // 3. Rotate the signing secret. The old one stops working at once (no grace period).
+    // 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used.
     if let Some(id) = &webhook_id {
         match webhook_api::webhook_by_publicid_secret_rotate_post(&config, id).await {
             Ok(w) => println!(

@@ -1,6 +1,6 @@
 # Send Email from Cloudflare Workers - Elastic Email API
 
-Send transactional email and receive webhooks from a Cloudflare Worker using the [Elastic Email](https://elasticemail.com/email-api) email API. The SDK runs on the Workers runtime through an axios fetch adapter, with secrets stored in Wrangler rather than `.env`.
+Send transactional email and receive webhooks from a Cloudflare Worker using the Elastic Email [Email API](https://elasticemail.com/email-api). The SDK runs on the Workers runtime through an axios fetch adapter, with secrets stored in Wrangler rather than `.env`.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -92,7 +92,7 @@ env.ELASTICEMAIL_WEBHOOK_TOKEN. Log the status field. Use wrangler.toml with com
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Cloudflare Workers docs](https://developers.cloudflare.com/workers/)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)

@@ -77,9 +77,13 @@ Request** node instead:
 | Parameter | Value |
 |---|---|
 | Method | POST |
-| URL | `https://api.elasticemail.com/v4/emails/transactional` |
+| URL | `https://api.elasticemail.com/v4/emails`: one bulk job, a personalized copy per recipient with its own merge fields (up to 1000 recipients) |
 | Header | `X-ElasticEmail-ApiKey`: your API key (store it as a Header Auth credential) |
-| Body | JSON with `Recipients` and `Content`, as in [Sending email](../../docs/sending-email.md) |
+| Body | JSON with `Recipients` (each with `Email` and `Fields`) and `Content`, as in [Sending email](../../docs/sending-email.md) |
+
+For one message to a few people who see each other, use
+`https://api.elasticemail.com/v4/emails/transactional` instead: up to 50 recipients, no per-recipient
+merge fields.
 
 ## Notes
 
@@ -90,7 +94,7 @@ Request** node instead:
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [n8n: Send Email node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.sendemail/)
 - [n8n: SMTP credentials](https://docs.n8n.io/integrations/builtin/credentials/send-email/)
 - [n8n: User management SMTP variables](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/user-management-and-2fa/)

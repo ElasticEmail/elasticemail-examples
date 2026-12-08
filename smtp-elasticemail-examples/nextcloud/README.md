@@ -93,7 +93,7 @@ If it fails, the error shown includes the reply from Elastic Email. More detail 
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Nextcloud: Email configuration](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/email_configuration.html)
 - [Nextcloud Docker image: E-mail (SMTP) configuration](https://github.com/nextcloud/docker#e-mail-smtp-configuration)
 - [All SMTP integrations](../README.md)

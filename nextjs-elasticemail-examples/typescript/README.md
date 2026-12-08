@@ -1,6 +1,6 @@
 # Next.js Email API Examples (TypeScript) - Elastic Email
 
-Send transactional and bulk email from Next.js 15 (App Router) with the [Elastic Email](https://elasticemail.com/email-api) email API, in TypeScript. Every call runs in a Route Handler on the server, so the API key never ships to the client. The [JavaScript variant](../javascript/) is identical in behaviour.
+Send transactional and bulk email from Next.js 15 (App Router) with the Elastic Email [Email API](https://elasticemail.com/email-api), in TypeScript. Every call runs in a Route Handler on the server, so the API key never ships to the client. The [JavaScript variant](../javascript/) is identical in behaviour.
 
 > **First time here?** The [Next.js quickstart](../QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../../docs/README.md).
@@ -136,7 +136,7 @@ src/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

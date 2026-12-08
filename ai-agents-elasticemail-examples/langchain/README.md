@@ -1,6 +1,6 @@
 # Send Email from LangChain - Elastic Email API
 
-A LangChain.js tool that lets an agent send transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API. `send_email` is built with `tool()` from `@langchain/core/tools` and a zod schema, calls `emailsTransactionalPost` from `@elasticemail/elasticemail-client-ts-axios`, and runs in a `createAgent` loop (LangChain 1, on LangGraph) with Claude through `ChatAnthropic`.
+A LangChain.js tool that lets an agent send transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api). `send_email` is built with `tool()` from `@langchain/core/tools` and a zod schema, calls `emailsTransactionalPost` from `@elasticemail/elasticemail-client-ts-axios`, and runs in a `createAgent` loop (LangChain 1, on LangGraph) with Claude through `ChatAnthropic`.
 
 > Part of the [Elastic Email AI agent examples](../README.md). New to the API? Start with the [AI agent quickstart](../QUICKSTART.md).
 
@@ -117,7 +117,7 @@ Pass config.toolCall.id (second tool function argument) as the second argument o
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [LangChain.js: tools](https://docs.langchain.com/oss/javascript/langchain/tools)
 - [LangChain.js: human-in-the-loop](https://docs.langchain.com/oss/javascript/langchain/human-in-the-loop)
 - [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)

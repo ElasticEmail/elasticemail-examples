@@ -69,7 +69,7 @@ Create a subscription on any dashboard (sharing icon > **Subscriptions** > **Ema
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Metabase: Setting up email](https://www.metabase.com/docs/latest/configuring-metabase/email)
 - [Metabase: Environment variables](https://www.metabase.com/docs/latest/configuring-metabase/environment-variables)
 - [All SMTP integrations](../README.md)

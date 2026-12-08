@@ -1,8 +1,8 @@
 # Send React Email Templates - Elastic Email API
 
 A welcome email written as a typed React component with React Email 6, rendered to HTML and plain
-text with `render()` on Node.js, and sent through the [Elastic Email](https://elasticemail.com/email-api)
-email API with the TypeScript SDK `@elasticemail/elasticemail-client-ts-axios`. The `react-email`
+text with `render()` on Node.js, and sent through the Elastic Email [Email API](https://elasticemail.com/email-api)
+with the TypeScript SDK `@elasticemail/elasticemail-client-ts-axios`. The `react-email`
 package also runs the local preview server, so you can see the template in a browser while you edit it.
 
 > Part of the [Elastic Email email template examples](../README.md). New to the API? Start with the
@@ -117,7 +117,7 @@ typecheck = "tsc --noEmit".
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [React Email docs](https://react.email/docs)
 - [Templates and merge fields](../../docs/templates.md) - hosted templates, the alternative to code templates
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

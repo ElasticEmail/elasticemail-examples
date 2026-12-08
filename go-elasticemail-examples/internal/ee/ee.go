@@ -211,15 +211,6 @@ func RecipientAllowed(email string) bool {
 	return false
 }
 
-// BearerOk checks "Authorization: Bearer <token>" with a constant-time compare.
-func BearerOk(header, token string) bool {
-	const prefix = "Bearer "
-	if token == "" || !strings.HasPrefix(header, prefix) {
-		return false
-	}
-	return subtle.ConstantTimeCompare([]byte(header[len(prefix):]), []byte(token)) == 1
-}
-
 // ConfirmToken signs a double opt-in link: HMAC-SHA256(secret, email + "\n" + expires) as hex.
 func ConfirmToken(secret, email string, expires int64) string {
 	mac := hmac.New(sha256.New, []byte(secret))
@@ -267,14 +258,6 @@ func (l *RateLimiter) Allow(key string) (bool, int) {
 		return false, int(math.Ceil(w.resetAt.Sub(now).Seconds()))
 	}
 	return true, 0
-}
-
-// CheckStartup logs the /send state and refuses to expose the placeholder webhook token publicly.
-func CheckStartup(webhookToken string) {
-	if os.Getenv("ELASTICEMAIL_SEND_TOKEN") == "" {
-		log.Println("POST /send is disabled until ELASTICEMAIL_SEND_TOKEN is set")
-	}
-	CheckWebhookToken(webhookToken)
 }
 
 // CheckWebhookToken warns about the placeholder token locally and exits when PUBLIC_URL is public.

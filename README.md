@@ -36,7 +36,7 @@
   <a href="#using-with-ai-agents"><img src="https://img.shields.io/badge/AI_agent-ready-4FD1C5" alt="AI agent ready" /></a>
 </p>
 
-Production-shaped code samples for the [Elastic Email](https://elasticemail.com/email-api) email API
+Production-shaped code samples for the Elastic Email [Email API](https://elasticemail.com/email-api)
 and SMTP relay, in 24 languages, frameworks and serverless platforms. Every stack implements the same
 use cases through the official SDKs and REST API v4, so what you learn in one maps directly to the
 others.
@@ -134,7 +134,8 @@ For other agents that support skills, copy `skills/elasticemail/` into the agent
 (for example `.cursor/skills/` or `~/.codex/skills/`), or use the `npx skills add` command above.
 
 **Give the agent API access with the [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server).**
-It sends email and manages contacts, lists, segments, templates, domains, suppressions and campaigns.
+It sends email, manages contacts, lists, segments, domains, suppressions and campaigns, reads templates
+(it can list them and fetch one, not create or edit them) and looks up delivery events and statistics.
 It is hosted at `https://mcp.elasticemail.com`, nothing to install; it takes your API key in the
 `X-Auth-Token` header:
 
@@ -151,7 +152,8 @@ claude mcp add --transport http elasticemail https://mcp.elasticemail.com --head
 { "servers": { "elasticemail": { "type": "http", "url": "https://mcp.elasticemail.com", "headers": { "X-Auth-Token": "<api key>" } } } }
 ```
 
-The full tool list and setup docs are at [docs.elasticemail.com/docs/mcp-server](https://docs.elasticemail.com/docs/mcp-server).
+Setup: [docs.elasticemail.com/docs/mcp-server](https://docs.elasticemail.com/docs/mcp-server). Every tool and its
+parameters: [MCP tool reference](https://docs.elasticemail.com/docs/mcp-reference).
 
 ## All stacks
 
@@ -310,7 +312,7 @@ Full detail: [Webhooks](docs/webhooks.md) and [Inbound email](docs/inbound-email
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)
 - [REST API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [API Libraries](https://docs.elasticemail.com/docs/sdks)

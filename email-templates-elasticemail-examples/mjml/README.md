@@ -2,7 +2,7 @@
 
 A welcome email written in MJML 5 markup, compiled to responsive HTML with `mjml2html()` on Node.js,
 filled with HTML-escaped values, turned into a plain-text part with `html-to-text`, and sent through
-the [Elastic Email](https://elasticemail.com/email-api) email API with the TypeScript SDK
+the Elastic Email [Email API](https://elasticemail.com/email-api) with the TypeScript SDK
 `@elasticemail/elasticemail-client-ts-axios`. No framework and no template engine: one `.mjml` file and
 a ten-line placeholder function.
 
@@ -120,7 +120,7 @@ on error print err.response?.status and err.response?.data?.Error ?? err.message
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [MJML documentation](https://documentation.mjml.io)
 - [html-to-text](https://github.com/html-to-text/node-html-to-text)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

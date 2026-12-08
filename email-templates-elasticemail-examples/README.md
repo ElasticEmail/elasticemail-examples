@@ -1,7 +1,7 @@
 # Email Template Examples - Elastic Email
 
 Build the email HTML in your own code with React Email or MJML, then send it through the
-[Elastic Email](https://elasticemail.com/email-api) email API with the TypeScript SDK
+Elastic Email [Email API](https://elasticemail.com/email-api) with the TypeScript SDK
 `@elasticemail/elasticemail-client-ts-axios` on Node.js. Both examples render a welcome email to an
 HTML part and a plain-text part and send them in one `emailsTransactionalPost` call. The template
 lives in your repository, so it goes through code review and, with React Email, type checking.
@@ -107,7 +107,7 @@ as a dev dependency) and typecheck (tsc --noEmit).
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Templates and merge fields](../docs/templates.md) - hosted templates in this repository
 - [React Email](https://react.email/docs)
 - [MJML](https://documentation.mjml.io)

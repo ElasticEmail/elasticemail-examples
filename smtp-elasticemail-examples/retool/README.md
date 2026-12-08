@@ -60,7 +60,7 @@ The same resource works as a step in Retool Workflows.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Retool documentation](https://docs.retool.com)
 - [All SMTP integrations](../README.md)
 

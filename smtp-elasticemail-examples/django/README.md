@@ -94,7 +94,7 @@ Email. Send with EmailMultiAlternatives, setting a text body and attaching an te
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Django: Sending email](https://docs.djangoproject.com/en/stable/topics/email/)
 - [Django: Email settings](https://docs.djangoproject.com/en/stable/ref/settings/#email-backend)
 - [All SMTP integrations](../README.md)

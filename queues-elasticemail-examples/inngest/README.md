@@ -1,6 +1,6 @@
 # Send Email from Inngest - Elastic Email API
 
-Inngest functions that send transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API with the TypeScript SDK. Your app sends an `email/send.requested` event and returns; Inngest runs the send as a step on your Node.js server with an `Idempotency-Key` taken from the event, retries it with backoff on 409, 429, 5xx and network errors, and stops at once on other 4xx responses via `NonRetriableError`. There is no queue or Redis to operate.
+Inngest functions that send transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) with the TypeScript SDK. Your app sends an `email/send.requested` event and returns; Inngest runs the send as a step on your Node.js server with an `Idempotency-Key` taken from the event, retries it with backoff on 409, 429, 5xx and network errors, and stops at once on other 4xx responses via `NonRetriableError`. There is no queue or Redis to operate.
 
 > Part of the [Elastic Email background job examples](../README.md). New here? The [background job quickstart](../QUICKSTART.md) shows the same pattern with BullMQ.
 
@@ -121,7 +121,7 @@ serve() from "inngest/node" at /api/inngest. Use INNGEST_DEV=1 locally. Never ha
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Inngest docs](https://www.inngest.com/docs)
 - [Inngest: errors and retries](https://www.inngest.com/docs/guides/error-handling)
 - [Inngest: v3 to v4 migration](https://www.inngest.com/docs/reference/typescript/v4/migrations/v3-to-v4)

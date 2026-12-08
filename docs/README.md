@@ -1,6 +1,6 @@
 # Elastic Email API Guides - Concepts Behind the Examples
 
-Language-neutral guides to the [Elastic Email](https://elasticemail.com/email-api) email API:
+Language-neutral guides to the Elastic Email [Email API](https://elasticemail.com/email-api):
 the request shapes, the parameters that matter and the mistakes that cost the most time. They
 explain what every example in this repository is doing, whichever language you picked.
 
@@ -32,7 +32,8 @@ Each stack folder has its own `QUICKSTART.md` (five minutes to a first send) and
 Elastic Email's REST API v4 lives at `https://api.elasticemail.com/v4`. Authentication is the
 `X-ElasticEmail-ApiKey` header, which every SDK sets for you once you hand it the key. Sending is
 `POST /emails/transactional` (one message, personal recipients) or `POST /emails` (one bulk job,
-per-recipient merge fields). Both return a `TransactionID` and a `MessageID` you can look up later.
+per-recipient merge fields). Transactional sends return a `TransactionID` and a `MessageID`; a bulk
+send returns one `TransactionID` for the whole job. Keep it to look up delivery later.
 The `From` address must belong to a domain you have verified. Failures come back as
 `{"Error": "message"}` with a 4xx or 5xx status.
 
@@ -54,7 +55,7 @@ credentials rather than the API key. See the [SMTP integrations](../smtp-elastic
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
 - [Elastic Email SDKs](https://docs.elasticemail.com/docs/sdks) - official client libraries
 - [All example stacks](../README.md) - 24 languages, frameworks and serverless platforms

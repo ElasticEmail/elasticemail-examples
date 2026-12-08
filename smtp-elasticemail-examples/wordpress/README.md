@@ -82,7 +82,7 @@ failure, the plugin shows the full SMTP conversation, including the reply from E
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [WP Mail SMTP: Other SMTP mailer](https://wpmailsmtp.com/docs/how-to-set-up-the-other-smtp-mailer-in-wp-mail-smtp/)
 - [WP Mail SMTP: Securing SMTP settings with constants](https://wpmailsmtp.com/docs/how-to-secure-smtp-settings-by-using-constants/)
 - [All SMTP integrations](../README.md)

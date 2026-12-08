@@ -53,7 +53,7 @@ case ElasticEmail.get("/webhook", limit: 50, offset: 0) do
     fail.("list webhooks", error)
 end
 
-# 3. Rotate the signing secret. The old secret stops working immediately (no grace period).
+# 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used.
 if webhook_id do
   case ElasticEmail.post("/webhook/#{ElasticEmail.path_segment(webhook_id)}/secret/rotate") do
     {:ok, w} -> IO.puts("\nNew signing secret (store as ELASTICEMAIL_WEBHOOK_SECRET): #{w["SigningSecret"]}")

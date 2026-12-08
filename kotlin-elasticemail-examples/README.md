@@ -1,11 +1,11 @@
 # Kotlin Email API Examples - Elastic Email
 
-Send transactional and bulk email from Kotlin with the [Elastic Email](https://elasticemail.com/email-api) email API. Top-level `main` functions call the official Elastic Email Java SDK directly from Kotlin on the JVM, and a Ktor 3 server on Netty exposes the same use cases as HTTP routes. Everything builds with Maven and the `kotlin-maven-plugin`.
+Send transactional and bulk email from Kotlin with the Elastic Email [Email API](https://elasticemail.com/email-api). Top-level `main` functions call the official Elastic Email Java SDK directly from Kotlin on the JVM, and a Ktor 3 server on Netty exposes the same use cases as HTTP routes. Everything builds with Maven and the `kotlin-maven-plugin`.
 
 > **First time here?** The [Kotlin quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `com.github.ElasticEmail:elasticemail-java:4.5.0 (JitPack)` · Java 17+, Maven 3.8+ · Kotlin 2.4, Ktor 3.6
+**Versions:** Elastic Email REST API v4 · SDK `com.elasticemail:elasticemail:4.5.0 (Maven Central)` · Java 17+, Maven 3.8+ · Kotlin 2.4, Ktor 3.6
 
 ## Prerequisites
 
@@ -16,9 +16,8 @@ Send transactional and bulk email from Kotlin with the [Elastic Email](https://e
 
 ## Installation
 
-There is no Kotlin-specific SDK. Kotlin calls the Elastic Email Java SDK, which is not on Maven
-Central: the `pom.xml` pulls it from JitPack (`com.github.ElasticEmail:elasticemail-java:4.5.0`), so
-the first build downloads it from there.
+There is no Kotlin-specific SDK. Kotlin calls the Elastic Email Java SDK: the `pom.xml` pulls it
+from Maven Central (`com.elasticemail:elasticemail:4.5.0`), so the first build downloads it from there.
 
 ```bash
 # Install dependencies and compile
@@ -223,7 +222,7 @@ kotlin-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email Java SDK](https://github.com/ElasticEmail/elasticemail-java) - the SDK these Kotlin examples call
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

@@ -23,7 +23,10 @@ to a mailer.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 

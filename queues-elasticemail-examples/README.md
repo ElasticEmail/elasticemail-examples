@@ -1,6 +1,6 @@
 # Background Email Job Examples - Elastic Email
 
-Send email from a background job instead of inside the web request, with the [Elastic Email](https://elasticemail.com/email-api) email API and the TypeScript SDK `@elasticemail/elasticemail-client-ts-axios`. Your request handler enqueues a job and answers right away; a worker makes the API call with an `Idempotency-Key` derived from the job, retries it with backoff when a call fails with a 5xx, 409 or 429, and gives up at once on errors that retrying cannot fix. Three Node.js projects cover the same pattern on three job runners: BullMQ on your own Redis, and the managed services Inngest and Trigger.dev.
+Send email from a background job instead of inside the web request, with the Elastic Email [Email API](https://elasticemail.com/email-api) and the TypeScript SDK `@elasticemail/elasticemail-client-ts-axios`. Your request handler enqueues a job and answers right away; a worker makes the API call with an `Idempotency-Key` derived from the job, retries it with backoff when a call fails with a 5xx, 409 or 429, and gives up at once on errors that retrying cannot fix. Three Node.js projects cover the same pattern on three job runners: BullMQ on your own Redis, and the managed services Inngest and Trigger.dev.
 
 > **First time here?** The [background job quickstart](QUICKSTART.md) runs BullMQ and Redis locally with Docker Compose and gets a job through the worker in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -91,7 +91,7 @@ npm run typecheck
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [BullMQ: retrying failing jobs](https://docs.bullmq.io/guide/retrying-failing-jobs)

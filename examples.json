@@ -558,7 +558,7 @@
       "readme": "java-elasticemail-examples/README.md",
       "quickstart": "java-elasticemail-examples/QUICKSTART.md",
       "language": "Java",
-      "sdk": "com.github.ElasticEmail:elasticemail-java:4.5.0 (JitPack)",
+      "sdk": "com.elasticemail:elasticemail:4.5.0 (Maven Central)",
       "runtime": "Java 17+, Maven 3.8+",
       "frameworks": [
         "Javalin",
@@ -708,7 +708,7 @@
       "readme": "kotlin-elasticemail-examples/README.md",
       "quickstart": "kotlin-elasticemail-examples/QUICKSTART.md",
       "language": "Kotlin",
-      "sdk": "com.github.ElasticEmail:elasticemail-java:4.5.0 (JitPack)",
+      "sdk": "com.elasticemail:elasticemail:4.5.0 (Maven Central)",
       "runtime": "Java 17+, Maven 3.8+",
       "frameworks": [
         "Kotlin 2.4",

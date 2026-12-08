@@ -80,7 +80,7 @@ something fails.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Discourse: Cloud install guide](https://github.com/discourse/discourse/blob/main/docs/INSTALL-cloud.md)
 - [Discourse: Email setup for self-hosted installs](https://github.com/discourse/discourse/blob/main/docs/INSTALL-email.md)
 - [Discourse Docker: sample app.yml](https://github.com/discourse/discourse_docker/blob/main/samples/standalone.yml)

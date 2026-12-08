@@ -8,8 +8,8 @@ headers - is a field inside one of them.
 | `POST /emails/transactional` | `emailsApi.emailsTransactionalPost(...)` | One message to one set of recipients. Each recipient sees the To/CC list. Up to 50 recipients per call. |
 | `POST /emails` | `emailsApi.emailsPost(...)` | One bulk job, one personalized copy per recipient. Recipients never see each other. Up to 1000 recipients per call. |
 
-Both answer with `{ TransactionID, MessageID }`. Keep the transaction id: it is how you look up
-delivery later, and bulk sends return only that one id for the whole job.
+A transactional send answers with `{ TransactionID, MessageID }`; a bulk send returns only a
+`TransactionID` for the whole job. Keep the transaction id: it is how you look up delivery later.
 
 ## Transactional send
 

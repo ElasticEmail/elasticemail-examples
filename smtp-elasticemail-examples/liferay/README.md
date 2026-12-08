@@ -78,7 +78,7 @@ from Elastic Email.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Liferay: Connecting to a mail server](https://learn.liferay.com/w/dxp/system-administration/configuring-liferay/configuring-mail)
 - [All SMTP integrations](../README.md)
 

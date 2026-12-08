@@ -116,7 +116,7 @@ in content().
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Laravel: Mail](https://laravel.com/docs/mail)
 - [Laravel: Notifications](https://laravel.com/docs/notifications#mail-notifications)
 - [All SMTP integrations](../README.md)

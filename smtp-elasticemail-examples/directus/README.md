@@ -71,7 +71,7 @@ password** on the sign-in page.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Directus: Email configuration](https://directus.com/docs/configuration/email)
 - [All SMTP integrations](../README.md)
 

@@ -1,6 +1,6 @@
 # Send Email from Google Cloud Run - Elastic Email API
 
-A containerised Hono server on Node.js 20 that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API and receives its webhooks, deployed to Google Cloud Run. `gcloud run deploy --source .` builds the included `Dockerfile` with Cloud Build, and the API key comes from Secret Manager instead of a plain environment variable.
+A containerised Hono server on Node.js 20 that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) and receives its webhooks, deployed to Google Cloud Run. `gcloud run deploy --source .` builds the included `Dockerfile` with Cloud Build, and the API key comes from Secret Manager instead of a plain environment variable.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -131,7 +131,7 @@ Listen on process.env.PORT (default 8080) bound to 0.0.0.0.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Cloud Run: deploy from source](https://cloud.google.com/run/docs/deploying-source-code)
 - [Cloud Run: configure secrets](https://cloud.google.com/run/docs/configuring/services/secrets)
 - [Hono](https://hono.dev)

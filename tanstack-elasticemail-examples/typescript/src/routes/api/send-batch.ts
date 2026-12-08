@@ -43,7 +43,6 @@ export const Route = createFileRoute("/api/send-batch")({
           return json({
             success: true,
             transactionId: data.TransactionID,
-            messageId: data.MessageID,
             recipients: recipients.length,
           });
         } catch (err) {

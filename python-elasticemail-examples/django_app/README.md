@@ -1,6 +1,6 @@
 # Django Email Example - Elastic Email API
 
-A minimal Django project that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API and receives its webhooks, using the official Elastic Email Python SDK.
+A minimal Django project that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) and receives its webhooks, using the official Elastic Email Python SDK.
 
 > Part of the [Python email API examples](../README.md). For the concepts behind it, see the [Elastic Email guides](../../docs/README.md).
 
@@ -38,7 +38,7 @@ curl -X POST http://localhost:8001/send \
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
 - [Python email API examples](../README.md) - the same features as standalone scripts
 - [Elastic Email guides](../../docs/README.md) - sending, templates, webhooks, inbound, deliverability

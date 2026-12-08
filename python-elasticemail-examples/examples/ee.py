@@ -31,8 +31,6 @@ WEBHOOK_TOKEN = os.environ.get("ELASTICEMAIL_WEBHOOK_TOKEN", "change_me")
 WEBHOOK_SECRET = os.environ.get("ELASTICEMAIL_WEBHOOK_SECRET", "")
 SENDING_DOMAIN = os.environ.get("SENDING_DOMAIN", "yourdomain.com")
 CONFIRM_REDIRECT_URL = os.environ.get("CONFIRM_REDIRECT_URL", "")
-# Required by POST /send. Callers send it as "Authorization: Bearer <token>".
-SEND_TOKEN = os.environ.get("ELASTICEMAIL_SEND_TOKEN", "")
 CONFIRM_LINK_TTL = 48 * 3600
 
 
@@ -184,14 +182,6 @@ def recipient_allowed(email):
     return email.rsplit("@", 1)[1].lower() in ALLOWED_DOMAINS
 
 
-def send_token_ok(authorization):
-    """Authorization must be exactly "Bearer <ELASTICEMAIL_SEND_TOKEN>"."""
-    header = str(authorization or "")
-    if not header.startswith("Bearer "):
-        return False
-    return safe_equal(header[len("Bearer "):], SEND_TOKEN)
-
-
 def sign_confirm(secret, email, expires):
     """HMAC-SHA256 of email + "\n" + expires, hex encoded."""
     return hmac.new(secret.encode(), "{}\n{}".format(email, expires).encode(), hashlib.sha256).hexdigest()
@@ -255,14 +245,12 @@ def subscribe_rate_limited(ip, email):
     return SUBSCRIBE_IP_LIMIT.hit(str(ip or "")) or SUBSCRIBE_EMAIL_LIMIT.hit(email.lower())
 
 
-def check_startup(webhook_token=None, public_url=None, send_route=True):
+def check_startup(webhook_token=None, public_url=None):
     """Startup checks for the long-running servers."""
     if webhook_token is None:
         webhook_token = WEBHOOK_TOKEN
     if public_url is None:
         public_url = os.environ.get("PUBLIC_URL", "")
-    if send_route and not SEND_TOKEN:
-        print("POST /send is disabled until ELASTICEMAIL_SEND_TOKEN is set", file=sys.stderr)
     if webhook_token in ("", "change_me"):
         host = urlparse(public_url).hostname if public_url else None
         if not public_url or host in ("localhost", "127.0.0.1", "::1"):

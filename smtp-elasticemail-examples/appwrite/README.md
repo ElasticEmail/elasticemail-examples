@@ -93,7 +93,7 @@ docker compose logs -f appwrite-worker-mails
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Appwrite: Email delivery (self-hosting)](https://appwrite.io/docs/advanced/self-hosting/configuration/email)
 - [Appwrite: Custom SMTP and message templates](https://appwrite.io/docs/products/auth/message-templates)
 - [All SMTP integrations](../README.md)

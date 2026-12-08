@@ -40,7 +40,6 @@ export async function action({ request }) {
     return json({
       success: true,
       transactionId: data.TransactionID,
-      messageId: data.MessageID,
       recipients: recipients.length,
     });
   } catch (err) {

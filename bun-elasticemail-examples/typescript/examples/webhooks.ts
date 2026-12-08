@@ -57,7 +57,7 @@ try {
   fail("list webhooks", err);
 }
 
-// 3. Rotate the signing secret. The old secret stops working immediately (no grace period),
+// 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used,
 //    so update ELASTICEMAIL_WEBHOOK_SECRET right away.
 if (webhookId) {
   try {

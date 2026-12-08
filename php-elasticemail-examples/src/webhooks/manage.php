@@ -60,7 +60,7 @@ try {
     ee_error($e, 'Error (list webhooks)');
 }
 
-// 3. Rotate the signing secret. The old secret stops working at once (no grace period).
+// 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used.
 if ($webhookId) {
     try {
         $rotated = $webhookApi->webhookByPublicidSecretRotatePost($webhookId);

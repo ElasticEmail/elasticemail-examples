@@ -50,7 +50,7 @@ func main() {
 		fmt.Printf(" - %s %s %s enabled=%t\n", w.GetWebhookID(), w.GetName(), w.GetURL(), w.GetIsEnabled())
 	}
 
-	// 3. Rotate the signing secret. The old one stops working at once (no grace period).
+	// 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used.
 	if webhookID != "" {
 		rotated, resp, err := client.WebhookAPI.WebhookByPublicidSecretRotatePost(ctx, webhookID).Execute()
 		if err != nil {

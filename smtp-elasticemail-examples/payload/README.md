@@ -89,7 +89,7 @@ A failed send throws, and the error contains the SMTP reply from Elastic Email.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Payload: Email functionality](https://payloadcms.com/docs/email/overview)
 - [Payload: Authentication emails](https://payloadcms.com/docs/authentication/email)
 - [All SMTP integrations](../README.md)

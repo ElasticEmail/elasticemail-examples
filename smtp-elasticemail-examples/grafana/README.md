@@ -72,7 +72,7 @@ If the test fails, the Grafana server log shows the SMTP error returned by Elast
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Grafana: Configuration, smtp section](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#smtp)
 - [Grafana: Configure email for alert notifications](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/manage-contact-points/integrations/configure-email/)
 - [All SMTP integrations](../README.md)

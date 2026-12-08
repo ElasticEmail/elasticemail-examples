@@ -10,7 +10,7 @@
 
 # Elastic Email API Guides - Concepts Behind the Examples
 
-Language-neutral guides to the [Elastic Email](https://elasticemail.com/email-api) email API:
+Language-neutral guides to the Elastic Email [Email API](https://elasticemail.com/email-api):
 the request shapes, the parameters that matter and the mistakes that cost the most time. They
 explain what every example in this repository is doing, whichever language you picked.
 
@@ -42,7 +42,8 @@ Each stack folder has its own `QUICKSTART.md` (five minutes to a first send) and
 Elastic Email's REST API v4 lives at `https://api.elasticemail.com/v4`. Authentication is the
 `X-ElasticEmail-ApiKey` header, which every SDK sets for you once you hand it the key. Sending is
 `POST /emails/transactional` (one message, personal recipients) or `POST /emails` (one bulk job,
-per-recipient merge fields). Both return a `TransactionID` and a `MessageID` you can look up later.
+per-recipient merge fields). Transactional sends return a `TransactionID` and a `MessageID`; a bulk
+send returns one `TransactionID` for the whole job. Keep it to look up delivery later.
 The `From` address must belong to a domain you have verified. Failures come back as
 `{"Error": "message"}` with a 4xx or 5xx status.
 
@@ -64,7 +65,7 @@ credentials rather than the API key. See the [SMTP integrations](../smtp-elastic
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
 - [Elastic Email SDKs](https://docs.elasticemail.com/docs/sdks) - official client libraries
 - [All example stacks](../README.md) - 24 languages, frameworks and serverless platforms
@@ -1165,8 +1166,8 @@ headers - is a field inside one of them.
 | `POST /emails/transactional` | `emailsApi.emailsTransactionalPost(...)` | One message to one set of recipients. Each recipient sees the To/CC list. Up to 50 recipients per call. |
 | `POST /emails` | `emailsApi.emailsPost(...)` | One bulk job, one personalized copy per recipient. Recipients never see each other. Up to 1000 recipients per call. |
 
-Both answer with `{ TransactionID, MessageID }`. Keep the transaction id: it is how you look up
-delivery later, and bulk sends return only that one id for the whole job.
+A transactional send answers with `{ TransactionID, MessageID }`; a bulk send returns only a
+`TransactionID` for the whole job. Keep the transaction id: it is how you look up delivery later.
 
 ## Transactional send
 
@@ -1972,7 +1973,10 @@ Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -2108,7 +2112,10 @@ with Slim, or with Symfony.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -2273,7 +2280,10 @@ to a mailer.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -2412,7 +2422,10 @@ plain, with Flask, FastAPI or Django.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -2564,7 +2577,10 @@ with Sinatra or with Rails.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -2707,7 +2723,10 @@ with Chi or with Gin.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -2879,7 +2898,10 @@ with Javalin or with Spring Boot.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -2890,17 +2912,12 @@ Step by step, with the exact DNS records to publish: [How to verify your domain]
 
 ## 3. Install
 
-The SDK is not on Maven Central. It comes from JitPack, which the `pom.xml` already configures:
+The SDK is on Maven Central, and the `pom.xml` already has it:
 
 ```xml
-<repository>
-  <id>jitpack.io</id>
-  <url>https://jitpack.io</url>
-</repository>
-
 <dependency>
-  <groupId>com.github.ElasticEmail</groupId>
-  <artifactId>elasticemail-java</artifactId>
+  <groupId>com.elasticemail</groupId>
+  <artifactId>elasticemail</artifactId>
   <version>4.5.0</version>
 </dependency>
 ```
@@ -2909,7 +2926,7 @@ The SDK is not on Maven Central. It comes from JitPack, which the `pom.xml` alre
 git clone https://github.com/ElasticEmail/elasticemail-examples.git
 cd elasticemail-examples/java-elasticemail-examples
 
-mvn compile          # first build pulls the SDK from JitPack
+mvn compile          # first build pulls the SDK from Maven Central
 cp .env.example .env
 ```
 
@@ -3041,7 +3058,10 @@ console app, with ASP.NET Minimal APIs or with ASP.NET MVC.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -3193,7 +3213,10 @@ on the JVM. Works as a plain `main` function or behind a Ktor 3 server.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -3204,18 +3227,13 @@ Step by step, with the exact DNS records to publish: [How to verify your domain]
 
 ## 3. Install
 
-Kotlin uses the Java SDK. It is not on Maven Central and comes from JitPack, which the `pom.xml`
-already configures next to the `kotlin-maven-plugin`:
+Kotlin uses the Java SDK, which is on Maven Central. The `pom.xml` already has it, next to the
+`kotlin-maven-plugin`:
 
 ```xml
-<repository>
-  <id>jitpack.io</id>
-  <url>https://jitpack.io</url>
-</repository>
-
 <dependency>
-  <groupId>com.github.ElasticEmail</groupId>
-  <artifactId>elasticemail-java</artifactId>
+  <groupId>com.elasticemail</groupId>
+  <artifactId>elasticemail</artifactId>
   <version>4.5.0</version>
 </dependency>
 ```
@@ -3224,7 +3242,7 @@ already configures next to the `kotlin-maven-plugin`:
 git clone https://github.com/ElasticEmail/elasticemail-examples.git
 cd elasticemail-examples/kotlin-elasticemail-examples
 
-mvn compile          # first build pulls the SDK from JitPack and the Kotlin compiler from Maven Central
+mvn compile          # first build pulls the SDK and the Kotlin compiler from Maven Central
 cp .env.example .env
 ```
 
@@ -3348,7 +3366,10 @@ The web example uses Axum.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -3517,7 +3538,10 @@ examples call the REST API directly through a small `ElasticEmail` module built 
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -3673,7 +3697,10 @@ TypeScript SDK. You won't need a framework.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -3836,7 +3863,10 @@ Email TypeScript SDK wrapped as an injectable service.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -3985,7 +4015,10 @@ Elastic Email TypeScript SDK (`@elasticemail/elasticemail-client-ts-axios`).
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -4136,7 +4169,10 @@ TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -4287,7 +4323,10 @@ SDK. The same code runs on Node, Bun, Deno, Cloudflare Workers and Vercel - see 
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -4424,7 +4463,10 @@ on its own.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -4547,7 +4589,10 @@ Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -4682,7 +4727,10 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -4802,7 +4850,10 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -4940,7 +4991,10 @@ TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -5093,7 +5147,10 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -5228,7 +5285,10 @@ Elastic Email TypeScript SDK.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -5365,7 +5425,10 @@ here is a standalone project with the same three endpoints:
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -5780,7 +5843,10 @@ both parts with the Elastic Email TypeScript SDK on Node.js.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -5925,7 +5991,10 @@ Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/sett
 and copy it. You will not be able to read it again. An agent only needs to send, so a key limited to
 sending is enough.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -6041,7 +6110,10 @@ Trigger.dev, follow the README in their folders once this works.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 

@@ -20,19 +20,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!-- The Elastic Email Java SDK is not on Maven Central. JitPack builds it from GitHub. -->
-    <repositories>
-        <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
-    </repositories>
-
     <dependencies>
         <!-- Elastic Email SDK -->
         <dependency>
-            <groupId>com.github.ElasticEmail</groupId>
-            <artifactId>elasticemail-java</artifactId>
+            <groupId>com.elasticemail</groupId>
+            <artifactId>elasticemail</artifactId>
             <version>4.5.0</version>
         </dependency>
 

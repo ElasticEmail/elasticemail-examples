@@ -60,8 +60,8 @@ Each stack is self-contained. There is no root package, workspace or shared buil
 - **Inbound email is a form POST**, not JSON: `from_email`, `subject`, `body_text`, `body_html`,
   `att1_name`, `att1_content`, ... It is not signed: protect it with a `?token=` check.
 - **Transactional vs bulk:** `POST /emails/transactional` for one message to personal recipients,
-  `POST /emails` for one bulk job with per-recipient merge fields. Both return `TransactionID` and
-  `MessageID`.
+  `POST /emails` for one bulk job with per-recipient merge fields. Transactional returns `TransactionID`
+  and `MessageID`; bulk returns only a `TransactionID` for the whole job.
 - **Retried sends need an `Idempotency-Key`.** A send that timed out may have gone through, so a
   plain retry can deliver twice. Pass a key (SDKs 4.4.0+; TS: `emailsTransactionalPost(message, key)`,
   every language in [docs/api-map.md](docs/api-map.md#idempotency-key)): one key per logical send,

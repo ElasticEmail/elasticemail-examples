@@ -1,6 +1,6 @@
 # Laravel Email API Examples - Elastic Email
 
-Send transactional and bulk email from Laravel 13 with the [Elastic Email](https://elasticemail.com/email-api) email API, with Blade templates rendered into the HTML body.
+Send transactional and bulk email from Laravel 13 with the Elastic Email [Email API](https://elasticemail.com/email-api), with Blade templates rendered into the HTML body.
 
 The examples call the Elastic Email PHP SDK directly through a small service class
 (`app/Services/ElasticEmail.php`). Blade views are rendered with `view()->render()` and passed
@@ -246,7 +246,7 @@ $result = $emailsApi->emailsTransactionalPost(new EmailTransactionalMessageData(
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email PHP SDK](https://github.com/ElasticEmail/elasticemail-php)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

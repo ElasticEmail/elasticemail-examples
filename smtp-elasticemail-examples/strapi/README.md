@@ -93,7 +93,7 @@ A failed send throws, and the error message contains the SMTP reply from Elastic
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Strapi: Email feature](https://docs.strapi.io/cms/features/email)
 - [Strapi: Advanced Nodemailer configuration](https://docs.strapi.io/cms/configurations/email-nodemailer)
 - [All SMTP integrations](../README.md)

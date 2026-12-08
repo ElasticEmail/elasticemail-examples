@@ -1,6 +1,6 @@
 # Send Email from the OpenAI Agents SDK - Elastic Email API
 
-A function tool for the OpenAI Agents SDK for TypeScript (`@openai/agents`) that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API. `send_email` is defined with `tool()` and zod parameters, calls `emailsTransactionalPost` from `@elasticemail/elasticemail-client-ts-axios`, and is given to an `Agent` that `run()` drives on an OpenAI model until it has a final answer.
+A function tool for the OpenAI Agents SDK for TypeScript (`@openai/agents`) that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api). `send_email` is defined with `tool()` and zod parameters, calls `emailsTransactionalPost` from `@elasticemail/elasticemail-client-ts-axios`, and is given to an `Agent` that `run()` drives on an OpenAI model until it has a final answer.
 
 > Part of the [Elastic Email AI agent examples](../README.md). New to the API? Start with the [AI agent quickstart](../QUICKSTART.md).
 
@@ -109,7 +109,7 @@ Pass details.toolCall.callId (third execute argument) as the second argument of 
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [OpenAI Agents SDK for TypeScript](https://openai.github.io/openai-agents-js/)
 - [Agents SDK: tools](https://openai.github.io/openai-agents-js/guides/tools/)
 - [Agents SDK: human in the loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/)

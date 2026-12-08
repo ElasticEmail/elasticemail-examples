@@ -59,7 +59,7 @@ public static class Webhooks
             Ee.Fail("list webhooks", e);
         }
 
-        // 3. Rotate the signing secret. The old secret stops working immediately (no grace period).
+        // 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used.
         if (webhookId != null)
         {
             try

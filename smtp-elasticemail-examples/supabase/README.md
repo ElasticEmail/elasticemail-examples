@@ -69,7 +69,7 @@ changes on the Elastic Email side.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Supabase: Send emails with custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
 - [Supabase: Auth email templates](https://supabase.com/docs/guides/auth/auth-email-templates)
 - [All SMTP integrations](../README.md)

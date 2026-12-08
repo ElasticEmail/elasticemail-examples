@@ -1,6 +1,6 @@
 # Send Email from Supabase Edge Functions - Elastic Email API
 
-Three Deno functions built on the [Elastic Email](https://elasticemail.com/email-api) email API: `send` (transactional email), `webhook` (Elastic Email events) and `auth-hook` (a Supabase Auth "Send Email" hook that delivers sign-up, magic link and recovery emails through Elastic Email).
+Three Deno functions built on the Elastic Email [Email API](https://elasticemail.com/email-api): `send` (transactional email), `webhook` (Elastic Email events) and `auth-hook` (a Supabase Auth "Send Email" hook that delivers sign-up, magic link and recovery emails through Elastic Email).
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -114,7 +114,7 @@ the verification link built from email_data.token_hash and email_action_type.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Supabase Edge Functions](https://supabase.com/docs/guides/functions)
 - [Supabase Auth Send Email hook](https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

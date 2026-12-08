@@ -1,6 +1,6 @@
 # Send Email from Vercel Functions - Elastic Email API
 
-Send transactional email and receive webhooks from Vercel Functions using the [Elastic Email](https://elasticemail.com/email-api) email API. `api/send.ts` runs on the Node.js runtime, `api/send-edge.ts` does the same on the Edge runtime.
+Send transactional email and receive webhooks from Vercel Functions using the Elastic Email [Email API](https://elasticemail.com/email-api). `api/send.ts` runs on the Node.js runtime, `api/send-edge.ts` does the same on the Edge runtime.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -100,7 +100,7 @@ process.env.ELASTICEMAIL_WEBHOOK_TOKEN. Log the status field.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Vercel Functions docs](https://vercel.com/docs/functions)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)

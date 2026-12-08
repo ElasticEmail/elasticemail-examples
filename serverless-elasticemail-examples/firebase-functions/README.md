@@ -1,6 +1,6 @@
 # Send Email from Firebase Cloud Functions - Elastic Email API
 
-Two 2nd gen Cloud Functions for Firebase, written in TypeScript on Node.js 20, that send transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API: an HTTP function `api` with `/health`, `/send` and `/webhook`, and a callable function `sendEmailToMe` that a Flutter, iOS, Android or web app invokes through the Firebase SDK. The API key is a Firebase secret (`defineSecret`) stored in Cloud Secret Manager, which makes this the place a mobile app should send from: the key never ships inside the app.
+Two 2nd gen Cloud Functions for Firebase, written in TypeScript on Node.js 20, that send transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api): an HTTP function `api` with `/health`, `/send` and `/webhook`, and a callable function `sendEmailToMe` that a Flutter, iOS, Android or web app invokes through the Firebase SDK. The API key is a Firebase secret (`defineSecret`) stored in Cloud Secret Manager, which makes this the place a mobile app should send from: the key never ships inside the app.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -117,7 +117,7 @@ when email_verified is true, and throws HttpsError on failure.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)
 - [Configure secrets](https://firebase.google.com/docs/functions/config-env#secret-manager)
 - [Call functions from your app](https://firebase.google.com/docs/functions/callable) (Flutter, iOS, Android, web)

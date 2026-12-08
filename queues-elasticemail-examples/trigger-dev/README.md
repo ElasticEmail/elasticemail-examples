@@ -1,6 +1,6 @@
 # Send Email from Trigger.dev - Elastic Email API
 
-A Trigger.dev task that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API with the TypeScript SDK. Your app triggers `send-email` and returns; Trigger.dev queues the run, executes it on its own compute with an `Idempotency-Key` taken from the run id, retries 409s, 429s, 5xx responses and network errors with exponential backoff, and ends the run at once on other 4xx responses via `AbortTaskRunError`.
+A Trigger.dev task that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) with the TypeScript SDK. Your app triggers `send-email` and returns; Trigger.dev queues the run, executes it on its own compute with an `Idempotency-Key` taken from the run id, retries 409s, 429s, 5xx responses and network errors with exponential backoff, and ends the run at once on other 4xx responses via `AbortTaskRunError`.
 
 > Part of the [Elastic Email background job examples](../README.md). New here? The [background job quickstart](../QUICKSTART.md) shows the same pattern with BullMQ.
 
@@ -128,7 +128,7 @@ with tasks.batchTrigger, one item per recipient with a stable idempotencyKey. Ne
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Trigger.dev docs](https://trigger.dev/docs)
 - [Trigger.dev: errors and retrying](https://trigger.dev/docs/errors-retrying)
 - [Trigger.dev: idempotency](https://trigger.dev/docs/idempotency)

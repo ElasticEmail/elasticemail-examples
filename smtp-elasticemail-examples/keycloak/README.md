@@ -90,7 +90,7 @@ Login**, then use the **Forgot Password?** link on the realm's sign-in page.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Keycloak: Configuring email for a realm](https://www.keycloak.org/docs/latest/server_admin/index.html#_email)
 - [Keycloak: Admin CLI](https://www.keycloak.org/docs/latest/server_admin/index.html#admin-cli)
 - [All SMTP integrations](../README.md)

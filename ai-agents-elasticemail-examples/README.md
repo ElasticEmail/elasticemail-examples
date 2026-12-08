@@ -1,6 +1,6 @@
 # AI Agent Email Examples - Elastic Email
 
-Give an LLM agent one narrow, safe way to send email through the [Elastic Email](https://elasticemail.com/email-api) email API. Each project here defines a `send_email` tool in TypeScript on top of the `@elasticemail/elasticemail-client-ts-axios` SDK, hands it to an agent framework, and runs a demo where the agent is asked to send a welcome email. The tool refuses recipients outside an allowlist, so a prompt-injected agent cannot mail arbitrary addresses.
+Give an LLM agent one narrow, safe way to send email through the Elastic Email [Email API](https://elasticemail.com/email-api). Each project here defines a `send_email` tool in TypeScript on top of the `@elasticemail/elasticemail-client-ts-axios` SDK, hands it to an agent framework, and runs a demo where the agent is asked to send a welcome email. The tool refuses recipients outside an allowlist, so a prompt-injected agent cannot mail arbitrary addresses.
 
 > **First time here?** The [AI agent quickstart](QUICKSTART.md) gets a Claude agent sending its first email with the Vercel AI SDK.
 > For the concepts behind sending, see the [Elastic Email guides](../docs/README.md).
@@ -73,7 +73,7 @@ The MCP server gives an agent broad access to the account. The tool here gives i
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)

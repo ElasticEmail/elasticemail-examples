@@ -44,7 +44,6 @@ export const handler = async (event: APIGatewayEvent, _context: Context) => {
     return json({
       success: true,
       transactionId: data.TransactionID,
-      messageId: data.MessageID,
       recipients: recipients.length,
     });
   } catch (err) {

@@ -1,6 +1,6 @@
 # Send Email from Encore.ts - Elastic Email API
 
-An Encore.ts service that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API: a typed `POST /send` endpoint, a raw `GET|POST /webhook` endpoint for Elastic Email notifications and `GET /health`. Secrets are managed by Encore rather than `.env` files.
+An Encore.ts service that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api): a typed `POST /send` endpoint, a raw `GET|POST /webhook` endpoint for Elastic Email notifications and `GET /health`. Secrets are managed by Encore rather than `.env` files.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -97,7 +97,7 @@ secret("ElasticEmailWebhookToken") with crypto.timingSafeEqual and parses form-e
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Encore.ts docs](https://encore.dev/docs/ts)
 - [Encore.ts raw endpoints](https://encore.dev/docs/ts/primitives/raw-endpoints)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

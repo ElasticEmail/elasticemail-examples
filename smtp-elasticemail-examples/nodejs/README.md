@@ -84,7 +84,7 @@ STARTTLS step is skipped. The script picks the mode from the port.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [RFC 5321: Simple Mail Transfer Protocol](https://www.rfc-editor.org/rfc/rfc5321)
 - [RFC 3207: SMTP over TLS (STARTTLS)](https://www.rfc-editor.org/rfc/rfc3207)
 - [Node.js `tls.connect()`](https://nodejs.org/api/tls.html#tlsconnectoptions-callback)

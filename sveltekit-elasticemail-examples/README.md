@@ -1,6 +1,6 @@
 # SvelteKit Email API Examples - Elastic Email
 
-Send transactional and bulk email from SvelteKit 2 and Svelte 5 with the [Elastic Email](https://elasticemail.com/email-api) email API. Sending runs in `+server.ts` endpoints using `$env/dynamic/private`, so the API key stays off the client. TypeScript and JavaScript variants are included.
+Send transactional and bulk email from SvelteKit 2 and Svelte 5 with the Elastic Email [Email API](https://elasticemail.com/email-api). Sending runs in `+server.ts` endpoints using `$env/dynamic/private`, so the API key stays off the client. TypeScript and JavaScript variants are included.
 
 > **First time here?** The [SvelteKit quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -144,7 +144,7 @@ typescript/                          (javascript/ has the same layout with .js)
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

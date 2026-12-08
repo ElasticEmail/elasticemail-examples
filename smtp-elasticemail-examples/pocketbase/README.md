@@ -91,7 +91,7 @@ and written to **Logs**.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [PocketBase: Going to production (SMTP)](https://pocketbase.io/docs/going-to-production/)
 - [PocketBase: Sending emails (JS)](https://pocketbase.io/docs/js-sending-emails/)
 - [PocketBase: Sending emails (Go)](https://pocketbase.io/docs/go-sending-emails/)

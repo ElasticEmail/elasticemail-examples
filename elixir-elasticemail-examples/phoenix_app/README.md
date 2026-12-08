@@ -1,6 +1,6 @@
 # Phoenix Email Example - Elastic Email API
 
-A small Phoenix 1.7 API (Bandit adapter) that sends email through the [Elastic Email](https://elasticemail.com/email-api) email API and handles its webhooks and inbound routes, exposing the same routes as the Express example. It uses the `ElasticEmail` module from the parent folder as a path dependency.
+A small Phoenix 1.7 API (Bandit adapter) that sends email through the Elastic Email [Email API](https://elasticemail.com/email-api) and handles its webhooks and inbound routes, exposing the same routes as the Express example. It uses the `ElasticEmail` module from the parent folder as a path dependency.
 
 > Part of the [Elixir email API examples](../README.md). For the concepts behind it, see the [Elastic Email guides](../../docs/README.md).
 
@@ -70,7 +70,7 @@ phoenix_app/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
 - [Elixir email API examples](../README.md) - the same features as standalone scripts
 - [Elastic Email guides](../../docs/README.md) - sending, templates, webhooks, inbound, deliverability

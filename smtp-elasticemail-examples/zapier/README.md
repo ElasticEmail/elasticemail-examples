@@ -75,7 +75,7 @@ The response contains `TransactionID` and `MessageID`, which later steps in the 
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Zapier: Send emails in Zaps](https://help.zapier.com/hc/en-us/articles/8496305915917-Send-emails-in-Zaps)
 - [Zapier: SMTP by Zapier](https://zapier.com/apps/smtp/integrations)
 - [Zapier: Webhooks by Zapier](https://zapier.com/apps/webhook/integrations)

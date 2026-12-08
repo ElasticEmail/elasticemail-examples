@@ -102,7 +102,7 @@ and send with deliver_later.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Rails Guides: Action Mailer basics](https://guides.rubyonrails.org/action_mailer_basics.html)
 - [Rails Guides: Action Mailer configuration](https://guides.rubyonrails.org/configuring.html#configuring-action-mailer)
 - [All SMTP integrations](../README.md)

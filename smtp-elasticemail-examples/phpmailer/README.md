@@ -98,7 +98,7 @@ from EMAIL_FROM and must be on a domain verified in Elastic Email. Set both Body
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [PHPMailer on GitHub](https://github.com/PHPMailer/PHPMailer)
 - [PHPMailer: Troubleshooting](https://github.com/PHPMailer/PHPMailer/wiki/Troubleshooting)
 - [All SMTP integrations](../README.md)

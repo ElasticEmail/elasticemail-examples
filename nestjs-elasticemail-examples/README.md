@@ -1,6 +1,6 @@
 # NestJS Email API Examples - Elastic Email
 
-Send transactional and bulk email from a NestJS 11 app on Node.js with the [Elastic Email](https://elasticemail.com/email-api) email API. The official Elastic Email TypeScript SDK (`@elasticemail/elasticemail-client-ts-axios`) is wrapped in an injectable `ElasticEmailService`, so controllers get the email, contact and list clients through Nest dependency injection. Webhook routes verify Elastic Email's HMAC signature with a `WebhookGuard` (falling back to a `?token=` check for unsigned webhooks), inbound routes are protected by a `TokenGuard`, and an exception filter turns API failures into `{ "error": "..." }` responses. This stack is TypeScript only, because NestJS is built on decorators and a JavaScript variant would need a Babel setup that almost nobody uses.
+Send transactional and bulk email from a NestJS 11 app on Node.js with the Elastic Email [Email API](https://elasticemail.com/email-api). The official Elastic Email TypeScript SDK (`@elasticemail/elasticemail-client-ts-axios`) is wrapped in an injectable `ElasticEmailService`, so controllers get the email, contact and list clients through Nest dependency injection. Webhook routes verify Elastic Email's HMAC signature with a `WebhookGuard` (falling back to a `?token=` check for unsigned webhooks), inbound routes are protected by a `TokenGuard`, and an exception filter turns API failures into `{ "error": "..." }` responses. This stack is TypeScript only, because NestJS is built on decorators and a JavaScript variant would need a Babel setup that almost nobody uses.
 
 > **First time here?** The [NestJS quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -105,7 +105,7 @@ The recommended setup is a signed webhook. `examples/webhooks.ts` creates it wit
 `EnableSigning: true` and `DeliveryMethod: WebhookDeliveryMethod.PostJson`, and prints the
 `SigningSecret` (`whsec_...`) once; store it as `ELASTICEMAIL_WEBHOOK_SECRET`. Both options can be
 set only when the webhook is created, and `webhookByPublicidSecretRotatePost` issues a new secret
-(the old one stops working at once). Elastic Email then POSTs each event as a flat JSON body
+(no grace period: within about a minute only the new secret is used). Elastic Email then POSTs each event as a flat JSON body
 (`status`, `to`, `transaction`, `messageid`, `category`, `target`, ...; `to`, `from`, `channel`,
 `subject` and `messageid` may be `null`) with these headers:
 
@@ -183,7 +183,7 @@ nestjs-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [NestJS documentation](https://docs.nestjs.com)

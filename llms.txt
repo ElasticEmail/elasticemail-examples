@@ -1,6 +1,6 @@
 # Elastic Email Examples
 
-> Runnable code samples for the Elastic Email email API (REST API v4, official SDKs 4.5.0): transactional and bulk sending, templates, attachments, webhooks, inbound email routing, contacts, double opt-in, suppressions, sending domains and account statistics - in 24 languages, frameworks and serverless platforms.
+> Runnable code samples for the Elastic Email Email API (REST API v4, official SDKs 4.5.0): transactional and bulk sending, templates, attachments, webhooks, inbound email routing, contacts, double opt-in, suppressions, sending domains and account statistics - in 24 languages, frameworks and serverless platforms.
 
 Every example reads `ELASTICEMAIL_API_KEY`, `EMAIL_FROM` and `EMAIL_TO` from `.env`. `EMAIL_FROM` must belong to a domain verified in Elastic Email. The API base URL is `https://api.elasticemail.com/v4` and authentication is the `X-ElasticEmail-ApiKey` header. Webhooks created with `EnableSigning: true` and `DeliveryMethod: "PostJson"` (SDKs 4.3.0+) are signed JSON POSTs: the examples verify the HMAC-SHA256 `X-ElasticEmail-Signature` header with `ELASTICEMAIL_WEBHOOK_SECRET`; unsigned webhooks (the default) are GET requests with event data in the query string, verified with a shared `?token=` secret and a constant-time compare. Inbound email arrives as a form POST. Sends take an optional `Idempotency-Key` header (SDKs 4.4.0+): a retry with the same key and body within 24 hours returns the first response instead of sending twice; the basic sends, `POST /send` routes and queue jobs in the examples all use one.
 
@@ -32,8 +32,8 @@ A machine-readable map from use case to source file for every stack is in [examp
 - [Send email with Python](https://github.com/ElasticEmail/elasticemail-examples/blob/main/python-elasticemail-examples/QUICKSTART.md): ElasticEmail PyPI SDK, Flask, FastAPI, Django
 - [Send email with Ruby](https://github.com/ElasticEmail/elasticemail-examples/blob/main/ruby-elasticemail-examples/QUICKSTART.md): ElasticEmail gem, Sinatra and Rails
 - [Send email with Go](https://github.com/ElasticEmail/elasticemail-examples/blob/main/go-elasticemail-examples/QUICKSTART.md): elasticemail-go/v4, Chi and Gin
-- [Send email with Kotlin](https://github.com/ElasticEmail/elasticemail-examples/blob/main/kotlin-elasticemail-examples/QUICKSTART.md): elasticemail-java via JitPack called from Kotlin 2.4, Ktor 3 on Netty, built with Maven
-- [Send email with Java](https://github.com/ElasticEmail/elasticemail-examples/blob/main/java-elasticemail-examples/QUICKSTART.md): elasticemail-java via JitPack, Javalin and Spring Boot
+- [Send email with Kotlin](https://github.com/ElasticEmail/elasticemail-examples/blob/main/kotlin-elasticemail-examples/QUICKSTART.md): the Elastic Email Java SDK from Maven Central called from Kotlin 2.4, Ktor 3 on Netty, built with Maven
+- [Send email with Java](https://github.com/ElasticEmail/elasticemail-examples/blob/main/java-elasticemail-examples/QUICKSTART.md): the Elastic Email Java SDK from Maven Central, Javalin and Spring Boot
 - [Send email with .NET](https://github.com/ElasticEmail/elasticemail-examples/blob/main/dotnet-elasticemail-examples/QUICKSTART.md): ElasticEmail NuGet package, Minimal APIs and MVC
 - [Send email with Rust](https://github.com/ElasticEmail/elasticemail-examples/blob/main/rust-elasticemail-examples/QUICKSTART.md): elasticemail-rust, Axum
 - [Send email with Elixir](https://github.com/ElasticEmail/elasticemail-examples/blob/main/elixir-elasticemail-examples/QUICKSTART.md): REST API through Req, Phoenix
@@ -60,11 +60,11 @@ A machine-readable map from use case to source file for every stack is in [examp
 
 - [AGENTS.md](https://github.com/ElasticEmail/elasticemail-examples/blob/main/AGENTS.md): repository layout, conventions and the rules that are easy to get wrong
 - [Agent skill](https://github.com/ElasticEmail/elasticemail-examples/blob/main/skills/elasticemail/SKILL.md): step-by-step instructions for adding Elastic Email to an existing project
-- [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server): lets an agent send email, manage contacts, campaigns and templates through MCP
+- [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server): lets an agent send email, manage contacts, lists, domains and campaigns, read templates and look up delivery events through MCP ([tool reference](https://docs.elasticemail.com/docs/mcp-reference))
 
 ## Optional
 
-- [Elastic Email email API](https://elasticemail.com/email-api): product overview
+- [Elastic Email Email API](https://elasticemail.com/email-api): product overview
 - [REST API reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [API libraries](https://docs.elasticemail.com/docs/sdks): every official SDK
 - [Plans and pricing](https://elasticemail.com/email-api-pricing)

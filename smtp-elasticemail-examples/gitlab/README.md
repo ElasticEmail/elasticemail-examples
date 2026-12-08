@@ -81,7 +81,7 @@ same console shows the settings GitLab actually loaded.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [GitLab: SMTP settings (Linux package)](https://docs.gitlab.com/omnibus/settings/smtp/)
 - [GitLab: Encrypted SMTP credentials](https://docs.gitlab.com/omnibus/settings/smtp/#using-encrypted-credentials)
 - [All SMTP integrations](../README.md)

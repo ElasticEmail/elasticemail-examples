@@ -1,6 +1,6 @@
 # Astro Email API Examples - Elastic Email
 
-Send transactional and bulk email from an Astro site with the [Elastic Email](https://elasticemail.com/email-api) email API. Astro 5 runs in server mode with the Node adapter, so your API key stays on the server and never reaches the browser. TypeScript and JavaScript variants are included.
+Send transactional and bulk email from an Astro site with the Elastic Email [Email API](https://elasticemail.com/email-api). Astro 5 runs in server mode with the Node adapter, so your API key stays on the server and never reaches the browser. TypeScript and JavaScript variants are included.
 
 > **First time here?** The [Astro quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -141,7 +141,7 @@ typescript/                       (javascript/ has the same layout with .js)
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

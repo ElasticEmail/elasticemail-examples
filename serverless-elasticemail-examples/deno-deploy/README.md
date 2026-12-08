@@ -1,6 +1,6 @@
 # Send Email from Deno Deploy - Elastic Email API
 
-A single-file `Deno.serve` app that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API and handles its webhooks, with `/health`, `/send` and `/webhook`, deployed with `deployctl`.
+A single-file `Deno.serve` app that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) and handles its webhooks, with `/health`, `/send` and `/webhook`, deployed with `deployctl`.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -96,7 +96,7 @@ ELASTICEMAIL_WEBHOOK_TOKEN. Log the status field. Add deno.json tasks: dev (deno
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Deno Deploy docs](https://docs.deno.com/deploy/)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)

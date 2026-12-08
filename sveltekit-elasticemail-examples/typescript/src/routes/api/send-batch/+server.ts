@@ -41,7 +41,6 @@ export const POST: RequestHandler = async ({ request }) => {
     return json({
       success: true,
       transactionId: data.TransactionID,
-      messageId: data.MessageID,
       recipients: recipients.length,
     });
   } catch (err) {

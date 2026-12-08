@@ -1,6 +1,6 @@
 # Send Email from Convex - Elastic Email API
 
-A Convex backend that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API. `convex/http.ts` exposes `GET /health`, `POST /send` and `GET|POST /webhook` as HTTP actions, and the SDK call runs in an internal `"use node"` action (`convex/email.ts`) that the HTTP action invokes with `ctx.runAction`. Environment variables are set on the deployment with `npx convex env set`.
+A Convex backend that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api). `convex/http.ts` exposes `GET /health`, `POST /send` and `GET|POST /webhook` as HTTP actions, and the SDK call runs in an internal `"use node"` action (`convex/email.ts`) that the HTTP action invokes with `ctx.runAction`. Environment variables are set on the deployment with `npx convex env set`.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -101,7 +101,7 @@ against process.env.ELASTICEMAIL_WEBHOOK_TOKEN. Log the status field.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Convex HTTP actions](https://docs.convex.dev/functions/http-actions)
 - [Convex actions and the Node.js runtime](https://docs.convex.dev/functions/actions)
 - [Convex environment variables](https://docs.convex.dev/production/environment-variables)

@@ -1,6 +1,6 @@
 # Send Email from BullMQ - Elastic Email API
 
-A BullMQ worker on Node.js that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API with the TypeScript SDK. Jobs live in your own Redis; the worker sends with an `Idempotency-Key` derived from the job, retries 409s, 429s, 5xx responses and network errors with exponential backoff (or after `Retry-After`), and moves any other 4xx straight to failed with `UnrecoverableError`.
+A BullMQ worker on Node.js that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) with the TypeScript SDK. Jobs live in your own Redis; the worker sends with an `Idempotency-Key` derived from the job, retries 409s, 429s, 5xx responses and network errors with exponential backoff (or after `Retry-After`), and moves any other 4xx straight to failed with `UnrecoverableError`.
 
 > Part of the [Elastic Email background job examples](../README.md). New here? Start with the [background job quickstart](../QUICKSTART.md).
 
@@ -120,7 +120,7 @@ script using queue.addBulk with a stable jobId per recipient (no ":" in the id).
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [BullMQ docs](https://docs.bullmq.io)
 - [BullMQ: retrying failing jobs](https://docs.bullmq.io/guide/retrying-failing-jobs)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

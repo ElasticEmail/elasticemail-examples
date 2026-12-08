@@ -1,6 +1,6 @@
 # Express Email API Examples - Elastic Email
 
-Send transactional and bulk email from Express 5 on Node.js with the [Elastic Email](https://elasticemail.com/email-api) email API. TypeScript and JavaScript variants are included, both built on the official Elastic Email TypeScript SDK.
+Send transactional and bulk email from Express 5 on Node.js with the Elastic Email [Email API](https://elasticemail.com/email-api). TypeScript and JavaScript variants are included, both built on the official Elastic Email TypeScript SDK.
 
 > **First time here?** The [Express quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -173,7 +173,7 @@ express-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

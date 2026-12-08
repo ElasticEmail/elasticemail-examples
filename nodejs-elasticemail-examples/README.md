@@ -1,6 +1,6 @@
 # Node.js Email API Examples - Elastic Email
 
-Send transactional and bulk email from plain Node.js with the [Elastic Email](https://elasticemail.com/email-api) email API. There's no web framework: the server app is built on the `node:http` module, and every example calls the official Elastic Email TypeScript SDK directly. Use it as a reference when your project has its own server, or none at all: a CLI, a queue worker or a cron job. TypeScript and JavaScript variants are included.
+Send transactional and bulk email from plain Node.js with the Elastic Email [Email API](https://elasticemail.com/email-api). There's no web framework: the server app is built on the `node:http` module, and every example calls the official Elastic Email TypeScript SDK directly. Use it as a reference when your project has its own server, or none at all: a CLI, a queue worker or a cron job. TypeScript and JavaScript variants are included.
 
 > **First time here?** The [Node.js quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -188,7 +188,7 @@ If a tool or library in your project only speaks SMTP, see
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Node.js `http` module](https://nodejs.org/api/http.html)

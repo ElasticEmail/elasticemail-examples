@@ -1,6 +1,6 @@
 # Serverless Email API Examples - Elastic Email
 
-Send email with the [Elastic Email](https://elasticemail.com/email-api) email API from serverless and edge platforms - Cloudflare Workers, Vercel, Netlify, AWS Lambda, Supabase Edge Functions, Deno Deploy, Encore.ts, Railway, Firebase Cloud Functions, Azure Functions, Google Cloud Run and Convex. Each folder is a standalone deployable project with three endpoints:
+Send email with the Elastic Email [Email API](https://elasticemail.com/email-api) from serverless and edge platforms - Cloudflare Workers, Vercel, Netlify, AWS Lambda, Supabase Edge Functions, Deno Deploy, Encore.ts, Railway, Firebase Cloud Functions, Azure Functions, Google Cloud Run and Convex. Each folder is a standalone deployable project with three endpoints:
 
 - `GET /health` -> `{ status: "ok" }`
 - `POST /send` body `{ to, subject, message }` -> transactional send -> `{ success, transactionId, messageId }`; an optional `Idempotency-Key` request header is forwarded to Elastic Email (a new key is generated otherwise), so clients can retry safely with the same key
@@ -61,7 +61,7 @@ The signature is the lowercase hex HMAC-SHA256, keyed with the signing secret, o
 
 Unsigned webhooks still work: leave `ELASTICEMAIL_WEBHOOK_SECRET` empty and the handlers fall back to a shared secret in the URL (`?token=ELASTICEMAIL_WEBHOOK_TOKEN`), compared in constant time. Unsigned webhooks send each event as a GET with the same fields in the query string.
 
-The create response contains `SigningSecret` (`whsec_...`) and it is shown only this once. Store it as `ELASTICEMAIL_WEBHOOK_SECRET`. If you lose it, rotate it with `webhookByPublicidSecretRotatePost(publicId)`; the old secret stops working immediately, with no grace period.
+The create response contains `SigningSecret` (`whsec_...`) and it is shown only this once. Store it as `ELASTICEMAIL_WEBHOOK_SECRET`. If you lose it, rotate it with `webhookByPublicidSecretRotatePost(publicId)`; there is no grace period: within about a minute only the new secret is used.
 
 ```typescript
 import { Configuration, WebhookApi, WebhookDeliveryMethod } from "@elasticemail/elasticemail-client-ts-axios";
@@ -118,7 +118,7 @@ console.log("Transaction ID:", data.TransactionID);
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

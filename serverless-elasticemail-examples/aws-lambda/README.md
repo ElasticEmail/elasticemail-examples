@@ -1,6 +1,6 @@
 # Send Email from AWS Lambda - Elastic Email API
 
-One Lambda function behind an HTTP API (API Gateway v2) that sends transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API and receives its webhooks. Routes are `POST /send`, `ANY /webhook` and `GET /health`, packaged with AWS SAM and bundled by esbuild.
+One Lambda function behind an HTTP API (API Gateway v2) that sends transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api) and receives its webhooks. Routes are `POST /send`, `ANY /webhook` and `GET /health`, packaged with AWS SAM and bundled by esbuild.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -97,7 +97,7 @@ queryStringParameters.token against process.env.ELASTICEMAIL_WEBHOOK_TOKEN. Log 
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [AWS SAM docs](https://docs.aws.amazon.com/serverless-application-model/)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)

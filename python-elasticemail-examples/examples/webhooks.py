@@ -68,7 +68,7 @@ def main():
         except ElasticEmail.ApiException as e:
             fail("list webhooks", e)
 
-        # 3. Rotate the signing secret. The old secret stops working at once (no grace period).
+        # 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used.
         if webhook_id:
             try:
                 rotated = webhook_api.webhook_by_publicid_secret_rotate_post(webhook_id)

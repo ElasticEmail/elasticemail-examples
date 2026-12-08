@@ -1,6 +1,6 @@
 # Fastify Email API Examples - Elastic Email
 
-Send transactional and bulk email from a Fastify 5 server on Node.js 20+ with the [Elastic Email](https://elasticemail.com/email-api) email API. Every route calls the official `@elasticemail/elasticemail-client-ts-axios` SDK, and `@fastify/formbody` parses the form-encoded webhook and inbound requests that Elastic Email posts. TypeScript and JavaScript variants are included, with identical behavior.
+Send transactional and bulk email from a Fastify 5 server on Node.js 20+ with the Elastic Email [Email API](https://elasticemail.com/email-api). Every route calls the official `@elasticemail/elasticemail-client-ts-axios` SDK, and `@fastify/formbody` parses the form-encoded webhook and inbound requests that Elastic Email posts. TypeScript and JavaScript variants are included, with identical behavior.
 
 > **First time here?** The [Fastify quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
@@ -181,7 +181,7 @@ fastify-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)

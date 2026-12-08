@@ -56,7 +56,7 @@ rescue ElasticEmail::ApiError => e
   api_error("list webhooks", e)
 end
 
-# 3. Rotate the signing secret. The old secret stops working immediately (no grace period).
+# 3. Rotate the signing secret. There is no grace period: within about a minute only the new secret is used.
 if webhook_id
   begin
     rotated = webhook_api.webhook_by_publicid_secret_rotate_post(webhook_id)

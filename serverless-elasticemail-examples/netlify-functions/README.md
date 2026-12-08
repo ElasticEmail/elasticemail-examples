@@ -1,6 +1,6 @@
 # Send Email from Netlify Functions - Elastic Email API
 
-Netlify Functions 2.0 (`.mts`, Web `Request`/`Response`) that send transactional email through the [Elastic Email](https://elasticemail.com/email-api) email API, with `/send`, `/webhook` and `/health`, plus an Edge Function variant of the send endpoint at `/send-edge`.
+Netlify Functions 2.0 (`.mts`, Web `Request`/`Response`) that send transactional email through the Elastic Email [Email API](https://elasticemail.com/email-api), with `/send`, `/webhook` and `/health`, plus an Edge Function variant of the send endpoint at `/send-edge`.
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
@@ -101,7 +101,7 @@ ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare. Log the status field.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Netlify Functions docs](https://docs.netlify.com/functions/overview/)
 - [Netlify Edge Functions docs](https://docs.netlify.com/edge-functions/overview/)
 - [Elastic Email TypeScript SDK](https://github.com/ElasticEmail/elasticemail-ts-axios)

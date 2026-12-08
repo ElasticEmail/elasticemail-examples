@@ -131,7 +131,7 @@ More symptoms: [Troubleshooting](../docs/troubleshooting.md#smtp).
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)
 - [Plans and pricing](https://elasticemail.com/email-api-pricing)
 - [Dashboard](https://app.elasticemail.com)

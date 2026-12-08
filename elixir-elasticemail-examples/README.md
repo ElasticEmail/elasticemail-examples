@@ -1,6 +1,6 @@
 # Elixir Email API Examples - Elastic Email
 
-Send transactional and bulk email from Elixir with the [Elastic Email](https://elasticemail.com/email-api) email API, including a Phoenix application that exposes send, webhook and inbound routes.
+Send transactional and bulk email from Elixir with the Elastic Email [Email API](https://elasticemail.com/email-api), including a Phoenix application that exposes send, webhook and inbound routes.
 
 There is no official Elixir SDK. The examples use a small `ElasticEmail` module
 (`lib/elastic_email.ex`) built on [Req](https://hex.pm/packages/req) that calls the
@@ -216,7 +216,7 @@ elixir-elasticemail-examples/
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email API Reference](https://docs.elasticemail.com/docs/api-reference/v4)
 - [Elastic Email Docs](https://docs.elasticemail.com/docs)
 - [Req](https://hexdocs.pm/req)

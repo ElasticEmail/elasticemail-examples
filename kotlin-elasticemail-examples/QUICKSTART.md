@@ -14,7 +14,10 @@ on the JVM. Works as a plain `main` function or behind a Ktor 3 server.
 Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
 and copy it. You will not be able to read it again.
 
-Creating and managing keys is covered in [API settings](https://docs.elasticemail.com/docs/create-api-key).
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## 2. Verify your sending domain
 
@@ -25,18 +28,13 @@ Step by step, with the exact DNS records to publish: [How to verify your domain]
 
 ## 3. Install
 
-Kotlin uses the Java SDK. It is not on Maven Central and comes from JitPack, which the `pom.xml`
-already configures next to the `kotlin-maven-plugin`:
+Kotlin uses the Java SDK, which is on Maven Central. The `pom.xml` already has it, next to the
+`kotlin-maven-plugin`:
 
 ```xml
-<repository>
-  <id>jitpack.io</id>
-  <url>https://jitpack.io</url>
-</repository>
-
 <dependency>
-  <groupId>com.github.ElasticEmail</groupId>
-  <artifactId>elasticemail-java</artifactId>
+  <groupId>com.elasticemail</groupId>
+  <artifactId>elasticemail</artifactId>
   <version>4.5.0</version>
 </dependency>
 ```
@@ -45,7 +43,7 @@ already configures next to the `kotlin-maven-plugin`:
 git clone https://github.com/ElasticEmail/elasticemail-examples.git
 cd elasticemail-examples/kotlin-elasticemail-examples
 
-mvn compile          # first build pulls the SDK from JitPack and the Kotlin compiler from Maven Central
+mvn compile          # first build pulls the SDK and the Kotlin compiler from Maven Central
 cp .env.example .env
 ```
 

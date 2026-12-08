@@ -136,7 +136,7 @@ Node.js runtime.
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Auth.js: Nodemailer provider](https://authjs.dev/getting-started/authentication/email)
 - [Auth.js: Database adapters](https://authjs.dev/getting-started/database)
 - [All SMTP integrations](../README.md)

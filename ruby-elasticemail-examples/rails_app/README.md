@@ -1,6 +1,6 @@
 # Rails Email Example - Elastic Email API
 
-A minimal Rails API application (API-only mode, no database) that sends email through the [Elastic Email](https://elasticemail.com/email-api) email API and receives its webhooks, inbound email and double opt-in confirmations.
+A minimal Rails API application (API-only mode, no database) that sends email through the Elastic Email [Email API](https://elasticemail.com/email-api) and receives its webhooks, inbound email and double opt-in confirmations.
 
 > Part of the [Ruby email API examples](../README.md). For the concepts behind it, see the [Elastic Email guides](../../docs/README.md).
 
@@ -92,7 +92,7 @@ The confirmation link points at `GET /double-optin/confirm?email=&token=` where 
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Elastic Email API reference](https://docs.elasticemail.com/docs/api-reference/v4) - every endpoint and parameter
 - [Ruby email API examples](../README.md) - the same features as standalone scripts
 - [Elastic Email guides](../../docs/README.md) - sending, templates, webhooks, inbound, deliverability

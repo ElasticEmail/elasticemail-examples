@@ -99,7 +99,7 @@ Email. Always set both text and html. Log err.responseCode and err.response on f
 
 ## Resources
 
-- [Elastic Email email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
+- [Elastic Email Email API](https://elasticemail.com/email-api) - REST API and SMTP relay overview, features and plans
 - [Nodemailer: SMTP transport](https://nodemailer.com/smtp/)
 - [Nodemailer: Message configuration](https://nodemailer.com/message/)
 - [Node.js SMTP client with no dependencies](../nodejs/) - the same send, written against the protocol
