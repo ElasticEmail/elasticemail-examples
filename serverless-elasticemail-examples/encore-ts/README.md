@@ -84,8 +84,9 @@ time; set it with `encore secret set`. Never hardcode keys. Create `new Configur
 `new EmailsApi(configuration)`. Define `api({ method: "POST", path: "/send", expose: true }, ...)` taking
 { to, subject, message } and calling emailsApi.emailsTransactionalPost with Recipients.To = [to] and
 Content = { From, Subject, Body: [{ ContentType: "HTML", Content }] }. The From address must be a sender
+verified in Elastic Email.
 Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new UUID if absent).
-verified in Elastic Email. Return { success, transactionId, messageId } from response.data and throw
+Return { success, transactionId, messageId } from response.data and throw
 APIError with the mapped code on failure (err.response.data.Error). Add GET /health and an `api.raw`
 endpoint for POST|GET /webhook that verifies the Elastic Email signature when the optional secret("ElasticEmailWebhookSecret") is set:
 X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the

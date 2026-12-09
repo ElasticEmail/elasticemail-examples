@@ -83,8 +83,9 @@ missing, and never hardcode keys. Create `new Configuration({ apiKey })` and `ne
 Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } and calls
 emailsApi.emailsTransactionalPost with Recipients.To = [to] and
 Content = { From, Subject, Body: [{ ContentType: "HTML", Content }] }. The From address must be a sender
+verified in Elastic Email.
 Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new UUID if absent).
-verified in Elastic Email. Return { success, transactionId, messageId } from response.data, and { error }
+Return { success, transactionId, messageId } from response.data, and { error }
 with the API status on failure (err.response.data.Error). POST|GET /webhook verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
 X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
 secret) of `${X-ElasticEmail-Timestamp}\n${method}\n${c.env.incoming.url (HttpBindings from @hono/node-server)}\n${raw body}`, with the raw body read before

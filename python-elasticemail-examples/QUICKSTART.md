@@ -131,6 +131,30 @@ except ElasticEmail.ApiException as e:
 
 See [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write a Flask 3 app in Python (examples/flask_app.py) that sends email with Elastic Email.
+Use the PyPI package ElasticEmail==4.5.0 (import ElasticEmail) and python-dotenv (load_dotenv()). Read
+ELASTICEMAIL_API_KEY and EMAIL_FROM from os.environ; never hardcode keys.
+configuration = ElasticEmail.Configuration(); configuration.api_key["apikey"] = key; then
+ElasticEmail.EmailsApi(ElasticEmail.ApiClient(configuration)).
+@app.route("/health") returns {"status": "ok"}; @app.route("/send", methods=["POST"]) takes { to, subject, message }
+(400 if one is missing) and calls emails_api.emails_transactional_post(ElasticEmail.EmailTransactionalMessageData(
+Recipients=ElasticEmail.TransactionalRecipient(To=[to]), Content=ElasticEmail.EmailContent(From=..., Subject=...,
+Body=[ElasticEmail.BodyPart(ContentType="HTML", ...), ElasticEmail.BodyPart(ContentType="PlainText", ...)])),
+idempotency_key=key). Constructors take PascalCase keywords; responses are snake_case.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as idempotency_key= (str(uuid.uuid4()) if absent).
+Return {"success": True, "transactionId": result.transaction_id, "messageId": result.message_id}, or on
+ElasticEmail.ApiException {"error": ...} with status e.status (the "Error" field of e.body).
+@app.route("/webhook", methods=["GET", "POST"]) verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET
+is set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each hmac.new(secret.encode(), ..., hashlib.sha256)
+.hexdigest() of f"{X-ElasticEmail-Timestamp}\n{request.method}\n{RAW_URI or REQUEST_URI}\n" + request.get_data();
+reject timestamps more than 300 s off, compare with hmac.compare_digest, answer 401 on failure. Without the
+secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN with hmac.compare_digest.
+```
+
 ## Next steps
 
 ```bash

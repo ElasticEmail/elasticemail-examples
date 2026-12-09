@@ -117,6 +117,8 @@ Rules of thumb:
 - **Keys are scoped per account.** Sub-accounts have their own keys.
 - **In a background job**, use something that stays the same across the job's attempts: the job
   id, event id or run id. See the [queue examples](../queues-elasticemail-examples/README.md).
+- **In a webhook handler**, use the id of the incoming event: Stripe, for example, delivers one
+  event more than once with the same id. See the [Stripe example](../integrations-elasticemail-examples/stripe/README.md).
 - **In a server that sends on behalf of its own clients**, accept an `Idempotency-Key` header from
   the client and pass it through. Every `POST /send` route in this repository does that, and
   generates a new key when the client sends none.

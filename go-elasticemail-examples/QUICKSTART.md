@@ -151,6 +151,30 @@ if err != nil {
 `resp` is nil on a transport failure, which is why `ee.StatusCode()` guards for it. See
 [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write a Go 1.23 HTTP server with chi (github.com/go-chi/chi/v5) that sends email with Elastic Email.
+Use the module github.com/elasticemail/elasticemail-go/v4 v4.5.0 (imported as ElasticEmail) and
+github.com/joho/godotenv. Read ELASTICEMAIL_API_KEY and EMAIL_FROM with os.Getenv; never hardcode keys.
+Put the key in the context: context.WithValue(ctx, ElasticEmail.ContextAPIKeys,
+map[string]ElasticEmail.APIKey{"apikey": {Key: key}}), and build ElasticEmail.NewAPIClient(ElasticEmail.NewConfiguration()).
+r.Get("/health") returns {"status":"ok"}; r.Post("/send") decodes { to, subject, message } (400 if one is missing),
+builds ElasticEmail.NewBodyPart(ElasticEmail.BODYCONTENTTYPE_HTML) and NewBodyPart(BODYCONTENTTYPE_PLAIN_TEXT) with
+SetContent, NewEmailContent(from) with SetSubject/SetBody, NewTransactionalRecipient([]string{to}) and
+NewEmailTransactionalMessageData, then calls client.EmailsAPI.EmailsTransactionalPost(ctx).
+EmailTransactionalMessageData(*data).IdempotencyKey(key).Execute().
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as key (a new random 32-hex-character key from crypto/rand if absent).
+Return {"success": true, "transactionId": GetTransactionID(), "messageId": GetMessageID()}, or {"error": ...} with
+the API status on failure (parse {"Error": ...} from the error body; resp is nil on a transport failure, use 500).
+r.Get and r.Post("/webhook") verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HMAC-SHA256 (crypto/hmac, key
+= the secret) of timestamp + "\n" + r.Method + "\n" + r.RequestURI + "\n" + raw body (io.ReadAll before parsing);
+reject timestamps more than 300 s off, compare with hmac.Equal, answer 401 on failure. Without the secret it checks
+?token= against ELASTICEMAIL_WEBHOOK_TOKEN with subtle.ConstantTimeCompare.
+```
+
 ## Next steps
 
 ```bash

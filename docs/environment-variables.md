@@ -52,6 +52,11 @@ Only the [AI agent](../ai-agents-elasticemail-examples/README.md) and
 Inngest (`INNGEST_DEV`, `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY`) and Trigger.dev
 (`TRIGGER_PROJECT_REF`, `TRIGGER_SECRET_KEY`) read their own variables; each README explains them.
 
+The [integration examples](../integrations-elasticemail-examples/README.md) send to the user or
+customer the integration names, so they don't read `EMAIL_TO`. Better Auth reads
+`BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`; the Stripe webhook reads `STRIPE_SECRET_KEY` and
+`STRIPE_WEBHOOK_SECRET`. Each README explains them.
+
 ## Default `PUBLIC_URL` per stack
 
 The default matches the dev server port, so local links work without editing anything.
@@ -69,7 +74,7 @@ The default matches the dev server port, so local links work without editing any
 | Node.js, Express, NestJS, Fastify, Hono, Bun, Astro, Nuxt, SvelteKit, Remix, RedwoodJS, TanStack Start | `.env.example` sits in the stack folder; copy it into the `typescript/` or `javascript/` variant you are running |
 | Next.js | `.env.example` is inside each variant folder already |
 | Python, Ruby, Go, Java, Kotlin, .NET, Rust, Elixir, PHP, Laravel | stack folder root |
-| Template, AI agent and queue sections | inside each subproject |
+| Template, AI agent, queue and integration sections | inside each subproject |
 | Serverless | inside each platform folder; production values are set through the platform CLI, not a file |
 
 ## Loading behaviour per runtime

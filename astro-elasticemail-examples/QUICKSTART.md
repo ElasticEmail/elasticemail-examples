@@ -140,6 +140,31 @@ node --env-file=.env dist/server/entry.mjs
 The standalone Node server reads `process.env` only, so export the variables yourself or pass
 `--env-file` as above.
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to an Astro 5 project in TypeScript with server output and the Node adapter
+(astro.config.mjs: output: "server", adapter: node({ mode: "standalone" }), security: { checkOrigin: false }).
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
+so importing the module during `astro build` does not throw.
+src/pages/api/send.ts exports a POST APIRoute that takes { to, subject, message } (400 if one is missing) and
+calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status on failure (err.response.data.Error).
+src/pages/api/webhook.ts exports GET and POST and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |

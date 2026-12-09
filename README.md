@@ -82,8 +82,8 @@ Pick your stack and send your first email in about five minutes.
 | Java | [Quick start](java-elasticemail-examples/QUICKSTART.md) |
 
 Something else? Ruby, Rust, Elixir, Kotlin, plain Node.js, NestJS, Fastify, Hono, Bun, the full-stack
-JavaScript frameworks, serverless platforms, SMTP, email templates, AI agents and background jobs are
-all in [All stacks](#all-stacks).
+JavaScript frameworks, serverless platforms, SMTP, email templates, AI agents, background jobs and integrations
+(Better Auth, Stripe) are all in [All stacks](#all-stacks).
 
 ## What is included
 
@@ -97,6 +97,7 @@ all in [All stacks](#all-stacks).
 - [Serverless examples](serverless-elasticemail-examples/)
 - [Background jobs with retries](queues-elasticemail-examples/): BullMQ, Inngest, Trigger.dev
 - [Email tools for AI agents](ai-agents-elasticemail-examples/): Vercel AI SDK, LangChain, OpenAI Agents SDK
+- [Integrations](integrations-elasticemail-examples/): Better Auth emails, Stripe webhook receipts
 - [Claude Code and AI agent support](#using-with-ai-agents)
 - [MCP integration](#using-with-ai-agents)
 
@@ -190,6 +191,7 @@ every example and route for that language.
 | **Email templates** | [Send your first templated email](email-templates-elasticemail-examples/QUICKSTART.md) | [Template examples](email-templates-elasticemail-examples/) | React Email, MJML |
 | **AI agents** | [Send your first email from an AI agent](ai-agents-elasticemail-examples/QUICKSTART.md) | [AI agent examples](ai-agents-elasticemail-examples/) | Vercel AI SDK, LangChain, OpenAI Agents SDK |
 | **Background jobs** | [Send your first email from a background job](queues-elasticemail-examples/QUICKSTART.md) | [Queue examples](queues-elasticemail-examples/) | BullMQ, Inngest, Trigger.dev |
+| **Integrations** | [Send your first email from Better Auth](integrations-elasticemail-examples/QUICKSTART.md) | [Integration examples](integrations-elasticemail-examples/) | Better Auth, Stripe webhooks |
 
 JavaScript and TypeScript stacks use [`@elasticemail/elasticemail-client-ts-axios`](https://github.com/ElasticEmail/elasticemail-ts-axios). Other languages use the matching [Elastic Email SDK](https://docs.elasticemail.com/docs/sdks). Elixir calls the REST API directly with Req.
 All stacks are pinned to the 4.4 SDK line and target REST API v4.
