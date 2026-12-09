@@ -126,6 +126,31 @@ If the API rejects the call, the global `ApiExceptionFilter` answers `{ "error":
 with the API's status code, so the controller needs no try/catch. The explicit
 `@Inject(ElasticEmailService)` is there because `tsx` does not emit decorator metadata.
 
+## AI assistant prompt
+
+```
+Write a NestJS 11 app in TypeScript (Express platform) that sends email with Elastic Email, using the npm package
+@elasticemail/elasticemail-client-ts-axios (^4.5.0) and dotenv. Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+An @Injectable ElasticEmailService builds `new Configuration({ apiKey })` and `new EmailsApi(configuration)`;
+inject it with @Inject(ElasticEmailService). main.ts calls NestFactory.create(AppModule, { rawBody: true }).
+EmailController: @Get("health") returns { status: "ok" }; @Post("send") with @HttpCode(200) takes
+{ to, subject, message } (BadRequestException if one is missing) and calls
+this.ee.emails.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (@Headers("idempotency-key")) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId }; a global ApiExceptionFilter answers { error } with the API status
+(exception.response.data.Error). @Get("webhook") and @Post("webhook") use a WebhookGuard that verifies the
+Elastic Email signature over req.rawBody when process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${req.originalUrl}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 There are 18 standalone examples in `examples/`. Run any of them the same way:

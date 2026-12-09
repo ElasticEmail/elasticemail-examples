@@ -55,6 +55,7 @@ A machine-readable map from use case to source file for every stack is in [examp
 - [Send your first templated email with React Email](https://github.com/ElasticEmail/elasticemail-examples/blob/main/email-templates-elasticemail-examples/QUICKSTART.md): render HTML and plain text in code with React Email or MJML, send with the TypeScript SDK
 - [Send your first email from an AI agent](https://github.com/ElasticEmail/elasticemail-examples/blob/main/ai-agents-elasticemail-examples/QUICKSTART.md): a send_email tool for the Vercel AI SDK, LangChain.js and the OpenAI Agents SDK, restricted by a recipient-domain allowlist
 - [Send your first email from a background job](https://github.com/ElasticEmail/elasticemail-examples/blob/main/queues-elasticemail-examples/QUICKSTART.md): BullMQ, Inngest and Trigger.dev jobs with retries, an Idempotency-Key per job so retries cannot send twice, permanent 4xx vs retryable 409/429/5xx
+- [Send your first email from Better Auth](https://github.com/ElasticEmail/elasticemail-examples/blob/main/integrations-elasticemail-examples/QUICKSTART.md): Better Auth verification, password reset and magic link emails, and Stripe webhook receipts keyed by the Stripe event id so redeliveries cannot send twice
 
 ## For coding agents
 

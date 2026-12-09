@@ -125,6 +125,30 @@ check would answer 403 before the handler runs, so `kit.csrf.checkOrigin` is set
 `svelte.config.js`. Turn it back on if you add form actions that need it, and exempt the webhook
 routes instead.
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a SvelteKit 2 project in TypeScript with +server.ts endpoints.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). In src/lib/server/elasticemail.ts read
+ELASTICEMAIL_API_KEY and EMAIL_FROM from `env` ($env/dynamic/private) and create `new Configuration({ apiKey })`
+and `new EmailsApi(configuration)` lazily; never hardcode keys. Set kit.csrf.checkOrigin to false in
+svelte.config.js, because Elastic Email posts form-encoded requests without an Origin header.
+src/routes/api/send/+server.ts exports `POST: RequestHandler` that takes { to, subject, message } (400 if one is
+missing) and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return json({ success, transactionId, messageId }) (from @sveltejs/kit) from data.TransactionID and
+data.MessageID, or json({ error }, { status }) with the API status on failure (err.response.data.Error).
+src/routes/api/webhook/+server.ts exports GET and POST and verifies the Elastic Email signature when
+ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with request.text():
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |

@@ -122,6 +122,30 @@ rescue ElasticEmail::ApiError => e
 
 See [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write a Sinatra 4 app in Ruby 3.1+ (sinatra_app/app.rb) that sends email with Elastic Email.
+Use the gems ElasticEmail (~> 4.5, require "ElasticEmail") and dotenv (~> 3.0, require "dotenv/load"). Read
+ELASTICEMAIL_API_KEY and EMAIL_FROM from ENV; never hardcode keys.
+ElasticEmail.configure { |config| config.api_key["X-ElasticEmail-ApiKey"] = key }; then ElasticEmail::EmailsApi.new.
+get "/health" returns { status: "ok" }; post "/send" takes JSON { to, subject, message } (400 if one is missing)
+and calls emails_api.emails_transactional_post(ElasticEmail::EmailTransactionalMessageData.new(
+recipients: ElasticEmail::TransactionalRecipient.new(to: [to]), content: ElasticEmail::EmailContent.new(from: ...,
+subject: ..., body: [ElasticEmail::BodyPart.new(content_type: "HTML", ...),
+ElasticEmail::BodyPart.new(content_type: "PlainText", ...)])), idempotency_key: key).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (request.env["HTTP_IDEMPOTENCY_KEY"]) as idempotency_key:
+(SecureRandom.uuid if absent).
+Return json(success: true, transactionId: result.transaction_id, messageId: result.message_id), or on
+ElasticEmail::ApiError json(error: ...) with status e.code (the "Error" field of e.response_body).
+get and post "/webhook" verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each OpenSSL::HMAC.hexdigest("SHA256", secret, ...)
+of "#{X-ElasticEmail-Timestamp}\n#{request_method}\n#{request.env["REQUEST_URI"]}\n#{raw body}" (request.body.read
+before parsing); reject timestamps more than 300 s off, compare with OpenSSL.secure_compare, answer 401 on failure.
+Without the secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN with Rack::Utils.secure_compare.
+```
+
 ## Next steps
 
 ```bash

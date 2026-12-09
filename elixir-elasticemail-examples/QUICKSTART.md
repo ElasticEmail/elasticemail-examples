@@ -133,6 +133,31 @@ curl -X POST http://localhost:3000/send \
 { "success": true, "transactionId": "...", "messageId": "..." }
 ```
 
+## AI assistant prompt
+
+```
+Write a Phoenix 1.7 JSON app in Elixir that sends email with Elastic Email. There is no SDK: call the REST API
+https://api.elasticemail.com/v4 with Req ({:req, "~> 0.5"}) and Jason ({:jason, "~> 1.4"}).
+Read ELASTICEMAIL_API_KEY and EMAIL_FROM from the environment (config/runtime.exs); never hardcode keys.
+An ElasticEmail module builds Req.new(base_url: ..., headers: [{"X-ElasticEmail-ApiKey", key}]) and
+send_transactional(data, idempotency_key) posts to /emails/transactional with the "idempotency-key" header,
+returning {:ok, body} for 2xx, {:error, status, body} otherwise and {:error, 0, reason} on a transport failure.
+Router: get "/health" returns %{status: "ok"}; post "/send" (EmailController.send_email) takes
+%{"to", "subject", "message"} (400 if one is missing) and sends %{"Recipients" => %{"To" => [to]}, "Content" =>
+%{"From" => from, "Subject" => subject, "Body" => [%{"ContentType" => "HTML", ...}, %{"ContentType" => "PlainText", ...}]}}.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming idempotency-key header (get_req_header) as the second argument of send_transactional
+(a new random key from :crypto.strong_rand_bytes if absent).
+Return %{success: true, transactionId: body["TransactionID"], messageId: body["MessageID"]}, or %{error: message}
+with the API status on failure (message from %{"Error" => message}).
+get and post "/webhook" verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set (Plug.Parsers
+with a body_reader that keeps the raw body in conn.assigns.raw_body): X-ElasticEmail-Signature holds comma-separated
+v1=<hex> entries, each the lowercase hex :crypto.mac(:hmac, :sha256, secret, ...) of
+"#{X-ElasticEmail-Timestamp}\n#{conn.method}\n#{conn.request_path, plus "?" <> conn.query_string if any}\n#{raw body}";
+reject timestamps more than 300 s off, compare with Plug.Crypto.secure_compare, answer 401 on failure. Without the secret it checks
+?token= against ELASTICEMAIL_WEBHOOK_TOKEN with Plug.Crypto.secure_compare.
+```
+
 ## Next steps
 
 ```bash

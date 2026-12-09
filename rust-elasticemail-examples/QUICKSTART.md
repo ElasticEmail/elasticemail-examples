@@ -146,6 +146,30 @@ Only the `Error::ResponseError` variant carries a status and a body; everything 
 failure. `is_not_found()` and `already_exists()` cover the two cases worth branching on. See
 [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write an Axum 0.8 server in Rust (tokio) that sends email with Elastic Email.
+Use the crate ElasticEmail = "4.5" plus dotenvy, uuid (v4), hmac, sha2, hex and subtle. Read ELASTICEMAIL_API_KEY
+and EMAIL_FROM with std::env::var; never hardcode keys.
+let config = Configuration { api_key: Some(ApiKey { prefix: None, key }), ..Default::default() }
+(ElasticEmail::apis::configuration); API calls are free functions in ElasticEmail::apis::emails_api.
+.route("/health", get(health)) returns {"status":"ok"}; .route("/send", post(send)) takes { to, subject, message }
+(400 if one is missing) and builds EmailContent { subject, body: Some(vec![BodyPart { content, ..BodyPart::new(
+BodyContentType::Html) }, BodyPart { content, ..BodyPart::new(BodyContentType::PlainText) }]), ..EmailContent::new(from) }
+and EmailTransactionalMessageData::new(TransactionalRecipient::new(vec![to]), content).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header to emails_api::emails_transactional_post_with_idempotency_key(&config,
+data, Some(&key)) (uuid::Uuid::new_v4().to_string() if absent).
+Return Json({ "success": true, "transactionId": result.transaction_id, "messageId": result.message_id }), or
+{ "error": ... } with the status of Error::ResponseError (the "Error" field of its content; 500 otherwise).
+.route("/webhook", get(webhook).post(webhook)) verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET
+is set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HMAC-SHA256 (key =
+the secret) of "{X-ElasticEmail-Timestamp}\n{METHOD}\n{OriginalUri path_and_query}\n{raw Bytes body}"; reject
+timestamps more than 300 s off, compare with subtle's ct_eq, answer 401 on failure. Without the secret it checks
+?token= against ELASTICEMAIL_WEBHOOK_TOKEN with ct_eq.
+```
+
 ## Next steps
 
 ```bash

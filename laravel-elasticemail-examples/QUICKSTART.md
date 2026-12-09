@@ -135,6 +135,29 @@ php artisan email:send-test you@yourdomain.com --name="Ann"
 | `POST /api/inbound?token=` | Inbound mail, forwarded to `CONTACT_EMAIL` |
 | `/api/contacts`, `/api/domains`, `/api/double-optin/*` | Full CRUD, see the README |
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a Laravel 13 app (PHP 8.3+).
+Use the Composer package elasticemail/elasticemail-php (^4.5). config/elasticemail.php reads ELASTICEMAIL_API_KEY
+and EMAIL_FROM with env(); the rest of the app uses config('elasticemail.*'); never hardcode keys.
+App\Services\ElasticEmail (a singleton) builds Configuration::getDefaultConfiguration()->setApiKey('X-ElasticEmail-ApiKey', $key)
+and new EmailsApi(new GuzzleHttp\Client(), $config) (namespace ElasticEmail\Api, ElasticEmail\Model).
+routes/api.php: Route::get('/health') returns ['status' => 'ok']; Route::post('/send') validates
+{ to, subject, message } and calls $emailsApi->emailsTransactionalPost(new EmailTransactionalMessageData([
+'recipients' => new TransactionalRecipient(['to' => [$to]]), 'content' => new EmailContent(['from' => ...,
+'subject' => ..., 'body' => [new BodyPart(['content_type' => 'HTML', ...]), new BodyPart(['content_type' => 'PlainText', ...])]])]), $key).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument (bin2hex(random_bytes(16)) if absent).
+Return response()->json(['success' => true, 'transactionId' => $result->getTransactionId(), 'messageId' =>
+$result->getMessageId()]), or on ApiException ['error' => ...] with the API status (Error from getResponseBody()).
+Route::match(['GET', 'POST'], '/webhook') verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is
+set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each hash_hmac('sha256', ..., $secret) of
+"{X-ElasticEmail-Timestamp}\n{METHOD}\n{$request->getRequestUri()}\n{$request->getContent()}"; reject timestamps
+more than 300 s off, compare with hash_equals, answer 401 on failure. Without the secret it checks ?token=
+against ELASTICEMAIL_WEBHOOK_TOKEN with hash_equals.
+```
+
 ## Next steps
 
 | Do this | Read |

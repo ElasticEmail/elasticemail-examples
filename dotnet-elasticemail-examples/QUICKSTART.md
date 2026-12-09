@@ -130,6 +130,31 @@ curl -X POST http://localhost:3000/send \
 of it and falls back to the raw body when it is not JSON. See
 [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write an ASP.NET Core 8 minimal API (MinimalApiApp/Program.cs, top-level statements) that sends email with Elastic Email.
+Use the NuGet packages ElasticEmail (Version="4.5.0") and DotNetEnv (3.1.1), and call DotNetEnv.Env.TraversePath().Load().
+Read ELASTICEMAIL_API_KEY and EMAIL_FROM with Environment.GetEnvironmentVariable; never hardcode keys.
+Create `var config = new Configuration(); config.AddApiKey("X-ElasticEmail-ApiKey", apiKey);` and
+`new EmailsApi(config)` (namespaces ElasticEmail.Api, ElasticEmail.Client, ElasticEmail.Model).
+app.MapGet("/health") returns { status = "ok" }; app.MapPost("/send") takes { to, subject, message }
+(Results.BadRequest if one is missing) and awaits emailsApi.EmailsTransactionalPostAsync with
+new EmailTransactionalMessageData(recipients: new TransactionalRecipient(to: new List<string> { to }), content:
+new EmailContent(from: from, subject: subject, body: new List<BodyPart> { new BodyPart(BodyContentType.HTML, html),
+new BodyPart(BodyContentType.PlainText, text) })).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the idempotencyKey: argument (Guid.NewGuid().ToString() if absent);
+a null result means no response came back, so answer 502 and let the client retry with the same key.
+Return Results.Json(new { success = true, transactionId = result.TransactionID, messageId = result.MessageID }),
+or on ApiException { error } (the Error field parsed from e.ErrorContent) with status e.ErrorCode.
+app.MapMethods("/webhook", new[] { "GET", "POST" }) verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET
+is set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HMACSHA256 (key =
+the secret) of "{X-ElasticEmail-Timestamp}\n{METHOD}\n{IHttpRequestFeature.RawTarget}\n{raw body bytes}"; reject
+timestamps more than 300 s off, compare with CryptographicOperations.FixedTimeEquals, answer 401 on failure. Without
+the secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN in constant time and answers 401 on mismatch.
+```
+
 ## Next steps
 
 ```bash

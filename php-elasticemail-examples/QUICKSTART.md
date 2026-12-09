@@ -135,6 +135,30 @@ try {
 `ee_error_details()` in `src/bootstrap.php` turns that into `['status' => int, 'message' => string]`,
 which is what the web apps return. See [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write a Slim 4 app in PHP 8.2+ (src/slim_app.php, served with php -S) that sends email with Elastic Email.
+Use the Composer packages elasticemail/elasticemail-php (^4.5) and vlucas/phpdotenv (^5.6). Read ELASTICEMAIL_API_KEY
+and EMAIL_FROM from $_ENV / getenv(); never hardcode keys or addresses.
+Build Configuration::getDefaultConfiguration()->setApiKey('X-ElasticEmail-ApiKey', $key) and
+new EmailsApi(new GuzzleHttp\Client(), $config) (namespaces ElasticEmail\Api, ElasticEmail\Model).
+$app->get('/health') returns {"status":"ok"}; $app->post('/send') takes { to, subject, message } (400 if one is
+missing) and calls $emailsApi->emailsTransactionalPost(new EmailTransactionalMessageData([
+'recipients' => new TransactionalRecipient(['to' => [$to]]), 'content' => new EmailContent(['from' => ...,
+'subject' => ..., 'body' => [new BodyPart(['content_type' => 'HTML', ...]), new BodyPart(['content_type' => 'PlainText', ...])]])]), $key).
+Model constructors take snake_case keys.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument (bin2hex(random_bytes(16)) if absent).
+Return {"success": true, "transactionId": $result->getTransactionId(), "messageId": $result->getMessageId()}, or
+on ElasticEmail\ApiException {"error": ...} with status $e->getCode() (Error decoded from getResponseBody()).
+$app->map(['GET', 'POST'], '/webhook') verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is
+set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each hash_hmac('sha256', ..., $secret) of
+"{X-ElasticEmail-Timestamp}\n{METHOD}\n{REQUEST_URI}\n{(string) $request->getBody()}"; reject timestamps more than
+300 s off, compare with hash_equals, answer 401 on failure. Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with hash_equals.
+```
+
 ## Next steps
 
 ```bash

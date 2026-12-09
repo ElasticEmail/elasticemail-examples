@@ -90,8 +90,9 @@ The From address must be a sender verified in Elastic Email. Return { ok: true, 
 from response.data, or { ok: false, status, error } from err.response on failure, with a `returns` validator.
 In convex/http.ts use httpRouter and httpAction: GET /health returns { status: "ok" }; POST /send validates
 { to, subject, message }, calls ctx.runAction(internal.email.send, ...) and returns
-Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new UUID if absent).
-{ success, transactionId, messageId } or { error } with the API status; POST and GET /webhook verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+{ success, transactionId, messageId } or { error } with the API status.
+Forward an incoming Idempotency-Key header through to internal.email.send, which passes it as the second argument of
+emailsTransactionalPost (a new UUID if absent). POST and GET /webhook verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
 X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (WebCrypto crypto.subtle, no node:crypto in HTTP actions, key = the
 secret) of `${X-ElasticEmail-Timestamp}\n${method}\n${pathname + search of new URL(request.url)}\n${raw body}`, with the raw body read before
 parsing; reject timestamps older than 300 s, compare in constant time, answer 401 on failure, then read the event

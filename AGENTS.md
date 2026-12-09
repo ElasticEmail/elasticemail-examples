@@ -29,6 +29,7 @@ smtp-elasticemail-examples/<service>/          SMTP relay setup for a platform o
 email-templates-elasticemail-examples/<lib>/   render HTML + text with React Email or MJML, then send
 ai-agents-elasticemail-examples/<framework>/   a send_email tool for LLM agents, with a recipient allowlist
 queues-elasticemail-examples/<queue>/          send from background jobs: retries, permanent vs retryable errors
+integrations-elasticemail-examples/<tool>/     send the emails another library or service triggers: Better Auth, Stripe webhooks
 docs/                          language-neutral guides
 scripts/build-agent-files.mjs  regenerates examples.json and llms-full.txt
 ```
@@ -108,7 +109,7 @@ the stack's own checks pass:
 |---|---|
 | JS/TS stacks (in `typescript/` or `javascript/`) | `npm install && npm run typecheck` (Astro and SvelteKit: `npm run check`) |
 | SMTP `nodejs/` | `node --check send.mjs` |
-| Template, AI agent and queue sections | `npm install && npm run typecheck` in each subproject |
+| Template, AI agent, queue and integration sections | `npm install && npm run typecheck` in each subproject |
 | Serverless platforms | `npm install && npm run typecheck` in the platform folder; Deno/Supabase: `deno check` |
 | Python | `pip install -r requirements.txt && python -m py_compile examples/*.py` |
 | Ruby | `bundle install && ruby -c examples/*.rb` |
@@ -131,8 +132,8 @@ To actually send, put real values in `.env` and follow the stack's README. Never
   `Send your first email with <Stack>`. Serverless platform README H1:
   `Send Email from <Platform> - Elastic Email API`. Nested framework app README H1:
   `<Framework> Email Example - Elastic Email API`. SMTP integration README H1:
-  `Send Email from <Service> with SMTP - Elastic Email`. Subprojects of the template, AI agent and
-  queue sections: `Send Email from <Library> - Elastic Email API` (templates: `Send <Library> Email Templates - Elastic Email API`).
+  `Send Email from <Service> with SMTP - Elastic Email`. Subprojects of the template, AI agent,
+  queue and integration sections: `Send Email from <Library> - Elastic Email API` (templates: `Send <Library> Email Templates - Elastic Email API`).
 - Write a lede that is specific to the stack (name the SDK and runtime). Do not copy it from another stack.
 - The first Resources bullet links to https://elasticemail.com/email-api.
 - SMTP pages link [SMTP settings](https://docs.elasticemail.com/knowledge-base/api-and-smtp/smtp-settings)

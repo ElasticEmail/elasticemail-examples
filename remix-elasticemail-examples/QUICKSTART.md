@@ -122,6 +122,30 @@ http://localhost:5173 has a page per feature. The pages submit to the same resou
 
 Production build: `npm run build && npm start` (port 3000 by default).
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a Remix 2 (Vite) app in TypeScript with resource routes.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+In app/lib/elasticemail.server.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
+so the client never reaches the browser bundle.
+app/routes/api.send.ts exports `action({ request }: ActionFunctionArgs)` that takes { to, subject, message } (400
+if one is missing) and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return json({ success, transactionId, messageId }) (from @remix-run/node) from data.TransactionID and
+data.MessageID, or json({ error }, { status }) with the API status on failure (err.response.data.Error).
+app/routes/api.webhook.ts exports loader (GET) and action (POST) and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with request.text():
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |

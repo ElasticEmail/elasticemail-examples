@@ -107,6 +107,30 @@ curl -X POST http://localhost:3000/api/send \
 
 http://localhost:3000 has a page per feature, each calling one of the server routes with `$fetch`.
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a Nuxt 3 project in TypeScript with Nitro server routes.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+In server/utils/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
+server/api/send.post.ts exports defineEventHandler (from h3) that takes { to, subject, message } (400 if one is
+missing) and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (getHeader(event, "idempotency-key")) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status (setResponseStatus) on failure (err.response.data.Error).
+server/api/webhook.ts (no method suffix) accepts GET and POST and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with readRawBody(event, false) and req = event.node.req:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${req.originalUrl || req.url}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |

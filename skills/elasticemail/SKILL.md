@@ -29,7 +29,8 @@ instead of writing API calls from memory. The examples target REST API v4 with t
 5. Outside the use-case map: `smtp-elasticemail-examples/<service>/` when a tool only takes SMTP
    settings, `email-templates-elasticemail-examples/` for React Email or MJML,
    `ai-agents-elasticemail-examples/` for an LLM tool, `queues-elasticemail-examples/` for sending
-   from a background job.
+   from a background job, `integrations-elasticemail-examples/` for Better Auth emails or a Stripe
+   webhook.
 
 ## 2. Install and configure
 

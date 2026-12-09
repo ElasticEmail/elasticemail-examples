@@ -131,6 +131,30 @@ curl -X POST http://localhost:3000/send \
 { "success": true, "transactionId": "...", "messageId": "..." }
 ```
 
+## AI assistant prompt
+
+```
+Write a Javalin 6 server in Java 17 (Maven) that sends email with Elastic Email.
+Use the Maven dependency com.elasticemail:elasticemail:4.5.0 and io.github.cdimascio:dotenv-java:3.1.0. Read
+ELASTICEMAIL_API_KEY and EMAIL_FROM with dotenv.get, which also sees real environment variables; never hardcode keys.
+ApiClient client = Configuration.getDefaultApiClient(); ((ApiKeyAuth) client.getAuthentication("apikey")).setApiKey(key);
+then new EmailsApi(client) (packages com.elasticemail.api, com.elasticemail.client, com.elasticemail.model).
+app.get("/health") returns {"status":"ok"}; app.post("/send") takes { to, subject, message } (400 if one is
+missing) and calls emailsApi.emailsTransactionalPost(new EmailTransactionalMessageData()
+.recipients(new TransactionalRecipient().to(List.of(to))).content(new EmailContent().from(from).subject(subject)
+.body(List.of(new BodyPart().contentType(BodyContentType.HTML).content(html),
+new BodyPart().contentType(BodyContentType.PLAIN_TEXT).content(text)))), idempotencyKey).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument (UUID.randomUUID().toString() if absent).
+Return ctx.json(Map.of("success", true, "transactionId", result.getTransactionID(), "messageId",
+result.getMessageID())), or on ApiException {"error": ...} with status e.getCode() (the Error field of e.getResponseBody()).
+app.get and app.post("/webhook") verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HmacSHA256 (javax.crypto.Mac,
+key = the secret) of timestamp + "\n" + METHOD + "\n" + getRequestURI() (+ "?" + getQueryString() if any) + "\n" +
+ctx.bodyAsBytes(); reject timestamps more than 300 s off, compare with MessageDigest.isEqual, answer 401 on failure.
+Without the secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN with MessageDigest.isEqual.
+```
+
 ## Next steps
 
 ```bash

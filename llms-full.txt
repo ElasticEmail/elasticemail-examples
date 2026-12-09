@@ -793,6 +793,11 @@ Only the [AI agent](../ai-agents-elasticemail-examples/README.md) and
 Inngest (`INNGEST_DEV`, `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY`) and Trigger.dev
 (`TRIGGER_PROJECT_REF`, `TRIGGER_SECRET_KEY`) read their own variables; each README explains them.
 
+The [integration examples](../integrations-elasticemail-examples/README.md) send to the user or
+customer the integration names, so they don't read `EMAIL_TO`. Better Auth reads
+`BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`; the Stripe webhook reads `STRIPE_SECRET_KEY` and
+`STRIPE_WEBHOOK_SECRET`. Each README explains them.
+
 ## Default `PUBLIC_URL` per stack
 
 The default matches the dev server port, so local links work without editing anything.
@@ -810,7 +815,7 @@ The default matches the dev server port, so local links work without editing any
 | Node.js, Express, NestJS, Fastify, Hono, Bun, Astro, Nuxt, SvelteKit, Remix, RedwoodJS, TanStack Start | `.env.example` sits in the stack folder; copy it into the `typescript/` or `javascript/` variant you are running |
 | Next.js | `.env.example` is inside each variant folder already |
 | Python, Ruby, Go, Java, Kotlin, .NET, Rust, Elixir, PHP, Laravel | stack folder root |
-| Template, AI agent and queue sections | inside each subproject |
+| Template, AI agent, queue and integration sections | inside each subproject |
 | Serverless | inside each platform folder; production values are set through the platform CLI, not a file |
 
 ## Loading behaviour per runtime
@@ -1275,6 +1280,8 @@ Rules of thumb:
 - **Keys are scoped per account.** Sub-accounts have their own keys.
 - **In a background job**, use something that stays the same across the job's attempts: the job
   id, event id or run id. See the [queue examples](../queues-elasticemail-examples/README.md).
+- **In a webhook handler**, use the id of the incoming event: Stripe, for example, delivers one
+  event more than once with the same id. See the [Stripe example](../integrations-elasticemail-examples/stripe/README.md).
 - **In a server that sends on behalf of its own clients**, accept an `Idempotency-Key` header from
   the client and pass it through. Every `POST /send` route in this repository does that, and
   generates a new key when the client sends none.
@@ -2081,6 +2088,30 @@ Check the inbox. If nothing arrives, the response body carries the reason - see
 http://localhost:3000 has a page per feature, each with a form and a result box: attachments, inline
 images, templates, scheduling, contacts, domains, statistics, double opt-in, webhooks and inbound.
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a Next.js 15 App Router project in TypeScript.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys or import the
+client into a Client Component. In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and
+`new EmailsApi(configuration)` lazily, so `next build` does not throw without a .env.
+src/app/api/send/route.ts exports `async function POST(request: Request)` that takes { to, subject, message }
+(400 if one is missing) and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return NextResponse.json({ success, transactionId, messageId }) from data.TransactionID and data.MessageID, or
+{ error } with the API status on failure (err.response.data.Error).
+src/app/api/webhook/route.ts exports GET and POST and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with request.text():
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |
@@ -2232,6 +2263,30 @@ try {
 
 `ee_error_details()` in `src/bootstrap.php` turns that into `['status' => int, 'message' => string]`,
 which is what the web apps return. See [Error handling](../docs/error-handling.md).
+
+## AI assistant prompt
+
+```
+Write a Slim 4 app in PHP 8.2+ (src/slim_app.php, served with php -S) that sends email with Elastic Email.
+Use the Composer packages elasticemail/elasticemail-php (^4.5) and vlucas/phpdotenv (^5.6). Read ELASTICEMAIL_API_KEY
+and EMAIL_FROM from $_ENV / getenv(); never hardcode keys or addresses.
+Build Configuration::getDefaultConfiguration()->setApiKey('X-ElasticEmail-ApiKey', $key) and
+new EmailsApi(new GuzzleHttp\Client(), $config) (namespaces ElasticEmail\Api, ElasticEmail\Model).
+$app->get('/health') returns {"status":"ok"}; $app->post('/send') takes { to, subject, message } (400 if one is
+missing) and calls $emailsApi->emailsTransactionalPost(new EmailTransactionalMessageData([
+'recipients' => new TransactionalRecipient(['to' => [$to]]), 'content' => new EmailContent(['from' => ...,
+'subject' => ..., 'body' => [new BodyPart(['content_type' => 'HTML', ...]), new BodyPart(['content_type' => 'PlainText', ...])]])]), $key).
+Model constructors take snake_case keys.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument (bin2hex(random_bytes(16)) if absent).
+Return {"success": true, "transactionId": $result->getTransactionId(), "messageId": $result->getMessageId()}, or
+on ElasticEmail\ApiException {"error": ...} with status $e->getCode() (Error decoded from getResponseBody()).
+$app->map(['GET', 'POST'], '/webhook') verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is
+set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each hash_hmac('sha256', ..., $secret) of
+"{X-ElasticEmail-Timestamp}\n{METHOD}\n{REQUEST_URI}\n{(string) $request->getBody()}"; reject timestamps more than
+300 s off, compare with hash_equals, answer 401 on failure. Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with hash_equals.
+```
 
 ## Next steps
 
@@ -2392,6 +2447,29 @@ php artisan email:send-test you@yourdomain.com --name="Ann"
 | `POST /api/inbound?token=` | Inbound mail, forwarded to `CONTACT_EMAIL` |
 | `/api/contacts`, `/api/domains`, `/api/double-optin/*` | Full CRUD, see the README |
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a Laravel 13 app (PHP 8.3+).
+Use the Composer package elasticemail/elasticemail-php (^4.5). config/elasticemail.php reads ELASTICEMAIL_API_KEY
+and EMAIL_FROM with env(); the rest of the app uses config('elasticemail.*'); never hardcode keys.
+App\Services\ElasticEmail (a singleton) builds Configuration::getDefaultConfiguration()->setApiKey('X-ElasticEmail-ApiKey', $key)
+and new EmailsApi(new GuzzleHttp\Client(), $config) (namespace ElasticEmail\Api, ElasticEmail\Model).
+routes/api.php: Route::get('/health') returns ['status' => 'ok']; Route::post('/send') validates
+{ to, subject, message } and calls $emailsApi->emailsTransactionalPost(new EmailTransactionalMessageData([
+'recipients' => new TransactionalRecipient(['to' => [$to]]), 'content' => new EmailContent(['from' => ...,
+'subject' => ..., 'body' => [new BodyPart(['content_type' => 'HTML', ...]), new BodyPart(['content_type' => 'PlainText', ...])]])]), $key).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument (bin2hex(random_bytes(16)) if absent).
+Return response()->json(['success' => true, 'transactionId' => $result->getTransactionId(), 'messageId' =>
+$result->getMessageId()]), or on ApiException ['error' => ...] with the API status (Error from getResponseBody()).
+Route::match(['GET', 'POST'], '/webhook') verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is
+set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each hash_hmac('sha256', ..., $secret) of
+"{X-ElasticEmail-Timestamp}\n{METHOD}\n{$request->getRequestUri()}\n{$request->getContent()}"; reject timestamps
+more than 300 s off, compare with hash_equals, answer 401 on failure. Without the secret it checks ?token=
+against ELASTICEMAIL_WEBHOOK_TOKEN with hash_equals.
+```
+
 ## Next steps
 
 | Do this | Read |
@@ -2539,6 +2617,30 @@ except ElasticEmail.ApiException as e:
 
 See [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write a Flask 3 app in Python (examples/flask_app.py) that sends email with Elastic Email.
+Use the PyPI package ElasticEmail==4.5.0 (import ElasticEmail) and python-dotenv (load_dotenv()). Read
+ELASTICEMAIL_API_KEY and EMAIL_FROM from os.environ; never hardcode keys.
+configuration = ElasticEmail.Configuration(); configuration.api_key["apikey"] = key; then
+ElasticEmail.EmailsApi(ElasticEmail.ApiClient(configuration)).
+@app.route("/health") returns {"status": "ok"}; @app.route("/send", methods=["POST"]) takes { to, subject, message }
+(400 if one is missing) and calls emails_api.emails_transactional_post(ElasticEmail.EmailTransactionalMessageData(
+Recipients=ElasticEmail.TransactionalRecipient(To=[to]), Content=ElasticEmail.EmailContent(From=..., Subject=...,
+Body=[ElasticEmail.BodyPart(ContentType="HTML", ...), ElasticEmail.BodyPart(ContentType="PlainText", ...)])),
+idempotency_key=key). Constructors take PascalCase keywords; responses are snake_case.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as idempotency_key= (str(uuid.uuid4()) if absent).
+Return {"success": True, "transactionId": result.transaction_id, "messageId": result.message_id}, or on
+ElasticEmail.ApiException {"error": ...} with status e.status (the "Error" field of e.body).
+@app.route("/webhook", methods=["GET", "POST"]) verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET
+is set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each hmac.new(secret.encode(), ..., hashlib.sha256)
+.hexdigest() of f"{X-ElasticEmail-Timestamp}\n{request.method}\n{RAW_URI or REQUEST_URI}\n" + request.get_data();
+reject timestamps more than 300 s off, compare with hmac.compare_digest, answer 401 on failure. Without the
+secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN with hmac.compare_digest.
+```
+
 ## Next steps
 
 ```bash
@@ -2684,6 +2786,30 @@ rescue ElasticEmail::ApiError => e
 ```
 
 See [Error handling](../docs/error-handling.md).
+
+## AI assistant prompt
+
+```
+Write a Sinatra 4 app in Ruby 3.1+ (sinatra_app/app.rb) that sends email with Elastic Email.
+Use the gems ElasticEmail (~> 4.5, require "ElasticEmail") and dotenv (~> 3.0, require "dotenv/load"). Read
+ELASTICEMAIL_API_KEY and EMAIL_FROM from ENV; never hardcode keys.
+ElasticEmail.configure { |config| config.api_key["X-ElasticEmail-ApiKey"] = key }; then ElasticEmail::EmailsApi.new.
+get "/health" returns { status: "ok" }; post "/send" takes JSON { to, subject, message } (400 if one is missing)
+and calls emails_api.emails_transactional_post(ElasticEmail::EmailTransactionalMessageData.new(
+recipients: ElasticEmail::TransactionalRecipient.new(to: [to]), content: ElasticEmail::EmailContent.new(from: ...,
+subject: ..., body: [ElasticEmail::BodyPart.new(content_type: "HTML", ...),
+ElasticEmail::BodyPart.new(content_type: "PlainText", ...)])), idempotency_key: key).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (request.env["HTTP_IDEMPOTENCY_KEY"]) as idempotency_key:
+(SecureRandom.uuid if absent).
+Return json(success: true, transactionId: result.transaction_id, messageId: result.message_id), or on
+ElasticEmail::ApiError json(error: ...) with status e.code (the "Error" field of e.response_body).
+get and post "/webhook" verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each OpenSSL::HMAC.hexdigest("SHA256", secret, ...)
+of "#{X-ElasticEmail-Timestamp}\n#{request_method}\n#{request.env["REQUEST_URI"]}\n#{raw body}" (request.body.read
+before parsing); reject timestamps more than 300 s off, compare with OpenSSL.secure_compare, answer 401 on failure.
+Without the secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN with Rack::Utils.secure_compare.
+```
 
 ## Next steps
 
@@ -2860,6 +2986,30 @@ if err != nil {
 `resp` is nil on a transport failure, which is why `ee.StatusCode()` guards for it. See
 [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write a Go 1.23 HTTP server with chi (github.com/go-chi/chi/v5) that sends email with Elastic Email.
+Use the module github.com/elasticemail/elasticemail-go/v4 v4.5.0 (imported as ElasticEmail) and
+github.com/joho/godotenv. Read ELASTICEMAIL_API_KEY and EMAIL_FROM with os.Getenv; never hardcode keys.
+Put the key in the context: context.WithValue(ctx, ElasticEmail.ContextAPIKeys,
+map[string]ElasticEmail.APIKey{"apikey": {Key: key}}), and build ElasticEmail.NewAPIClient(ElasticEmail.NewConfiguration()).
+r.Get("/health") returns {"status":"ok"}; r.Post("/send") decodes { to, subject, message } (400 if one is missing),
+builds ElasticEmail.NewBodyPart(ElasticEmail.BODYCONTENTTYPE_HTML) and NewBodyPart(BODYCONTENTTYPE_PLAIN_TEXT) with
+SetContent, NewEmailContent(from) with SetSubject/SetBody, NewTransactionalRecipient([]string{to}) and
+NewEmailTransactionalMessageData, then calls client.EmailsAPI.EmailsTransactionalPost(ctx).
+EmailTransactionalMessageData(*data).IdempotencyKey(key).Execute().
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as key (a new random 32-hex-character key from crypto/rand if absent).
+Return {"success": true, "transactionId": GetTransactionID(), "messageId": GetMessageID()}, or {"error": ...} with
+the API status on failure (parse {"Error": ...} from the error body; resp is nil on a transport failure, use 500).
+r.Get and r.Post("/webhook") verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HMAC-SHA256 (crypto/hmac, key
+= the secret) of timestamp + "\n" + r.Method + "\n" + r.RequestURI + "\n" + raw body (io.ReadAll before parsing);
+reject timestamps more than 300 s off, compare with hmac.Equal, answer 401 on failure. Without the secret it checks
+?token= against ELASTICEMAIL_WEBHOOK_TOKEN with subtle.ConstantTimeCompare.
+```
+
 ## Next steps
 
 ```bash
@@ -3013,6 +3163,30 @@ curl -X POST http://localhost:3000/send \
 
 ```json
 { "success": true, "transactionId": "...", "messageId": "..." }
+```
+
+## AI assistant prompt
+
+```
+Write a Javalin 6 server in Java 17 (Maven) that sends email with Elastic Email.
+Use the Maven dependency com.elasticemail:elasticemail:4.5.0 and io.github.cdimascio:dotenv-java:3.1.0. Read
+ELASTICEMAIL_API_KEY and EMAIL_FROM with dotenv.get, which also sees real environment variables; never hardcode keys.
+ApiClient client = Configuration.getDefaultApiClient(); ((ApiKeyAuth) client.getAuthentication("apikey")).setApiKey(key);
+then new EmailsApi(client) (packages com.elasticemail.api, com.elasticemail.client, com.elasticemail.model).
+app.get("/health") returns {"status":"ok"}; app.post("/send") takes { to, subject, message } (400 if one is
+missing) and calls emailsApi.emailsTransactionalPost(new EmailTransactionalMessageData()
+.recipients(new TransactionalRecipient().to(List.of(to))).content(new EmailContent().from(from).subject(subject)
+.body(List.of(new BodyPart().contentType(BodyContentType.HTML).content(html),
+new BodyPart().contentType(BodyContentType.PLAIN_TEXT).content(text)))), idempotencyKey).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument (UUID.randomUUID().toString() if absent).
+Return ctx.json(Map.of("success", true, "transactionId", result.getTransactionID(), "messageId",
+result.getMessageID())), or on ApiException {"error": ...} with status e.getCode() (the Error field of e.getResponseBody()).
+app.get and app.post("/webhook") verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HmacSHA256 (javax.crypto.Mac,
+key = the secret) of timestamp + "\n" + METHOD + "\n" + getRequestURI() (+ "?" + getQueryString() if any) + "\n" +
+ctx.bodyAsBytes(); reject timestamps more than 300 s off, compare with MessageDigest.isEqual, answer 401 on failure.
+Without the secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN with MessageDigest.isEqual.
 ```
 
 ## Next steps
@@ -3174,6 +3348,31 @@ curl -X POST http://localhost:3000/send \
 of it and falls back to the raw body when it is not JSON. See
 [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write an ASP.NET Core 8 minimal API (MinimalApiApp/Program.cs, top-level statements) that sends email with Elastic Email.
+Use the NuGet packages ElasticEmail (Version="4.5.0") and DotNetEnv (3.1.1), and call DotNetEnv.Env.TraversePath().Load().
+Read ELASTICEMAIL_API_KEY and EMAIL_FROM with Environment.GetEnvironmentVariable; never hardcode keys.
+Create `var config = new Configuration(); config.AddApiKey("X-ElasticEmail-ApiKey", apiKey);` and
+`new EmailsApi(config)` (namespaces ElasticEmail.Api, ElasticEmail.Client, ElasticEmail.Model).
+app.MapGet("/health") returns { status = "ok" }; app.MapPost("/send") takes { to, subject, message }
+(Results.BadRequest if one is missing) and awaits emailsApi.EmailsTransactionalPostAsync with
+new EmailTransactionalMessageData(recipients: new TransactionalRecipient(to: new List<string> { to }), content:
+new EmailContent(from: from, subject: subject, body: new List<BodyPart> { new BodyPart(BodyContentType.HTML, html),
+new BodyPart(BodyContentType.PlainText, text) })).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the idempotencyKey: argument (Guid.NewGuid().ToString() if absent);
+a null result means no response came back, so answer 502 and let the client retry with the same key.
+Return Results.Json(new { success = true, transactionId = result.TransactionID, messageId = result.MessageID }),
+or on ApiException { error } (the Error field parsed from e.ErrorContent) with status e.ErrorCode.
+app.MapMethods("/webhook", new[] { "GET", "POST" }) verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET
+is set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HMACSHA256 (key =
+the secret) of "{X-ElasticEmail-Timestamp}\n{METHOD}\n{IHttpRequestFeature.RawTarget}\n{raw body bytes}"; reject
+timestamps more than 300 s off, compare with CryptographicOperations.FixedTimeEquals, answer 401 on failure. Without
+the secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN in constant time and answers 401 on mismatch.
+```
+
 ## Next steps
 
 ```bash
@@ -3321,6 +3520,30 @@ curl -X POST http://localhost:3000/send \
 
 ```json
 { "success": true, "transactionId": "...", "messageId": "..." }
+```
+
+## AI assistant prompt
+
+```
+Write a Ktor 3 server in Kotlin (Maven, embeddedServer(Netty)) that sends email with Elastic Email.
+Use the Java SDK, Maven dependency com.elasticemail:elasticemail:4.5.0, plus io.github.cdimascio:dotenv-java:3.1.0.
+Read ELASTICEMAIL_API_KEY and EMAIL_FROM with dotenv.get, which also sees real environment variables;
+never hardcode keys. val client = Configuration.getDefaultApiClient(); (client.getAuthentication("apikey") as ApiKeyAuth)
+.apiKey = key; then EmailsApi(client) (packages com.elasticemail.api, com.elasticemail.client, com.elasticemail.model).
+get("/health") returns {"status":"ok"}; post("/send") takes { to, subject, message } (400 if one is missing) and
+calls emailsApi.emailsTransactionalPost(EmailTransactionalMessageData()
+.recipients(TransactionalRecipient().to(listOf(to))).content(EmailContent().from(from).subject(subject)
+.body(listOf(BodyPart().contentType(BodyContentType.HTML).content(html),
+BodyPart().contentType(BodyContentType.PLAIN_TEXT).content(text)))), idempotencyKey).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument (UUID.randomUUID().toString() if absent).
+Respond with mapOf("success" to true, "transactionId" to result.transactionID, "messageId" to result.messageID),
+or on ApiException {"error": ...} with status e.code (the Error field parsed from e.responseBody).
+route("/webhook") for GET and POST verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HmacSHA256 (javax.crypto.Mac,
+key = the secret) of timestamp + "\n" + METHOD + "\n" + call.request.uri + "\n" + call.receive<ByteArray>();
+reject timestamps more than 300 s off, compare with MessageDigest.isEqual, answer 401 on failure. Without the
+secret it checks ?token= against ELASTICEMAIL_WEBHOOK_TOKEN with MessageDigest.isEqual.
 ```
 
 ## Next steps
@@ -3498,6 +3721,30 @@ Only the `Error::ResponseError` variant carries a status and a body; everything 
 failure. `is_not_found()` and `already_exists()` cover the two cases worth branching on. See
 [Error handling](../docs/error-handling.md).
 
+## AI assistant prompt
+
+```
+Write an Axum 0.8 server in Rust (tokio) that sends email with Elastic Email.
+Use the crate ElasticEmail = "4.5" plus dotenvy, uuid (v4), hmac, sha2, hex and subtle. Read ELASTICEMAIL_API_KEY
+and EMAIL_FROM with std::env::var; never hardcode keys.
+let config = Configuration { api_key: Some(ApiKey { prefix: None, key }), ..Default::default() }
+(ElasticEmail::apis::configuration); API calls are free functions in ElasticEmail::apis::emails_api.
+.route("/health", get(health)) returns {"status":"ok"}; .route("/send", post(send)) takes { to, subject, message }
+(400 if one is missing) and builds EmailContent { subject, body: Some(vec![BodyPart { content, ..BodyPart::new(
+BodyContentType::Html) }, BodyPart { content, ..BodyPart::new(BodyContentType::PlainText) }]), ..EmailContent::new(from) }
+and EmailTransactionalMessageData::new(TransactionalRecipient::new(vec![to]), content).
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header to emails_api::emails_transactional_post_with_idempotency_key(&config,
+data, Some(&key)) (uuid::Uuid::new_v4().to_string() if absent).
+Return Json({ "success": true, "transactionId": result.transaction_id, "messageId": result.message_id }), or
+{ "error": ... } with the status of Error::ResponseError (the "Error" field of its content; 500 otherwise).
+.route("/webhook", get(webhook).post(webhook)) verifies the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET
+is set: X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the lowercase hex HMAC-SHA256 (key =
+the secret) of "{X-ElasticEmail-Timestamp}\n{METHOD}\n{OriginalUri path_and_query}\n{raw Bytes body}"; reject
+timestamps more than 300 s off, compare with subtle's ct_eq, answer 401 on failure. Without the secret it checks
+?token= against ELASTICEMAIL_WEBHOOK_TOKEN with ct_eq.
+```
+
 ## Next steps
 
 ```bash
@@ -3654,6 +3901,31 @@ curl -X POST http://localhost:3000/send \
 
 ```json
 { "success": true, "transactionId": "...", "messageId": "..." }
+```
+
+## AI assistant prompt
+
+```
+Write a Phoenix 1.7 JSON app in Elixir that sends email with Elastic Email. There is no SDK: call the REST API
+https://api.elasticemail.com/v4 with Req ({:req, "~> 0.5"}) and Jason ({:jason, "~> 1.4"}).
+Read ELASTICEMAIL_API_KEY and EMAIL_FROM from the environment (config/runtime.exs); never hardcode keys.
+An ElasticEmail module builds Req.new(base_url: ..., headers: [{"X-ElasticEmail-ApiKey", key}]) and
+send_transactional(data, idempotency_key) posts to /emails/transactional with the "idempotency-key" header,
+returning {:ok, body} for 2xx, {:error, status, body} otherwise and {:error, 0, reason} on a transport failure.
+Router: get "/health" returns %{status: "ok"}; post "/send" (EmailController.send_email) takes
+%{"to", "subject", "message"} (400 if one is missing) and sends %{"Recipients" => %{"To" => [to]}, "Content" =>
+%{"From" => from, "Subject" => subject, "Body" => [%{"ContentType" => "HTML", ...}, %{"ContentType" => "PlainText", ...}]}}.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming idempotency-key header (get_req_header) as the second argument of send_transactional
+(a new random key from :crypto.strong_rand_bytes if absent).
+Return %{success: true, transactionId: body["TransactionID"], messageId: body["MessageID"]}, or %{error: message}
+with the API status on failure (message from %{"Error" => message}).
+get and post "/webhook" verify the Elastic Email signature when ELASTICEMAIL_WEBHOOK_SECRET is set (Plug.Parsers
+with a body_reader that keeps the raw body in conn.assigns.raw_body): X-ElasticEmail-Signature holds comma-separated
+v1=<hex> entries, each the lowercase hex :crypto.mac(:hmac, :sha256, secret, ...) of
+"#{X-ElasticEmail-Timestamp}\n#{conn.method}\n#{conn.request_path, plus "?" <> conn.query_string if any}\n#{raw body}";
+reject timestamps more than 300 s off, compare with Plug.Crypto.secure_compare, answer 401 on failure. Without the secret it checks
+?token= against ELASTICEMAIL_WEBHOOK_TOKEN with Plug.Crypto.secure_compare.
 ```
 
 ## Next steps
@@ -3823,6 +4095,31 @@ const send = async (res, { to, subject, message }) => {
 };
 ```
 
+## AI assistant prompt
+
+```
+Write a plain Node.js HTTP server in TypeScript (src/index.ts, node:http createServer, no framework, run with tsx)
+that sends email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and
+load .env with `import "dotenv/config"`. Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender
+from process.env.EMAIL_FROM; never hardcode keys.
+Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope. Read the raw
+request body first, then parse it as JSON or form data, and route on `${method} ${url.pathname}`.
+Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } (400 if one is missing)
+and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (req.headers["idempotency-key"]) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status on failure (err.response.data.Error).
+GET and POST /webhook verify the Elastic Email signature when process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${req.url}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 There are 18 standalone examples in `examples/`. Run any of them the same way:
@@ -3974,6 +4271,31 @@ export class EmailController {
 If the API rejects the call, the global `ApiExceptionFilter` answers `{ "error": "<API message>" }`
 with the API's status code, so the controller needs no try/catch. The explicit
 `@Inject(ElasticEmailService)` is there because `tsx` does not emit decorator metadata.
+
+## AI assistant prompt
+
+```
+Write a NestJS 11 app in TypeScript (Express platform) that sends email with Elastic Email, using the npm package
+@elasticemail/elasticemail-client-ts-axios (^4.5.0) and dotenv. Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+An @Injectable ElasticEmailService builds `new Configuration({ apiKey })` and `new EmailsApi(configuration)`;
+inject it with @Inject(ElasticEmailService). main.ts calls NestFactory.create(AppModule, { rawBody: true }).
+EmailController: @Get("health") returns { status: "ok" }; @Post("send") with @HttpCode(200) takes
+{ to, subject, message } (BadRequestException if one is missing) and calls
+this.ee.emails.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (@Headers("idempotency-key")) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId }; a global ApiExceptionFilter answers { error } with the API status
+(exception.response.data.Error). @Get("webhook") and @Post("webhook") use a WebhookGuard that verifies the
+Elastic Email signature over req.rawBody when process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${req.originalUrl}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
 
 ## Next steps
 
@@ -4127,6 +4449,31 @@ app.post("/send", async (req, reply) => {
     return reply.status(status).send({ error });
   }
 });
+```
+
+## AI assistant prompt
+
+```
+Write a Fastify 5 server in TypeScript (src/index.ts, run with tsx) that sends email with Elastic Email, using the
+npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0), @fastify/formbody and `import "dotenv/config"`.
+Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope, and register
+app.addContentTypeParser("application/json", { parseAs: "string" }, ...) that keeps the raw text on req.rawBody.
+Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } (400 if one is missing)
+and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (req.headers["idempotency-key"]) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status on failure (err.response.data.Error).
+app.route({ method: ["GET", "POST"], url: "/webhook" }) verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${req.url}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
 ```
 
 ## Next steps
@@ -4283,6 +4630,30 @@ app.post("/send", async (req, res) => {
 });
 ```
 
+## AI assistant prompt
+
+```
+Write an Express 5 server in TypeScript (src/index.ts, run with tsx) that sends email with Elastic Email.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and load .env with `import "dotenv/config"`.
+Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
+Use express.json({ verify }) to keep the raw body bytes on req.rawBody, plus express.urlencoded for form posts.
+Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } (400 if one is missing)
+and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (req.get("Idempotency-Key")) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status on failure (err.response.data.Error).
+app.all("/webhook") verifies the Elastic Email signature when process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${req.originalUrl}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 There are 18 standalone examples in `examples/`. Run any of them the same way:
@@ -4432,6 +4803,31 @@ On Workers, environment variables are not globals either - they arrive as `c.env
 client inside the handler. The
 [serverless examples](../serverless-elasticemail-examples/) cover this per platform.
 
+## AI assistant prompt
+
+```
+Write a Hono 4 app in TypeScript (src/index.ts) served on Node.js with serve() from @hono/node-server that sends
+email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and load .env
+with `import "dotenv/config"`. Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from
+process.env.EMAIL_FROM; never hardcode keys.
+Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
+Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } (400 if one is missing)
+and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (c.req.header("Idempotency-Key")) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return c.json({ success, transactionId, messageId }) from data.TransactionID and data.MessageID, or { error }
+with the API status on failure (err.response.data.Error).
+app.on(["GET", "POST"], "/webhook") verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with c.req.text():
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${pathname + search of new URL(c.req.url)}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |
@@ -4548,6 +4944,29 @@ curl -X POST http://localhost:3000/send \
 
 ```json
 { "success": true, "transactionId": "...", "messageId": "..." }
+```
+
+## AI assistant prompt
+
+```
+Write a Bun HTTP server in TypeScript (src/index.ts) that sends email with Elastic Email: Bun.serve() with one
+fetch handler that routes on new URL(req.url).pathname. Bun loads .env on its own, so no dotenv.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
+Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } (400 if one is missing)
+and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status on failure (err.response.data.Error).
+GET and POST /webhook verify the Elastic Email signature when process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
 ```
 
 ## Next steps
@@ -4697,6 +5116,30 @@ http://localhost:5173 has a page per feature. The pages submit to the same resou
 
 Production build: `npm run build && npm start` (port 3000 by default).
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a Remix 2 (Vite) app in TypeScript with resource routes.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+In app/lib/elasticemail.server.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
+so the client never reaches the browser bundle.
+app/routes/api.send.ts exports `action({ request }: ActionFunctionArgs)` that takes { to, subject, message } (400
+if one is missing) and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return json({ success, transactionId, messageId }) (from @remix-run/node) from data.TransactionID and
+data.MessageID, or json({ error }, { status }) with the API status on failure (err.response.data.Error).
+app/routes/api.webhook.ts exports loader (GET) and action (POST) and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with request.text():
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |
@@ -4819,6 +5262,30 @@ curl -X POST http://localhost:3000/api/send \
 ## 7. Open the example app
 
 http://localhost:3000 has a page per feature, each calling one of the server routes with `$fetch`.
+
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a Nuxt 3 project in TypeScript with Nitro server routes.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+In server/utils/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
+server/api/send.post.ts exports defineEventHandler (from h3) that takes { to, subject, message } (400 if one is
+missing) and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header (getHeader(event, "idempotency-key")) as the second argument of
+emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status (setResponseStatus) on failure (err.response.data.Error).
+server/api/webhook.ts (no method suffix) accepts GET and POST and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with readRawBody(event, false) and req = event.node.req:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${req.originalUrl || req.url}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
 
 ## Next steps
 
@@ -4960,6 +5427,30 @@ Elastic Email posts inbound email (and unsigned webhooks) form-encoded and witho
 check would answer 403 before the handler runs, so `kit.csrf.checkOrigin` is set to `false` in
 `svelte.config.js`. Turn it back on if you add form actions that need it, and exempt the webhook
 routes instead.
+
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a SvelteKit 2 project in TypeScript with +server.ts endpoints.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). In src/lib/server/elasticemail.ts read
+ELASTICEMAIL_API_KEY and EMAIL_FROM from `env` ($env/dynamic/private) and create `new Configuration({ apiKey })`
+and `new EmailsApi(configuration)` lazily; never hardcode keys. Set kit.csrf.checkOrigin to false in
+svelte.config.js, because Elastic Email posts form-encoded requests without an Origin header.
+src/routes/api/send/+server.ts exports `POST: RequestHandler` that takes { to, subject, message } (400 if one is
+missing) and calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return json({ success, transactionId, messageId }) (from @sveltejs/kit) from data.TransactionID and
+data.MessageID, or json({ error }, { status }) with the API status on failure (err.response.data.Error).
+src/routes/api/webhook/+server.ts exports GET and POST and verifies the Elastic Email signature when
+ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with request.text():
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
 
 ## Next steps
 
@@ -5117,6 +5608,31 @@ node --env-file=.env dist/server/entry.mjs
 The standalone Node server reads `process.env` only, so export the variables yourself or pass
 `--env-file` as above.
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to an Astro 5 project in TypeScript with server output and the Node adapter
+(astro.config.mjs: output: "server", adapter: node({ mode: "standalone" }), security: { checkOrigin: false }).
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
+so importing the module during `astro build` does not throw.
+src/pages/api/send.ts exports a POST APIRoute that takes { to, subject, message } (400 if one is missing) and
+calls emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return { success, transactionId, messageId } from data.TransactionID and data.MessageID, or { error } with the
+API status on failure (err.response.data.Error).
+src/pages/api/webhook.ts exports GET and POST and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set:
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |
@@ -5255,6 +5771,31 @@ http://localhost:8910 has a page per feature, each posting to one of the functio
 When you register a webhook or inbound route, the URL is `PUBLIC_URL/.redwood/functions/webhook`
 (signed webhooks) or `PUBLIC_URL/.redwood/functions/inbound?token=...` - note the `.redwood/functions` prefix.
 
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a RedwoodJS 8 app as TypeScript serverless functions on the api side, with the npm
+package @elasticemail/elasticemail-client-ts-axios (^4.5.0) in api/package.json. api/src/lib/elasticemail.ts reads
+process.env.ELASTICEMAIL_API_KEY and process.env.EMAIL_FROM (never hardcode keys) and creates
+`new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
+api/src/functions/send.ts exports `handler(event: APIGatewayEvent, context)` (served at /.redwood/functions/send,
+405 for anything but POST) that parses { to, subject, message } from event.body (400 if one is missing) and calls
+emailsApi.emailsTransactionalPost with Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return { statusCode, headers, body } with body JSON { success, transactionId, messageId } from data.TransactionID
+and data.MessageID, or { error } with the API status on failure (err.response.data.Error).
+api/src/functions/webhook.ts accepts GET and POST and verifies the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set. The public path is "/.redwood/functions" + event.path, the query
+is re-encoded from queryStringParameters, and event.body is base64-decoded when isBase64Encoded.
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${public path + query}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
+
 ## Next steps
 
 | Do this | Read |
@@ -5389,6 +5930,30 @@ http://localhost:3000 has a page per feature, each calling one of the server rou
 
 `src/routeTree.gen.ts` is generated by the router plugin on the first `dev` or `build` and is not
 committed - if your editor complains about it before the first run, that is why.
+
+## AI assistant prompt
+
+```
+Add Elastic Email sending to a TanStack Start app (@tanstack/react-start ^1.132.0) in TypeScript with server routes.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
+In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
+src/routes/api/send.ts exports `Route = createFileRoute("/api/send")({ server: { handlers: { POST } } })` that
+takes { to, subject, message } (400 if one is missing) and calls emailsApi.emailsTransactionalPost with
+Recipients.To = [to] and
+Content = { From, Subject, Body: [{ ContentType: "HTML", Content }, { ContentType: "PlainText", Content }] }.
+The From address must be a sender verified in Elastic Email.
+Forward an incoming Idempotency-Key header as the second argument of emailsTransactionalPost (a new randomUUID() if absent).
+Return a JSON Response { success, transactionId, messageId } from data.TransactionID and data.MessageID, or
+{ error } with the API status on failure (err.response.data.Error).
+src/routes/api/webhook.ts has GET and POST server handlers that verify the Elastic Email signature when
+process.env.ELASTICEMAIL_WEBHOOK_SECRET is set, reading the raw body with request.text():
+X-ElasticEmail-Signature holds comma-separated v1=<hex> entries, each the hex HMAC-SHA256 (node:crypto, key = the
+secret) of `${X-ElasticEmail-Timestamp}\n${METHOD}\n${url.pathname + url.search}\n${raw body}`, with the raw body read before
+parsing; reject timestamps more than 300 s off, compare with crypto.timingSafeEqual, answer 401 on failure, then
+read the event from the JSON body (POST) or the query (GET). Without the secret it checks ?token= against
+ELASTICEMAIL_WEBHOOK_TOKEN with a constant-time compare and answers 401 on mismatch. Log the status field.
+```
 
 ## Next steps
 
@@ -6204,3 +6769,113 @@ Stop Redis with `docker compose down`.
 - [Inngest](inngest/README.md) and [Trigger.dev](trigger-dev/README.md) - the same pattern without running Redis
 - [Which failures to retry](README.md#which-failures-to-retry)
 - [Sending email](../docs/sending-email.md) - when one bulk call beats one job per recipient
+
+---
+
+<!-- source: https://github.com/ElasticEmail/elasticemail-examples/blob/main/integrations-elasticemail-examples/QUICKSTART.md -->
+
+# Send your first email from Better Auth
+
+Five minutes from a clean clone to a Better Auth verification email in your inbox. You will run the
+[Better Auth project](better-auth/): a Node.js server where Better Auth handles sign-up and sign-in,
+and its email callbacks send through the Elastic Email TypeScript SDK. For Stripe receipts, follow
+the [Stripe README](stripe/README.md) once this works.
+
+## Prerequisites
+
+- Node.js 20+
+- An [Elastic Email account](https://app.elasticemail.com)
+- A verified sending domain
+- A mailbox you can read
+
+## 1. Get an API key
+
+Create one at [app.elasticemail.com](https://app.elasticemail.com/marketing/settings/new/manage-api)
+and copy it. You will not be able to read it again.
+
+Give the key only the access levels it needs: `SendHttp` is enough to send email, while the
+contacts, templates and webhook examples need more. The levels per task are in
+[Set the access levels](https://docs.elasticemail.com/docs/create-api-key#set-the-access-levels); creating and
+managing keys is covered in [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
+
+## 2. Verify your sending domain
+
+Add your domain in the dashboard and publish the SPF and DKIM records it shows you. `EMAIL_FROM`
+must be on a verified domain.
+
+Step by step, with the exact DNS records to publish: [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
+
+## 3. Install and configure
+
+```bash
+cd integrations-elasticemail-examples/better-auth
+npm install
+cp .env.example .env
+```
+
+Edit `.env`:
+
+```
+ELASTICEMAIL_API_KEY=your_api_key
+EMAIL_FROM=Acme <hello@yourdomain.com>
+BETTER_AUTH_SECRET=output_of_openssl_rand_base64_32
+BETTER_AUTH_URL=http://localhost:3000
+```
+
+## 4. The callback
+
+Better Auth creates the verification token and link; your callback only sends it. This is the core
+of [`src/auth.ts`](better-auth/src/auth.ts):
+
+```typescript
+emailVerification: {
+  sendOnSignUp: true,
+  sendVerificationEmail: async ({ user, url, token }) => {
+    void sendInBackground(
+      "verify-email",
+      linkEmail(user.email, "Verify your email address", "Thanks for signing up. ...", "Verify email", url, "..."),
+      token,
+    );
+  },
+},
+```
+
+`sendInBackground()` calls `emailsTransactionalPost` with an HTML and a plain-text body and an
+`Idempotency-Key` built from the token. It is not awaited, as Better Auth recommends, so the response
+time does not reveal whether an account exists.
+
+## 5. Run it
+
+```bash
+npm run dev
+```
+
+In a second terminal, sign up with an address you can read:
+
+```bash
+curl -X POST http://localhost:3000/api/auth/sign-up/email \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Jo", "email": "you@yourdomain.com", "password": "correct-horse-battery"}'
+```
+
+The server logs:
+
+```
+verify-email: sent to you@yourdomain.com - TransactionID ...
+```
+
+Check your inbox and click **Verify email**. Better Auth marks the address verified and signs you in.
+
+## If it did not arrive
+
+- `send ... failed (400: ...)` in the server log: the message comes straight from Elastic Email. An
+  unverified `EMAIL_FROM` domain or a wrong API key are the usual causes.
+- No log line: Better Auth did not call the callback, for example because the address already has
+  an account. Restart the server (the example keeps users in memory) or use another address.
+- More in [troubleshooting](../docs/troubleshooting.md).
+
+## Next steps
+
+- [Better Auth README](better-auth/README.md) - password reset and magic link emails, and moving the callbacks into your app
+- [Stripe README](stripe/README.md) - receipts from a Stripe webhook, with the event id as the `Idempotency-Key`
+- Everything in this section: [Integration examples](README.md)

@@ -173,12 +173,13 @@ writeFileSync("examples.json", JSON.stringify(manifest, null, 2) + "\n");
 const read = (f) => readFileSync(f, "utf8").trim();
 const section = (f) => `\n\n---\n\n<!-- source: ${REPO}/blob/main/${f} -->\n\n${read(f)}`;
 const guides = ["docs/README.md", ...tracked.filter((f) => /^docs\/.+\.md$/.test(f) && f !== "docs/README.md").sort()];
-// Sections outside the use-case matrix: SMTP (docs), templates, AI agents, background jobs.
+// Sections outside the use-case matrix: SMTP (docs), templates, AI agents, background jobs, integrations.
 const SECTION_QUICKSTARTS = [
   "smtp-elasticemail-examples/QUICKSTART.md",
   "email-templates-elasticemail-examples/QUICKSTART.md",
   "ai-agents-elasticemail-examples/QUICKSTART.md",
   "queues-elasticemail-examples/QUICKSTART.md",
+  "integrations-elasticemail-examples/QUICKSTART.md",
 ];
 const quickstarts = [...new Set([...stacks.map((s) => s.quickstart), ...SECTION_QUICKSTARTS])];
 const full = [
