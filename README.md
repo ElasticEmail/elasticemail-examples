@@ -24,6 +24,8 @@
   <a href="https://app.elasticemail.com/marketing/settings/new/manage-api">Get an API Key</a>
   ·
   <a href="https://docs.elasticemail.com/docs/verify-domain">Verify Your Domain</a>
+  ·
+  <a href="https://github.com/ElasticEmail/elasticemail-inbox-examples">Inbox Examples</a>
 </p>
 
 <p align="center">
@@ -36,10 +38,17 @@
   <a href="#using-with-ai-agents"><img src="https://img.shields.io/badge/AI_agent-ready-4FD1C5" alt="AI agent ready" /></a>
 </p>
 
+<p align="center">
+  <img src="./docs/assets/quickstart.gif" alt="Sending a transactional email and loading delivery statistics with the Elastic Email Python SDK" width="820" />
+</p>
+
 Production-shaped code samples for the Elastic Email [Email API](https://elasticemail.com/email-api)
 and SMTP relay, in 24 languages, frameworks and serverless platforms. Every stack implements the same
 use cases through the official SDKs and REST API v4, so what you learn in one maps directly to the
 others.
+
+Working with [Elastic Email Inbox](https://elasticemail.com/inbox), the shared inbox for teams, instead? Its
+examples are in [elasticemail-inbox-examples](https://github.com/ElasticEmail/elasticemail-inbox-examples).
 
 ```typescript
 import {
@@ -321,6 +330,7 @@ Full detail: [Webhooks](docs/webhooks.md) and [Inbound email](docs/inbound-email
 - [Elastic Email CLI](https://github.com/ElasticEmail/elasticemail-cli)
 - [Elastic Email MCP server](https://docs.elasticemail.com/docs/mcp-server)
 - [Dashboard](https://app.elasticemail.com)
+- [Elastic Email Inbox examples](https://github.com/ElasticEmail/elasticemail-inbox-examples) - the Inbox API (shared inbox for teams: conversations, replies, webhooks) in 12 languages
 
 ## Contributing
 
