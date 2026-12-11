@@ -111,7 +111,7 @@ http://localhost:3000 has a page per feature, each calling one of the server rou
 
 ```
 Add Elastic Email sending to a Nuxt 3 project in TypeScript with Nitro server routes.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In server/utils/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
 server/api/send.post.ts exports defineEventHandler (from h3) that takes { to, subject, message } (400 if one is

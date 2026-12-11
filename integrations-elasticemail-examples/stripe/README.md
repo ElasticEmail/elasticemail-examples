@@ -4,7 +4,7 @@ A Stripe webhook handler that sends a payment receipt through the Elastic Email 
 
 > Part of the [Elastic Email integration examples](../README.md). New here? The [integrations quickstart](../QUICKSTART.md) gets a Better Auth server sending its first email; this project follows the same setup.
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Node.js 20+ · `stripe` 23 · Express 5
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.1` · Node.js 20+ · `stripe` 23 · Express 5
 
 ## Prerequisites
 

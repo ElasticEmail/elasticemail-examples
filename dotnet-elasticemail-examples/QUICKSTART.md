@@ -134,7 +134,7 @@ of it and falls back to the raw body when it is not JSON. See
 
 ```
 Write an ASP.NET Core 8 minimal API (MinimalApiApp/Program.cs, top-level statements) that sends email with Elastic Email.
-Use the NuGet packages ElasticEmail (Version="4.5.0") and DotNetEnv (3.1.1), and call DotNetEnv.Env.TraversePath().Load().
+Use the NuGet packages ElasticEmail (Version="4.5.1") and DotNetEnv (3.1.1), and call DotNetEnv.Env.TraversePath().Load().
 Read ELASTICEMAIL_API_KEY and EMAIL_FROM with Environment.GetEnvironmentVariable; never hardcode keys.
 Create `var config = new Configuration(); config.AddApiKey("X-ElasticEmail-ApiKey", apiKey);` and
 `new EmailsApi(config)` (namespaces ElasticEmail.Api, ElasticEmail.Client, ElasticEmail.Model).

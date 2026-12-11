@@ -132,7 +132,7 @@ app.post("/send", async (req, reply) => {
 
 ```
 Write a Fastify 5 server in TypeScript (src/index.ts, run with tsx) that sends email with Elastic Email, using the
-npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0), @fastify/formbody and `import "dotenv/config"`.
+npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1), @fastify/formbody and `import "dotenv/config"`.
 Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope, and register
 app.addContentTypeParser("application/json", { parseAs: "string" }, ...) that keeps the raw text on req.rawBody.

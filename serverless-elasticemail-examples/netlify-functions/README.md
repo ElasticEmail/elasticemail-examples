@@ -4,7 +4,7 @@ Netlify Functions 2.0 (`.mts`, Web `Request`/`Response`) that send transactional
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Node.js 20+ and Edge Functions · Netlify Functions
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.1` · Node.js 20+ and Edge Functions · Netlify Functions
 
 ## Prerequisites
 

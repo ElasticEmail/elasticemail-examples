@@ -5,7 +5,7 @@ Send transactional and bulk email from a NestJS 11 app on Node.js with the Elast
 > **First time here?** The [NestJS quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Node.js 20+ · NestJS 11
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.1` · Node.js 20+ · NestJS 11
 
 ## Prerequisites
 

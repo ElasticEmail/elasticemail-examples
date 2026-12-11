@@ -126,7 +126,7 @@ images, templates, scheduling, contacts, domains, statistics, double opt-in, web
 
 ```
 Add Elastic Email sending to a Next.js 15 App Router project in TypeScript.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys or import the
 client into a Client Component. In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and
 `new EmailsApi(configuration)` lazily, so `next build` does not throw without a .env.

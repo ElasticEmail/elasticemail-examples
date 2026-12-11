@@ -35,7 +35,7 @@ Kotlin uses the Java SDK, which is on Maven Central. The `pom.xml` already has i
 <dependency>
   <groupId>com.elasticemail</groupId>
   <artifactId>elasticemail</artifactId>
-  <version>4.5.0</version>
+  <version>4.5.1</version>
 </dependency>
 ```
 
@@ -128,7 +128,7 @@ curl -X POST http://localhost:3000/send \
 
 ```
 Write a Ktor 3 server in Kotlin (Maven, embeddedServer(Netty)) that sends email with Elastic Email.
-Use the Java SDK, Maven dependency com.elasticemail:elasticemail:4.5.0, plus io.github.cdimascio:dotenv-java:3.1.0.
+Use the Java SDK, Maven dependency com.elasticemail:elasticemail:4.5.1, plus io.github.cdimascio:dotenv-java:3.1.0.
 Read ELASTICEMAIL_API_KEY and EMAIL_FROM with dotenv.get, which also sees real environment variables;
 never hardcode keys. val client = Configuration.getDefaultApiClient(); (client.getAuthentication("apikey") as ApiKeyAuth)
 .apiKey = key; then EmailsApi(client) (packages com.elasticemail.api, com.elasticemail.client, com.elasticemail.model).

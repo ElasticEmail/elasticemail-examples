@@ -4,7 +4,7 @@ A containerised Hono server on Node.js 20 that sends transactional email through
 
 > Part of the [Elastic Email serverless examples](../README.md). New to the API? Start with the [serverless quickstart](../QUICKSTART.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Node.js 20 (container) · Google Cloud Run
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.1` · Node.js 20 (container) · Google Cloud Run
 
 ## Prerequisites
 

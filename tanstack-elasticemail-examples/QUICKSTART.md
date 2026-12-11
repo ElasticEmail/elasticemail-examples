@@ -123,7 +123,7 @@ committed - if your editor complains about it before the first run, that is why.
 
 ```
 Add Elastic Email sending to a TanStack Start app (@tanstack/react-start ^1.132.0) in TypeScript with server routes.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
 src/routes/api/send.ts exports `Route = createFileRoute("/api/send")({ server: { handlers: { POST } } })` that

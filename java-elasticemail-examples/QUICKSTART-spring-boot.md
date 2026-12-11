@@ -42,7 +42,7 @@ In a Spring Boot project of your own, add the SDK from Maven Central:
 <dependency>
   <groupId>com.elasticemail</groupId>
   <artifactId>elasticemail</artifactId>
-  <version>4.5.0</version>
+  <version>4.5.1</version>
 </dependency>
 ```
 
@@ -200,7 +200,7 @@ URL must be publicly reachable at that point.
 
 ```
 Add Elastic Email sending to a Spring Boot 3.4 application (Java 17+, Maven, spring-boot-starter-web).
-Use the Maven dependency com.elasticemail:elasticemail, version 4.5.0 (the 4.5 line, from Maven Central).
+Use the Maven dependency com.elasticemail:elasticemail, version 4.5.1 (the 4.5 line, from Maven Central).
 Read ELASTICEMAIL_API_KEY and EMAIL_FROM from environment variables through @Value("${ELASTICEMAIL_API_KEY:}") and
 @Value("${EMAIL_FROM}"); never hardcode keys or addresses. EMAIL_FROM must be an address on a domain verified in
 Elastic Email.

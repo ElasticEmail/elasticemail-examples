@@ -5,7 +5,7 @@ Send transactional and bulk email from a Fastify 5 server on Node.js 20+ with th
 > **First time here?** The [Fastify quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Node.js 20+ · Fastify 5
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.1` · Node.js 20+ · Fastify 5
 
 ## Prerequisites
 

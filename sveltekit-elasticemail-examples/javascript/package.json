@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@elasticemail/elasticemail-client-ts-axios": "^4.5.0"
+    "@elasticemail/elasticemail-client-ts-axios": "^4.5.1"
   },
   "devDependencies": {
     "@sveltejs/adapter-auto": "^6.0.0",

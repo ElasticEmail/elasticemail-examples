@@ -107,7 +107,7 @@ curl -X POST http://localhost:3000/send \
 ```
 Write a Bun HTTP server in TypeScript (src/index.ts) that sends email with Elastic Email: Bun.serve() with one
 fetch handler that routes on new URL(req.url).pathname. Bun loads .env on its own, so no dotenv.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
 Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } (400 if one is missing)

@@ -5,7 +5,7 @@ Send transactional and bulk email from RedwoodJS 8 with the Elastic Email [Email
 > **First time here?** The [RedwoodJS quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Node.js 20, Yarn 4 · RedwoodJS 8
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.1` · Node.js 20, Yarn 4 · RedwoodJS 8
 
 ## Prerequisites
 

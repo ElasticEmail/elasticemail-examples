@@ -5,7 +5,7 @@ Send transactional and bulk email from Rust with the Elastic Email [Email API](h
 > **First time here?** The [Rust quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `ElasticEmail 4.5.0 (crates.io)` · Rust 1.75+ · Axum 0.8
+**Versions:** Elastic Email REST API v4 · SDK `ElasticEmail 4.5.1 (crates.io)` · Rust 1.75+ · Axum 0.8
 
 ## Prerequisites
 

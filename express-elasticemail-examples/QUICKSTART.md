@@ -132,7 +132,7 @@ app.post("/send", async (req, res) => {
 
 ```
 Write an Express 5 server in TypeScript (src/index.ts, run with tsx) that sends email with Elastic Email.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and load .env with `import "dotenv/config"`.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1) and load .env with `import "dotenv/config"`.
 Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
 Use express.json({ verify }) to keep the raw body bytes on req.rawBody, plus express.urlencoded for form posts.

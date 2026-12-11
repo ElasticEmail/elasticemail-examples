@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const REPO = "https://github.com/ElasticEmail/elasticemail-examples";
-const SDK_VERSION = "4.5.0";
+const SDK_VERSION = "4.5.1";
 const TS_SDK = "@elasticemail/elasticemail-client-ts-axios";
 
 // Each pattern runs against a normalized path: camelCase split, lowercased,

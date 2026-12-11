@@ -126,7 +126,7 @@ Production build: `npm run build && npm start` (port 3000 by default).
 
 ```
 Add Elastic Email sending to a Remix 2 (Vite) app in TypeScript with resource routes.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In app/lib/elasticemail.server.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
 so the client never reaches the browser bundle.

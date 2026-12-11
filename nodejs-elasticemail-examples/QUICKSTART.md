@@ -144,7 +144,7 @@ const send = async (res, { to, subject, message }) => {
 
 ```
 Write a plain Node.js HTTP server in TypeScript (src/index.ts, node:http createServer, no framework, run with tsx)
-that sends email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and
+that sends email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1) and
 load .env with `import "dotenv/config"`. Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender
 from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope. Read the raw

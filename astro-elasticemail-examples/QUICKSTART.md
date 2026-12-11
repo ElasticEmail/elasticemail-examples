@@ -145,7 +145,7 @@ The standalone Node server reads `process.env` only, so export the variables you
 ```
 Add Elastic Email sending to an Astro 5 project in TypeScript with server output and the Node adapter
 (astro.config.mjs: output: "server", adapter: node({ mode: "standalone" }), security: { checkOrigin: false }).
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
 so importing the module during `astro build` does not throw.

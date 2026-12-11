@@ -127,7 +127,7 @@ client inside the handler. The
 
 ```
 Write a Hono 4 app in TypeScript (src/index.ts) served on Node.js with serve() from @hono/node-server that sends
-email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and load .env
+email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1) and load .env
 with `import "dotenv/config"`. Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from
 process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.

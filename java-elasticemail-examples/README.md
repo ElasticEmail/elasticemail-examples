@@ -5,7 +5,7 @@ Send transactional and bulk email from Java with the Elastic Email [Email API](h
 > **First time here?** The [Java quickstart](QUICKSTART.md) gets you from nothing to a delivered email in five minutes.
 > For the concepts behind these examples, see the [Elastic Email guides](../docs/README.md).
 
-**Versions:** Elastic Email REST API v4 · SDK `com.elasticemail:elasticemail:4.5.0 (Maven Central)` · Java 17+, Maven 3.8+ · Javalin, Spring Boot 3.4
+**Versions:** Elastic Email REST API v4 · SDK `com.elasticemail:elasticemail:4.5.1 (Maven Central)` · Java 17+, Maven 3.8+ · Javalin, Spring Boot 3.4
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ Send transactional and bulk email from Java with the Elastic Email [Email API](h
 ## Installation
 
 The `pom.xml` pulls the Elastic Email Java SDK from Maven Central
-(`com.elasticemail:elasticemail:4.5.0`), so the first build downloads it from there.
+(`com.elasticemail:elasticemail:4.5.1`), so the first build downloads it from there.
 
 ```bash
 # Install dependencies and compile

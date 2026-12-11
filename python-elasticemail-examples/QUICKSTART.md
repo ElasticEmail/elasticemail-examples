@@ -135,7 +135,7 @@ See [Error handling](../docs/error-handling.md).
 
 ```
 Write a Flask 3 app in Python (examples/flask_app.py) that sends email with Elastic Email.
-Use the PyPI package ElasticEmail==4.5.0 (import ElasticEmail) and python-dotenv (load_dotenv()). Read
+Use the PyPI package ElasticEmail==4.5.1 (import ElasticEmail) and python-dotenv (load_dotenv()). Read
 ELASTICEMAIL_API_KEY and EMAIL_FROM from os.environ; never hardcode keys.
 configuration = ElasticEmail.Configuration(); configuration.api_key["apikey"] = key; then
 ElasticEmail.EmailsApi(ElasticEmail.ApiClient(configuration)).

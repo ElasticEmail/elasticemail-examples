@@ -126,7 +126,7 @@ When you register a webhook or inbound route, the URL is `PUBLIC_URL/.redwood/fu
 
 ```
 Add Elastic Email sending to a RedwoodJS 8 app as TypeScript serverless functions on the api side, with the npm
-package @elasticemail/elasticemail-client-ts-axios (^4.5.0) in api/package.json. api/src/lib/elasticemail.ts reads
+package @elasticemail/elasticemail-client-ts-axios (^4.5.1) in api/package.json. api/src/lib/elasticemail.ts reads
 process.env.ELASTICEMAIL_API_KEY and process.env.EMAIL_FROM (never hardcode keys) and creates
 `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
 api/src/functions/send.ts exports `handler(event: APIGatewayEvent, context)` (served at /.redwood/functions/send,

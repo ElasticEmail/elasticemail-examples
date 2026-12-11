@@ -2,7 +2,7 @@
 
 > Every language-neutral guide and every stack quickstart from the Elastic Email examples repository, in one file.
 > Repository: https://github.com/ElasticEmail/elasticemail-examples. Index: https://github.com/ElasticEmail/elasticemail-examples/blob/main/llms.txt. Use-case to file map: https://github.com/ElasticEmail/elasticemail-examples/blob/main/examples.json.
-> Examples target the Elastic Email REST API v4 with the official SDKs at version 4.5.0.
+> Examples target the Elastic Email REST API v4 with the official SDKs at version 4.5.1.
 
 ---
 
@@ -2092,7 +2092,7 @@ images, templates, scheduling, contacts, domains, statistics, double opt-in, web
 
 ```
 Add Elastic Email sending to a Next.js 15 App Router project in TypeScript.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys or import the
 client into a Client Component. In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and
 `new EmailsApi(configuration)` lazily, so `next build` does not throw without a .env.
@@ -2621,7 +2621,7 @@ See [Error handling](../docs/error-handling.md).
 
 ```
 Write a Flask 3 app in Python (examples/flask_app.py) that sends email with Elastic Email.
-Use the PyPI package ElasticEmail==4.5.0 (import ElasticEmail) and python-dotenv (load_dotenv()). Read
+Use the PyPI package ElasticEmail==4.5.1 (import ElasticEmail) and python-dotenv (load_dotenv()). Read
 ELASTICEMAIL_API_KEY and EMAIL_FROM from os.environ; never hardcode keys.
 configuration = ElasticEmail.Configuration(); configuration.api_key["apikey"] = key; then
 ElasticEmail.EmailsApi(ElasticEmail.ApiClient(configuration)).
@@ -2990,7 +2990,7 @@ if err != nil {
 
 ```
 Write a Go 1.23 HTTP server with chi (github.com/go-chi/chi/v5) that sends email with Elastic Email.
-Use the module github.com/elasticemail/elasticemail-go/v4 v4.5.0 (imported as ElasticEmail) and
+Use the module github.com/elasticemail/elasticemail-go/v4 v4.5.1 (imported as ElasticEmail) and
 github.com/joho/godotenv. Read ELASTICEMAIL_API_KEY and EMAIL_FROM with os.Getenv; never hardcode keys.
 Put the key in the context: context.WithValue(ctx, ElasticEmail.ContextAPIKeys,
 map[string]ElasticEmail.APIKey{"apikey": {Key: key}}), and build ElasticEmail.NewAPIClient(ElasticEmail.NewConfiguration()).
@@ -3068,7 +3068,7 @@ The SDK is on Maven Central, and the `pom.xml` already has it:
 <dependency>
   <groupId>com.elasticemail</groupId>
   <artifactId>elasticemail</artifactId>
-  <version>4.5.0</version>
+  <version>4.5.1</version>
 </dependency>
 ```
 
@@ -3169,7 +3169,7 @@ curl -X POST http://localhost:3000/send \
 
 ```
 Write a Javalin 6 server in Java 17 (Maven) that sends email with Elastic Email.
-Use the Maven dependency com.elasticemail:elasticemail:4.5.0 and io.github.cdimascio:dotenv-java:3.1.0. Read
+Use the Maven dependency com.elasticemail:elasticemail:4.5.1 and io.github.cdimascio:dotenv-java:3.1.0. Read
 ELASTICEMAIL_API_KEY and EMAIL_FROM with dotenv.get, which also sees real environment variables; never hardcode keys.
 ApiClient client = Configuration.getDefaultApiClient(); ((ApiKeyAuth) client.getAuthentication("apikey")).setApiKey(key);
 then new EmailsApi(client) (packages com.elasticemail.api, com.elasticemail.client, com.elasticemail.model).
@@ -3352,7 +3352,7 @@ of it and falls back to the raw body when it is not JSON. See
 
 ```
 Write an ASP.NET Core 8 minimal API (MinimalApiApp/Program.cs, top-level statements) that sends email with Elastic Email.
-Use the NuGet packages ElasticEmail (Version="4.5.0") and DotNetEnv (3.1.1), and call DotNetEnv.Env.TraversePath().Load().
+Use the NuGet packages ElasticEmail (Version="4.5.1") and DotNetEnv (3.1.1), and call DotNetEnv.Env.TraversePath().Load().
 Read ELASTICEMAIL_API_KEY and EMAIL_FROM with Environment.GetEnvironmentVariable; never hardcode keys.
 Create `var config = new Configuration(); config.AddApiKey("X-ElasticEmail-ApiKey", apiKey);` and
 `new EmailsApi(config)` (namespaces ElasticEmail.Api, ElasticEmail.Client, ElasticEmail.Model).
@@ -3433,7 +3433,7 @@ Kotlin uses the Java SDK, which is on Maven Central. The `pom.xml` already has i
 <dependency>
   <groupId>com.elasticemail</groupId>
   <artifactId>elasticemail</artifactId>
-  <version>4.5.0</version>
+  <version>4.5.1</version>
 </dependency>
 ```
 
@@ -3526,7 +3526,7 @@ curl -X POST http://localhost:3000/send \
 
 ```
 Write a Ktor 3 server in Kotlin (Maven, embeddedServer(Netty)) that sends email with Elastic Email.
-Use the Java SDK, Maven dependency com.elasticemail:elasticemail:4.5.0, plus io.github.cdimascio:dotenv-java:3.1.0.
+Use the Java SDK, Maven dependency com.elasticemail:elasticemail:4.5.1, plus io.github.cdimascio:dotenv-java:3.1.0.
 Read ELASTICEMAIL_API_KEY and EMAIL_FROM with dotenv.get, which also sees real environment variables;
 never hardcode keys. val client = Configuration.getDefaultApiClient(); (client.getAuthentication("apikey") as ApiKeyAuth)
 .apiKey = key; then EmailsApi(client) (packages com.elasticemail.api, com.elasticemail.client, com.elasticemail.model).
@@ -4099,7 +4099,7 @@ const send = async (res, { to, subject, message }) => {
 
 ```
 Write a plain Node.js HTTP server in TypeScript (src/index.ts, node:http createServer, no framework, run with tsx)
-that sends email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and
+that sends email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1) and
 load .env with `import "dotenv/config"`. Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender
 from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope. Read the raw
@@ -4276,7 +4276,7 @@ with the API's status code, so the controller needs no try/catch. The explicit
 
 ```
 Write a NestJS 11 app in TypeScript (Express platform) that sends email with Elastic Email, using the npm package
-@elasticemail/elasticemail-client-ts-axios (^4.5.0) and dotenv. Read the API key from
+@elasticemail/elasticemail-client-ts-axios (^4.5.1) and dotenv. Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 An @Injectable ElasticEmailService builds `new Configuration({ apiKey })` and `new EmailsApi(configuration)`;
 inject it with @Inject(ElasticEmailService). main.ts calls NestFactory.create(AppModule, { rawBody: true }).
@@ -4455,7 +4455,7 @@ app.post("/send", async (req, reply) => {
 
 ```
 Write a Fastify 5 server in TypeScript (src/index.ts, run with tsx) that sends email with Elastic Email, using the
-npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0), @fastify/formbody and `import "dotenv/config"`.
+npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1), @fastify/formbody and `import "dotenv/config"`.
 Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope, and register
 app.addContentTypeParser("application/json", { parseAs: "string" }, ...) that keeps the raw text on req.rawBody.
@@ -4634,7 +4634,7 @@ app.post("/send", async (req, res) => {
 
 ```
 Write an Express 5 server in TypeScript (src/index.ts, run with tsx) that sends email with Elastic Email.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and load .env with `import "dotenv/config"`.
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1) and load .env with `import "dotenv/config"`.
 Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
 Use express.json({ verify }) to keep the raw body bytes on req.rawBody, plus express.urlencoded for form posts.
@@ -4807,7 +4807,7 @@ client inside the handler. The
 
 ```
 Write a Hono 4 app in TypeScript (src/index.ts) served on Node.js with serve() from @hono/node-server that sends
-email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0) and load .env
+email with Elastic Email. Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1) and load .env
 with `import "dotenv/config"`. Read the API key from process.env.ELASTICEMAIL_API_KEY and the sender from
 process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
@@ -4951,7 +4951,7 @@ curl -X POST http://localhost:3000/send \
 ```
 Write a Bun HTTP server in TypeScript (src/index.ts) that sends email with Elastic Email: Bun.serve() with one
 fetch handler that routes on new URL(req.url).pathname. Bun loads .env on its own, so no dotenv.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 Create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` once at module scope.
 Routes: GET /health returns { status: "ok" }; POST /send takes { to, subject, message } (400 if one is missing)
@@ -5120,7 +5120,7 @@ Production build: `npm run build && npm start` (port 3000 by default).
 
 ```
 Add Elastic Email sending to a Remix 2 (Vite) app in TypeScript with resource routes.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In app/lib/elasticemail.server.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
 so the client never reaches the browser bundle.
@@ -5267,7 +5267,7 @@ http://localhost:3000 has a page per feature, each calling one of the server rou
 
 ```
 Add Elastic Email sending to a Nuxt 3 project in TypeScript with Nitro server routes.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In server/utils/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
 server/api/send.post.ts exports defineEventHandler (from h3) that takes { to, subject, message } (400 if one is
@@ -5432,7 +5432,7 @@ routes instead.
 
 ```
 Add Elastic Email sending to a SvelteKit 2 project in TypeScript with +server.ts endpoints.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). In src/lib/server/elasticemail.ts read
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). In src/lib/server/elasticemail.ts read
 ELASTICEMAIL_API_KEY and EMAIL_FROM from `env` ($env/dynamic/private) and create `new Configuration({ apiKey })`
 and `new EmailsApi(configuration)` lazily; never hardcode keys. Set kit.csrf.checkOrigin to false in
 svelte.config.js, because Elastic Email posts form-encoded requests without an Origin header.
@@ -5613,7 +5613,7 @@ The standalone Node server reads `process.env` only, so export the variables you
 ```
 Add Elastic Email sending to an Astro 5 project in TypeScript with server output and the Node adapter
 (astro.config.mjs: output: "server", adapter: node({ mode: "standalone" }), security: { checkOrigin: false }).
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily,
 so importing the module during `astro build` does not throw.
@@ -5775,7 +5775,7 @@ When you register a webhook or inbound route, the URL is `PUBLIC_URL/.redwood/fu
 
 ```
 Add Elastic Email sending to a RedwoodJS 8 app as TypeScript serverless functions on the api side, with the npm
-package @elasticemail/elasticemail-client-ts-axios (^4.5.0) in api/package.json. api/src/lib/elasticemail.ts reads
+package @elasticemail/elasticemail-client-ts-axios (^4.5.1) in api/package.json. api/src/lib/elasticemail.ts reads
 process.env.ELASTICEMAIL_API_KEY and process.env.EMAIL_FROM (never hardcode keys) and creates
 `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
 api/src/functions/send.ts exports `handler(event: APIGatewayEvent, context)` (served at /.redwood/functions/send,
@@ -5935,7 +5935,7 @@ committed - if your editor complains about it before the first run, that is why.
 
 ```
 Add Elastic Email sending to a TanStack Start app (@tanstack/react-start ^1.132.0) in TypeScript with server routes.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). Read the API key from
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 In src/lib/elasticemail.ts create `new Configuration({ apiKey })` and `new EmailsApi(configuration)` lazily.
 src/routes/api/send.ts exports `Route = createFileRoute("/api/send")({ server: { handlers: { POST } } })` that

@@ -4,7 +4,7 @@ Send Better Auth's emails through the Elastic Email [Email API](https://elastice
 
 > Part of the [Elastic Email integration examples](../README.md). New here? The [integrations quickstart](../QUICKSTART.md) walks through this project step by step.
 
-**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.0` · Node.js 20+ · Better Auth 1.7 (`better-auth/node` handler, `magicLink` plugin)
+**Versions:** Elastic Email REST API v4 · SDK `@elasticemail/elasticemail-client-ts-axios@4.5.1` · Node.js 20+ · Better Auth 1.7 (`better-auth/node` handler, `magicLink` plugin)
 
 ## Prerequisites
 

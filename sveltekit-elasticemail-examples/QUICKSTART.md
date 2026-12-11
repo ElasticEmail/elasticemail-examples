@@ -129,7 +129,7 @@ routes instead.
 
 ```
 Add Elastic Email sending to a SvelteKit 2 project in TypeScript with +server.ts endpoints.
-Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.0). In src/lib/server/elasticemail.ts read
+Use the npm package @elasticemail/elasticemail-client-ts-axios (^4.5.1). In src/lib/server/elasticemail.ts read
 ELASTICEMAIL_API_KEY and EMAIL_FROM from `env` ($env/dynamic/private) and create `new Configuration({ apiKey })`
 and `new EmailsApi(configuration)` lazily; never hardcode keys. Set kit.csrf.checkOrigin to false in
 svelte.config.js, because Elastic Email posts form-encoded requests without an Origin header.

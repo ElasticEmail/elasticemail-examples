@@ -155,7 +155,7 @@ if err != nil {
 
 ```
 Write a Go 1.23 HTTP server with chi (github.com/go-chi/chi/v5) that sends email with Elastic Email.
-Use the module github.com/elasticemail/elasticemail-go/v4 v4.5.0 (imported as ElasticEmail) and
+Use the module github.com/elasticemail/elasticemail-go/v4 v4.5.1 (imported as ElasticEmail) and
 github.com/joho/godotenv. Read ELASTICEMAIL_API_KEY and EMAIL_FROM with os.Getenv; never hardcode keys.
 Put the key in the context: context.WithValue(ctx, ElasticEmail.ContextAPIKeys,
 map[string]ElasticEmail.APIKey{"apikey": {Key: key}}), and build ElasticEmail.NewAPIClient(ElasticEmail.NewConfiguration()).

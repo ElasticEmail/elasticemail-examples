@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@elasticemail/elasticemail-client-ts-axios": "^4.5.0"
+    "@elasticemail/elasticemail-client-ts-axios": "^4.5.1"
   },
   "devDependencies": {
     "bun-types": "^1.1.0",

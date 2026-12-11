@@ -130,7 +130,7 @@ with the API's status code, so the controller needs no try/catch. The explicit
 
 ```
 Write a NestJS 11 app in TypeScript (Express platform) that sends email with Elastic Email, using the npm package
-@elasticemail/elasticemail-client-ts-axios (^4.5.0) and dotenv. Read the API key from
+@elasticemail/elasticemail-client-ts-axios (^4.5.1) and dotenv. Read the API key from
 process.env.ELASTICEMAIL_API_KEY and the sender from process.env.EMAIL_FROM; never hardcode keys.
 An @Injectable ElasticEmailService builds `new Configuration({ apiKey })` and `new EmailsApi(configuration)`;
 inject it with @Inject(ElasticEmailService). main.ts calls NestFactory.create(AppModule, { rawBody: true }).

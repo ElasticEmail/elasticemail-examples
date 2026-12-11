@@ -34,7 +34,7 @@ The SDK is on Maven Central, and the `pom.xml` already has it:
 <dependency>
   <groupId>com.elasticemail</groupId>
   <artifactId>elasticemail</artifactId>
-  <version>4.5.0</version>
+  <version>4.5.1</version>
 </dependency>
 ```
 
@@ -135,7 +135,7 @@ curl -X POST http://localhost:3000/send \
 
 ```
 Write a Javalin 6 server in Java 17 (Maven) that sends email with Elastic Email.
-Use the Maven dependency com.elasticemail:elasticemail:4.5.0 and io.github.cdimascio:dotenv-java:3.1.0. Read
+Use the Maven dependency com.elasticemail:elasticemail:4.5.1 and io.github.cdimascio:dotenv-java:3.1.0. Read
 ELASTICEMAIL_API_KEY and EMAIL_FROM with dotenv.get, which also sees real environment variables; never hardcode keys.
 ApiClient client = Configuration.getDefaultApiClient(); ((ApiKeyAuth) client.getAuthentication("apikey")).setApiKey(key);
 then new EmailsApi(client) (packages com.elasticemail.api, com.elasticemail.client, com.elasticemail.model).

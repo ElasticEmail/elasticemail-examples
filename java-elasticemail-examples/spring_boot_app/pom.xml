@@ -31,7 +31,7 @@
         <dependency>
             <groupId>com.elasticemail</groupId>
             <artifactId>elasticemail</artifactId>
-            <version>4.5.0</version>
+            <version>4.5.1</version>
         </dependency>
     </dependencies>
 
